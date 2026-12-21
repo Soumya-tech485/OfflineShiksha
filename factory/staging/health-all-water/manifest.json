@@ -1,0 +1,15 @@
+{
+  "id": "health-all-water",
+  "version": "1.0.0",
+  "subject": "health",
+  "grade": 0,
+  "board": "community",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "title_en": "Safe Drinking Water",
+  "title_hi": "सुरक्षित पीने का पानी",
+  "created": "2026-12-21",
+  "review_status": "unreviewed"
+}

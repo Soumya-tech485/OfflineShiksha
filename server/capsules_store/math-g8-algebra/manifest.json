@@ -1,0 +1,15 @@
+{
+  "id": "math-g8-algebra",
+  "version": "1.0.0",
+  "subject": "mathematics",
+  "grade": 8,
+  "board": "CBSE",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "title_en": "Solving for x",
+  "title_hi": "x का मान निकालना",
+  "created": "2026-12-21",
+  "review_status": "teacher-verified"
+}

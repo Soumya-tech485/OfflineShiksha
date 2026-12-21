@@ -1,0 +1,84 @@
+{
+  "concepts": [
+    {
+      "id": "dec-compare",
+      "title_en": "Comparing Decimals",
+      "title_hi": "दशमलव की तुलना",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "dec-compare",
+      "text_en": "Compare decimals place by place, from left to right. First the tenths, then the hundredths. 0.5 means 5 tenths, which is 50 hundredths. 0.45 means 45 hundredths. So 0.5 is bigger than 0.45. More digits does not mean a bigger number.",
+      "text_hi": "दशमलव की तुलना बाएँ से दाएँ, स्थान-स्थान करके करें। पहले दसवाँ हिस्सा, फिर सौवाँ। 0.5 यानी 5 दसवें = 50 सौवें। 0.45 यानी 45 सौवें। इसलिए 0.5, 0.45 से बड़ा है। ज़्यादा अंक होने का मतलब बड़ी संख्या नहीं है।",
+      "examples": [
+        "0.5 = 0.50 > 0.45",
+        "0.9 > 0.89"
+      ],
+      "summary_en": "Compare left to right; add zeros to match length.",
+      "summary_hi": "बाएँ से तुलना करें; लंबाई बराबर करने के लिए शून्य जोड़ें।"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "d1",
+      "concept_id": "dec-compare",
+      "question_en": "Which is bigger: 0.5 or 0.45?",
+      "question_hi": "कौन बड़ा है: 0.5 या 0.45?",
+      "options": [
+        {
+          "text": "0.45, it has more digits",
+          "misconception_id": "MC-MORE-DIGITS"
+        },
+        {
+          "text": "0.5",
+          "misconception_id": ""
+        },
+        {
+          "text": "Both equal",
+          "misconception_id": "MC-IGNORE-PLACE"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-MORE-DIGITS": {
+      "desc_en": "Thinks more digits means a larger decimal",
+      "desc_hi": "सोचता है ज़्यादा अंक यानी बड़ी संख्या",
+      "mini_lesson_en": "Write 0.5 as 0.50. Now compare 50 hundredths with 45 hundredths. 0.50 is bigger.",
+      "mini_lesson_hi": "0.5 को 0.50 लिखें। अब 50 सौवें और 45 सौवें की तुलना करें। 0.50 बड़ा है।",
+      "activity_en": "5-min: money cards - Rs 0.50 vs Rs 0.45, which buys more?",
+      "activity_hi": "5 मिनट: पैसे के कार्ड - 0.50 रुपये या 0.45 रुपये, किससे ज़्यादा मिलेगा?",
+      "retest": {
+        "question_en": "Which is bigger: 0.9 or 0.89?",
+        "question_hi": "कौन बड़ा है: 0.9 या 0.89?",
+        "options": [
+          "0.89",
+          "0.9",
+          "Equal"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-IGNORE-PLACE": {
+      "desc_en": "Ignores place value when comparing",
+      "desc_hi": "तुलना में स्थान-मान अनदेखा करता है",
+      "mini_lesson_en": "Line up the decimal points and compare each place from the left. Tenths first.",
+      "mini_lesson_hi": "दशमलव बिंदु सीध में रखें और बाएँ से हर स्थान की तुलना करें। पहले दसवाँ।",
+      "activity_en": "5-min: place-value grid race with 0.3, 0.29, 0.30.",
+      "activity_hi": "5 मिनट: स्थान-मान ग्रिड खेल, 0.3, 0.29, 0.30 के साथ।",
+      "retest": {
+        "question_en": "0.30 equals?",
+        "question_hi": "0.30 बराबर है?",
+        "options": [
+          "0.3",
+          "0.03",
+          "3.0"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

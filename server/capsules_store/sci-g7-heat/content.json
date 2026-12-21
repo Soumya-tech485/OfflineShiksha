@@ -1,0 +1,303 @@
+{
+  "concepts": [
+    {
+      "id": "heat-vs-temp",
+      "title_en": "Heat is not Temperature",
+      "title_hi": "ऊष्मा और तापमान अलग हैं",
+      "prereq": []
+    },
+    {
+      "id": "conduction",
+      "title_en": "Why metal feels colder",
+      "title_hi": "धातु ठंडी क्यों लगती है",
+      "prereq": [
+        "heat-vs-temp"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "heat-vs-temp",
+      "text_en": "Temperature tells how hot something is. Heat is the total energy of all its particles. One cup of water at 50 C and two cups at 50 C have the same temperature. But two cups hold more heat, because there is more water.",
+      "text_hi": "तापमान बताता है चीज़ कितनी गरम है। ऊष्मा सभी कणों की कुल ऊर्जा है। एक कप पानी 50 C पर और दो कप 50 C पर, दोनों का तापमान एक जैसा है। पर दो कप में ऊष्मा ज़्यादा है, क्योंकि पानी ज़्यादा है।",
+      "examples": [
+        "1 cup vs 2 cups at 50 C: same temperature, more heat in 2 cups"
+      ],
+      "summary_en": "Temperature = how hot. Heat = total energy.",
+      "summary_hi": "तापमान = कितना गरम। ऊष्मा = कुल ऊर्जा।"
+    },
+    {
+      "concept_id": "conduction",
+      "text_en": "In one room a metal spoon and a wooden spoon are at the same temperature. Metal feels colder because it carries heat away from your hand quickly. Wood carries heat slowly. Nothing cold enters your hand. Heat leaves your hand.",
+      "text_hi": "एक ही कमरे में धातु का चम्मच और लकड़ी का चम्मच एक ही तापमान पर होते हैं। धातु ठंडी लगती है क्योंकि वह हाथ से ऊष्मा तेज़ी से ले जाती है। लकड़ी धीरे ले जाती है। हाथ में ठंडक नहीं आती, हाथ से ऊष्मा जाती है।",
+      "examples": [
+        "Thermometer shows same temperature for both spoons"
+      ],
+      "summary_en": "Metal conducts heat away fast.",
+      "summary_hi": "धातु ऊष्मा तेज़ी से ले जाती है।"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "s1",
+      "concept_id": "heat-vs-temp",
+      "question_en": "One cup of water at 50 C and two cups at 50 C. Which holds more heat?",
+      "question_hi": "एक कप पानी 50 C पर और दो कप 50 C पर। किसमें ऊष्मा ज़्यादा है?",
+      "options": [
+        {
+          "text": "Both the same",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        },
+        {
+          "text": "Two cups",
+          "misconception_id": ""
+        },
+        {
+          "text": "Neither has heat",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "s2",
+      "concept_id": "conduction",
+      "question_en": "In the same room a metal spoon feels colder than a wooden spoon. Why?",
+      "question_hi": "एक ही कमरे में धातु का चम्मच लकड़ी से ठंडा क्यों लगता है?",
+      "options": [
+        {
+          "text": "Metal is at a lower temperature",
+          "misconception_id": "MC-METAL-COLDER"
+        },
+        {
+          "text": "Cold flows from metal into your hand",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Metal takes heat from your hand faster",
+          "misconception_id": ""
+        },
+        {
+          "text": "Wood produces heat",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "ht0",
+      "concept_id": "heat-vs-temp",
+      "question_en": "One cup of water at 50 C and 2 cups at 50 C. Which holds more heat?",
+      "question_hi": "एक कप पानी 50 C और 2 कप 50 C। किसमें ऊष्मा ज़्यादा?",
+      "options": [
+        {
+          "text": "2 cups",
+          "misconception_id": ""
+        },
+        {
+          "text": "Neither has heat",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        },
+        {
+          "text": "Both the same",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        }
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ht1",
+      "concept_id": "heat-vs-temp",
+      "question_en": "One cup of water at 50 C and 3 cups at 50 C. Which holds more heat?",
+      "question_hi": "एक कप पानी 50 C और 3 कप 50 C। किसमें ऊष्मा ज़्यादा?",
+      "options": [
+        {
+          "text": "Both the same",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        },
+        {
+          "text": "3 cups",
+          "misconception_id": ""
+        },
+        {
+          "text": "Neither has heat",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ht2",
+      "concept_id": "heat-vs-temp",
+      "question_en": "One cup of water at 50 C and 4 cups at 50 C. Which holds more heat?",
+      "question_hi": "एक कप पानी 50 C और 4 कप 50 C। किसमें ऊष्मा ज़्यादा?",
+      "options": [
+        {
+          "text": "Both the same",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        },
+        {
+          "text": "4 cups",
+          "misconception_id": ""
+        },
+        {
+          "text": "Neither has heat",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ht3",
+      "concept_id": "heat-vs-temp",
+      "question_en": "One cup of water at 50 C and 5 cups at 50 C. Which holds more heat?",
+      "question_hi": "एक कप पानी 50 C और 5 कप 50 C। किसमें ऊष्मा ज़्यादा?",
+      "options": [
+        {
+          "text": "Both the same",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        },
+        {
+          "text": "5 cups",
+          "misconception_id": ""
+        },
+        {
+          "text": "Neither has heat",
+          "misconception_id": "MC-HEAT-EQ-TEMP"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ht4",
+      "concept_id": "conduction",
+      "question_en": "In one room a metal spoon feels colder than a wooden spoon. Why?",
+      "question_hi": "एक कमरे में धातु की spoon wooden spoon से ठंडी लगती है। क्यों?",
+      "options": [
+        {
+          "text": "The wooden spoon produces heat",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Metal takes heat from your hand faster",
+          "misconception_id": ""
+        },
+        {
+          "text": "Cold flows from metal into your hand",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Metal spoon is at a lower temperature",
+          "misconception_id": "MC-METAL-COLDER"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ht5",
+      "concept_id": "conduction",
+      "question_en": "In one room a metal plate feels colder than a plastic plate. Why?",
+      "question_hi": "एक कमरे में धातु की plate plastic plate से ठंडी लगती है। क्यों?",
+      "options": [
+        {
+          "text": "The plastic plate produces heat",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Cold flows from metal into your hand",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Metal takes heat from your hand faster",
+          "misconception_id": ""
+        },
+        {
+          "text": "Metal plate is at a lower temperature",
+          "misconception_id": "MC-METAL-COLDER"
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "ht6",
+      "concept_id": "conduction",
+      "question_en": "In one room a metal rod feels colder than a wooden rod. Why?",
+      "question_hi": "एक कमरे में धातु की rod wooden rod से ठंडी लगती है। क्यों?",
+      "options": [
+        {
+          "text": "The wooden rod produces heat",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        },
+        {
+          "text": "Metal rod is at a lower temperature",
+          "misconception_id": "MC-METAL-COLDER"
+        },
+        {
+          "text": "Metal takes heat from your hand faster",
+          "misconception_id": ""
+        },
+        {
+          "text": "Cold flows from metal into your hand",
+          "misconception_id": "MC-COLD-SUBSTANCE"
+        }
+      ],
+      "correct": 2
+    }
+  ],
+  "misconceptions": {
+    "MC-HEAT-EQ-TEMP": {
+      "desc_en": "Thinks heat and temperature are the same",
+      "desc_hi": "ऊष्मा और तापमान को एक समझता है",
+      "mini_lesson_en": "Temperature is how hot. Heat also depends on how much material. Two cups at 50 C hold more heat than one cup at 50 C.",
+      "mini_lesson_hi": "तापमान बताता है कितना गरम। ऊष्मा मात्रा पर भी निर्भर है। 50 C के दो कप में एक कप से ज़्यादा ऊष्मा है।",
+      "activity_en": "5-min: measure temperature of 1 cup and 2 cups of same warm water; discuss why heat differs.",
+      "activity_hi": "5 मिनट: एक कप और दो कप गरम पानी का तापमान नापें; चर्चा करें ऊष्मा क्यों अलग है।",
+      "retest": {
+        "question_en": "Same temperature, more water. Heat is?",
+        "question_hi": "तापमान same, पानी ज़्यादा। ऊष्मा?",
+        "options": [
+          "Less",
+          "More",
+          "Same"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-COLD-SUBSTANCE": {
+      "desc_en": "Thinks cold is a substance that flows",
+      "desc_hi": "ठंड को बहने वाली चीज़ समझता है",
+      "mini_lesson_en": "Only heat moves. Your hand loses heat to the metal, so it feels cold. No cold enters your hand.",
+      "mini_lesson_hi": "सिर्फ ऊष्मा चलती है। हाथ से ऊष्मा धातु में जाती है, इसलिए ठंडा लगता है। हाथ में ठंड नहीं आती।",
+      "activity_en": "5-min: draw heat arrows from hand to spoon, never cold arrows.",
+      "activity_hi": "5 मिनट: ऊष्मा के तीर हाथ से चम्मच की ओर बनाएँ, ठंड के तीर कभी नहीं।",
+      "retest": {
+        "question_en": "What moves when you touch cold metal?",
+        "question_hi": "ठंडी धातु छूने पर क्या चलता है?",
+        "options": [
+          "Cold into hand",
+          "Heat out of hand",
+          "Nothing"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-METAL-COLDER": {
+      "desc_en": "Thinks metal is truly colder than wood in the same room",
+      "desc_hi": "सोचता है उसी कमरे में धातु सच में ठंडी है",
+      "mini_lesson_en": "Both are at room temperature. Check with a thermometer. Metal only feels colder because it conducts heat away faster.",
+      "mini_lesson_hi": "दोनों कमरे के तापमान पर हैं। थर्मामीटर से जाँचें। धातु ठंडी सिर्फ लगती है क्योंकि वह ऊष्मा तेज़ी से ले जाती है।",
+      "activity_en": "5-min: thermometer on metal and wood in same room; record equal readings.",
+      "activity_hi": "5 मिनट: उसी कमरे की धातु और लकड़ी पर थर्मामीटर रखें; बराबर रीडिंग लिखें।",
+      "retest": {
+        "question_en": "Metal and wood in one room have?",
+        "question_hi": "एक कमरे की धातु और लकड़ी का तापमान?",
+        "options": [
+          "Different",
+          "Same",
+          "Cannot say"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

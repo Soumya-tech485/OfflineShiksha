@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Author a capsule</title><style>
+body{font-family:system-ui;max-width:760px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+h1{color:#2563eb;font-size:22px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,textarea,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-family:inherit;font-size:14px;margin-bottom:8px}
+label{font-size:12px;font-weight:700;color:#475569}button{padding:12px 18px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+.row{display:flex;gap:10px}.row>div{flex:1}
+</style></head><body><h1>✍️ Teacher authoring — no developer needed</h1>
+<div class="card"><label>Teacher PIN</label><input id="pin" type="password" value="1234" style="width:140px"></div>
+<div class="card"><h3>1. Capsule</h3>
+<div class="row"><div><label>Capsule ID</label><input id="capsule_id" value="agri-all-seeds"></div>
+<div><label>Subject</label><select id="subject"><option>agriculture</option><option>health</option><option>mathematics</option><option>science</option><option>schemes</option></select></div>
+<div><label>Grade (0 = all ages)</label><input id="grade" value="0"></div></div>
+<div class="row"><div><label>Title (English)</label><input id="title_en" value="Seed Storage"></div><div><label>Title (Hindi)</label><input id="title_hi" value="बीज भंडारण"></div></div>
+<div class="row"><div><label>Concept (English)</label><input id="concept_en" value="Keep seeds dry"></div><div><label>Concept (Hindi)</label><input id="concept_hi" value="बीज सूखे रखें"></div></div>
+<label>Lesson English</label><textarea id="text_en" rows="3">Seeds spoil when they take up moisture. Dry seeds in shade, not strong sun. Store in a sealed container off the floor. Damp seed loses germination and grows fungus.</textarea>
+<label>Lesson Hindi</label><textarea id="text_hi" rows="3">नमी लेने पर बीज खराब होते हैं। बीज छाया में सुखाएँ, तेज धूप में नहीं। बंद डिब्बे में जमीन से ऊपर रखें। नम बीज की अंकुरण क्षमता घटती है और फफूंद लगती है।</textarea></div>
+<div class="card"><h3>2. Quiz (option order matters)</h3>
+<div class="row"><div><label>Question English</label><input id="q_en" value="Where should seed be dried?"></div><div><label>Question Hindi</label><input id="q_hi" value="बीज कहाँ सुखाना चाहिए?"></div></div>
+<input id="o0" value="In strong direct sun"><input id="o1" value="In shade with airflow"><input id="o2" value="On the wet floor">
+<label>Correct option index (0,1,2)</label><input id="correct" value="1" style="width:100px"></div>
+<div class="card"><h3>3. The misconception behind the wrong answers</h3>
+<div class="row"><div><label>Description English</label><input id="mc_en" value="Thinks hotter sun dries seed better"></div><div><label>Description Hindi</label><input id="mc_hi" value="सोचता है तेज धूप बीज बेहतर सुखाती है"></div></div>
+<label>Mini-lesson English</label><textarea id="mini_en" rows="2">Strong sun overheats the seed and kills the germ inside. Shade with airflow dries safely.</textarea>
+<label>Mini-lesson Hindi</label><textarea id="mini_hi" rows="2">तेज धूप बीज को गरम कर अंदर का अंकुर मार देती है। छाया और हवा सुरक्षित सुखाते हैं।</textarea>
+<div class="row"><div><label>5-min activity English</label><input id="act_en" value="5-min: compare seed dried in sun vs shade; feel the heat."></div><div><label>Activity Hindi</label><input id="act_hi" value="5 मिनट: धूप और छाया में सुखे बीज तुलना करें; गरमी महसूस करें।"></div></div></div>
+<div class="card"><h3>4. Re-test item</h3>
+<div class="row"><div><label>Re-test English</label><input id="rt_en" value="Best drying place for seed?"></div><div><label>Re-test Hindi</label><input id="rt_hi" value="बीज सुखाने की best जगह?"></div></div>
+<input id="r0" value="Direct sun"><input id="r1" value="Shade with airflow"><input id="r2" value="Wet floor">
+<label>Correct index</label><input id="rcorrect" value="1" style="width:100px">
+<button onclick="go()">Validate + send to review ➡️</button> <span id="msg"></span></div>
+<script>
+const F=["capsule_id","subject","grade","title_en","title_hi","concept_en","concept_hi","text_en","text_hi","q_en","q_hi","o0","o1","o2","correct","mc_en","mc_hi","mini_en","mini_hi","act_en","act_hi","rt_en","rt_hi","r0","r1","r2","rcorrect"];
+async function go(){const d={};F.forEach(k=>d[k]=document.getElementById(k).value);
+ const fd=new FormData();fd.append('payload',JSON.stringify(d));fd.append('p',document.getElementById('pin').value);
+ const r=await fetch('/api/author/create',{method:'POST',body:fd});const j=await r.json();
+ document.getElementById('msg').innerHTML=r.ok?('✅ Staged <b>'+j.capsule_id+'</b> — now open <a href="/review">/review</a> to approve & publish'):('<span style="color:#dc2626">❌ '+(j.detail||'error')+'</span>');}
+</script></body></html>

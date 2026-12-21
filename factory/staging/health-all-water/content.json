@@ -1,0 +1,142 @@
+{
+  "concepts": [
+    {
+      "id": "water-germs",
+      "title_en": "Clear water is not always safe",
+      "title_hi": "साफ दिखने वाला पानी हमेशा सुरक्षित नहीं",
+      "prereq": []
+    },
+    {
+      "id": "water-boil",
+      "title_en": "Making water safe at home",
+      "title_hi": "घर पर पानी सुरक्षित बनाना",
+      "prereq": [
+        "water-germs"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "water-germs",
+      "text_en": "Germs in water are too small to see. Handpump or pond water can look clear and still cause diarrhoea, especially in the monsoon. Clear looks and a normal smell do not prove water is safe.",
+      "text_hi": "पानी के कीटाणु इतने छोटे होते हैं कि दिखते नहीं। हैंडपंप या तालाब का पानी साफ दिखकर भी दस्त दे सकता है, खासकर बरसात में। साफ दिखना और सामान्य गंध सुरक्षित होने का सबूत नहीं है।",
+      "examples": [
+        "Monsoon: handpump water looks clear, illness rises",
+        "Cloth-strained pond water still causes diarrhoea"
+      ],
+      "summary_en": "Germs are invisible. Clear is not the same as safe.",
+      "summary_hi": "कीटाणु दिखते नहीं। साफ दिखना सुरक्षित होना नहीं है।"
+    },
+    {
+      "concept_id": "water-boil",
+      "text_en": "Bring water to a rolling boil and keep it boiling for about one minute. Boiling kills germs. Straining through cloth only removes dirt, not germs. Store boiled water covered, and use a clean ladle, not hands.",
+      "text_hi": "पानी को उबालें और लगभग एक मिनट तक उबलने दें। उबालने से कीटाणु मरते हैं। कपड़े से छानने पर सिर्फ गंदगी हटती है, कीटाणु नहीं। उबला पानी ढककर रखें और साफ चम्मच से निकालें, हाथ से नहीं।",
+      "examples": [
+        "Rolling boil for one minute",
+        "Covered pot + clean ladle"
+      ],
+      "summary_en": "Boil, cover, and serve with a clean ladle.",
+      "summary_hi": "उबालें, ढकें, साफ चम्मच से परोसें।"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "w1",
+      "concept_id": "water-germs",
+      "question_en": "Handpump water looks clear. Is it safe to drink?",
+      "question_hi": "हैंडपंप का पानी साफ दिखता है। क्या पीना सुरक्षित है?",
+      "options": [
+        {
+          "text": "Yes, clear means safe",
+          "misconception_id": "MC-CLEAR-SAFE"
+        },
+        {
+          "text": "Not always, germs are invisible",
+          "misconception_id": ""
+        },
+        {
+          "text": "Yes, if it smells normal",
+          "misconception_id": "MC-SMELL-TEST"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "w2",
+      "concept_id": "water-boil",
+      "question_en": "Best way to make water safe at home?",
+      "question_hi": "घर पर पानी सुरक्षित बनाने का सबसे अच्छा तरीका?",
+      "options": [
+        {
+          "text": "Strain through a cloth",
+          "misconception_id": "MC-CLOTH-GERMS"
+        },
+        {
+          "text": "Boil it properly",
+          "misconception_id": ""
+        },
+        {
+          "text": "Let it settle overnight",
+          "misconception_id": "MC-CLOTH-GERMS"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-CLEAR-SAFE": {
+      "desc_en": "Believes clear water is safe",
+      "desc_hi": "मानता है साफ पानी सुरक्षित है",
+      "mini_lesson_en": "Germs cannot be seen. Clear water can still make you ill. Boiling is what makes it safe.",
+      "mini_lesson_hi": "कीटाणु दिखते नहीं। साफ पानी भी बीमार कर सकता है। उबालना ही सुरक्षित बनाता है।",
+      "activity_en": "5-min: show a glass of clear water and a magnifier; discuss what you cannot see.",
+      "activity_hi": "5 मिनट: साफ पानी का गिलास और आवर्धक लेंस दिखाएँ; चर्चा करें जो दिखता नहीं।",
+      "retest": {
+        "question_en": "Clear water is always safe?",
+        "question_hi": "साफ पानी हमेशा सुरक्षित है?",
+        "options": [
+          "Yes",
+          "No",
+          "Only in summer"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-SMELL-TEST": {
+      "desc_en": "Uses smell as a safety test",
+      "desc_hi": "गंध को सुरक्षा की कसौटी मानता है",
+      "mini_lesson_en": "Smell tells you about rot, not germs. Water with no smell can still carry disease.",
+      "mini_lesson_hi": "गंध सड़न बताती है, कीटाणु नहीं। बिना गंध का पानी भी बीमारी दे सकता है।",
+      "activity_en": "5-min: smell vs safety sorting cards for milk, water, and food.",
+      "activity_hi": "5 मिनट: दूध, पानी, भोजन के लिए गंध बनाम सुरक्षा कार्ड छाँटें।",
+      "retest": {
+        "question_en": "No smell means water is safe?",
+        "question_hi": "गंध नहीं तो पानी सुरक्षित?",
+        "options": [
+          "Yes",
+          "No",
+          "Sometimes yes"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-CLOTH-GERMS": {
+      "desc_en": "Thinks cloth straining or settling removes germs",
+      "desc_hi": "सोचता है कपड़े से छानना या बैठने देना कीटाणु हटाता है",
+      "mini_lesson_en": "Cloth removes dirt. Settling drops mud. Neither kills germs. Only boiling does.",
+      "mini_lesson_hi": "कपड़ा गंदगी हटाता है। बैठने से मिट्टी बैठती है। दोनों कीटाणु नहीं मारते। सिर्फ उबालना मारता है।",
+      "activity_en": "5-min: muddy water through cloth, then ask what is still in it.",
+      "activity_hi": "5 मिनट: गंदा पानी कपड़े से छानें, फिर पूछें उसमें अब भी क्या है।",
+      "retest": {
+        "question_en": "Which kills germs?",
+        "question_hi": "कौन कीटाणु मारता है?",
+        "options": [
+          "Cloth filter",
+          "Boiling",
+          "Settling"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

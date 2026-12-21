@@ -1,0 +1,84 @@
+{
+  "concepts": [
+    {
+      "id": "roots",
+      "title_en": "Roots anchor and drink",
+      "title_hi": "जड़ें पौधे को पकड़ती हैं और पानी पीती हैं",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "roots",
+      "text_en": "Roots grow down into the soil. They have two jobs: they hold the plant firmly so wind cannot blow it away, and they suck up water and minerals from the soil. Without roots, the plant would dry out and fall over.",
+      "text_hi": "जड़ें मिट्टी में नीचे की ओर उगती हैं। उनके दो काम हैं: वे पौधे को मजबूती से पकड़ती हैं ताकि हवा उसे उड़ा न ले जाए, और वे मिट्टी से पानी और खनिज सोखती हैं। जड़ों के बिना पौधा सूख जाएगा और गिर पड़ेगा।",
+      "examples": [
+        "Tree roots spread wide to hold tall trunk",
+        "Carrot is a root we eat"
+      ],
+      "summary_en": "Roots hold the plant and drink water.",
+      "summary_hi": "जड़ें पौधे को पकड़ती हैं और पानी पीती हैं।"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "p1",
+      "concept_id": "roots",
+      "question_en": "What is the main job of roots?",
+      "question_hi": "जड़ों का मुख्य काम क्या है?",
+      "options": [
+        {
+          "text": "To make flowers",
+          "misconception_id": "MC-ROOT-FLOWER"
+        },
+        {
+          "text": "To hold plant and drink water",
+          "misconception_id": ""
+        },
+        {
+          "text": "To make food from sun",
+          "misconception_id": "MC-ROOT-FOOD"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-ROOT-FLOWER": {
+      "desc_en": "Confuses root with flower function",
+      "desc_hi": "जड़ और फूल के काम में भ्रम",
+      "mini_lesson_en": "Flowers make seeds. Roots are underground and hold the plant.",
+      "mini_lesson_hi": "फूल बीज बनाते हैं। जड़ें जमीन के नीचे होती हैं और पौधे को पकड़ती हैं।",
+      "activity_en": "5-min: pull a weed gently; look at the white threads (roots) vs the top.",
+      "activity_hi": "5 मिनट: एक खरपतवार को धीरे से उखाड़ें; सफेद धागे (जड़ें) और ऊपर का भाग देखें।",
+      "retest": {
+        "question_en": "Where do roots grow?",
+        "question_hi": "जड़ें कहाँ उगती हैं?",
+        "options": [
+          "Up in air",
+          "Down in soil",
+          "On leaves"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-ROOT-FOOD": {
+      "desc_en": "Thinks roots make food (photosynthesis)",
+      "desc_hi": "सोचता है जड़ें भोजन बनाती हैं",
+      "mini_lesson_en": "Leaves make food using sunlight. Roots only drink water.",
+      "mini_lesson_hi": "पत्तियाँ धूप से भोजन बनाती हैं। जड़ें सिर्फ पानी पीती हैं।",
+      "activity_en": "5-min: cover a leaf with black paper for a day; see it turn yellow (no food made).",
+      "activity_hi": "5 मिनट: एक पत्ते को काले कागज़ से ढकें; पीला होने पर देखें (भोजन नहीं बना)।",
+      "retest": {
+        "question_en": "Which part makes food?",
+        "question_hi": "कौन सा हिस्सा भोजन बनाता है?",
+        "options": [
+          "Root",
+          "Leaf",
+          "Stem"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

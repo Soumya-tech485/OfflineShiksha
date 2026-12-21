@@ -1,0 +1,73 @@
+<link rel="stylesheet" href="/static/ui.css"><!--ui-v2-->
+<script src="/static/ui.js" defer></script>
+<meta name="theme-color" content="#4f46e5">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>OfflineShiksha · Teacher Hub</title></head><body>
+<main class="wrap wide">
+ <h1>Teacher hub</h1><p class="sub">Live class intelligence · runs fully offline on this machine</p>
+ <div class="tiles" style="margin-top:18px">
+  <div class="tile"><b>{{ students|length }}</b><span>Students</span></div>
+  <div class="tile"><b>{{ heatmap|length }}</b><span>Misconceptions</span></div>
+  <div class="tile"><b>{{ help_list|length }}</b><span>Need help</span></div>
+  <div class="tile"><b id="t-caps">–</b><span>Capsules signed</span></div>
+ </div>
+ <div class="card plain" style="border:1.5px solid var(--wn);background:var(--wns)">
+  <h2 style="color:var(--wn)">Broadcast assignment to a class</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+   <div><label>Class</label><select id="as-grade"><option>6</option><option selected>7</option><option>8</option></select></div>
+   <div><label>Capsule</label><select id="as-cap"></select></div>
+   <div><label>Title</label><input id="as-title" value="Weekly practice"></div>
+   <div><label>Message</label><input id="as-msg" value="Complete the quiz by Friday"></div>
+  </div>
+  <button class="btn" style="background:var(--wn);box-shadow:none;margin-top:14px;max-width:260px" onclick="sendAs()">Send to class</button>
+  <span id="as-status" style="margin-left:12px;font-weight:700;color:var(--ok)"></span>
+ </div>
+ <div class="grid">
+  <div class="card plain"><h2>Misconception heatmap</h2>
+   {% if heatmap %}{% for m,c in heatmap %}
+   <div class="hm"><span class="chip bd">{{ m }}</span><div class="bar"><div class="fill" data-c="{{ c }}" style="width:0"></div></div><b>{{ c }}</b>
+    <div class="act" data-mc="{{ m }}"></div></div>{% endfor %}
+   {% else %}<p class="empty">No misconceptions recorded yet.</p>{% endif %}</div>
+  <div class="card plain"><h2>Students</h2>
+   {% if students %}<table><tr><th>Code</th><th>Name</th><th>Class</th></tr>
+   {% for code,name,g in students %}<tr><td><a href="#" onclick="mastery('{{ code }}');return false">{{ code }}</a></td><td>{{ name }}</td><td>{{ g }}</td></tr>{% endfor %}</table>
+   <div id="mastery" style="margin-top:12px"></div>
+   {% else %}<p class="empty">No students registered.</p>{% endif %}</div>
+  <div class="card plain"><h2>Needs intervention</h2>
+   {% if help_list %}<table><tr><th>Student</th><th>Concept</th><th>Mastery</th></tr>
+   {% for s,c,p,a in help_list %}<tr><td>{{ s }}</td><td>{{ c }}</td><td><span class="chip wn">{{ '%.0f'|format(p*100) }}%</span></td></tr>{% endfor %}</table>
+   {% else %}<p class="empty">Everyone is on track.</p>{% endif %}</div>
+  <div class="card plain"><h2>Content gaps (AI refusals)</h2><div id="gaps"><p class="empty">Loading…</p></div></div>
+  <div class="card plain"><h2>Feedback flags</h2><div id="fb"><p class="empty">Loading…</p></div></div>
+  <div class="card plain"><h2>Content trust</h2><div id="trust" class="okbox" style="margin:0">Checking signatures…</div>
+   <p class="sub" style="margin-top:12px"><a href="/delta">Delta patches & key revocation</a> · <a href="/export">Anonymized export</a> · <a href="/review">Review queue</a></p></div>
+ </div>
+</main>
+<script>
+async function j(u){return (await fetch(u)).json();}
+(async()=>{
+ const caps=await j('/api/capsules');
+ document.getElementById('t-caps').textContent=caps.length;
+ document.getElementById('as-cap').innerHTML=caps.map(c=>'<option value="'+c.id+'">'+c.title_en+' ('+c.subject+')</option>').join('');
+ const acts={};for(const c of caps){try{const cc=await j('/api/capsules/'+c.id+'/content');
+  for(const k in cc.misconceptions)acts[k]=cc.misconceptions[k].activity_en||'';}catch(e){}}
+ document.querySelectorAll('.act').forEach(el=>{el.textContent=acts[el.dataset.mc]?('Suggested: '+acts[el.dataset.mc]):'';});
+ const mx=Math.max(...[...document.querySelectorAll('.fill')].map(f=>+f.dataset.c),1);
+ document.querySelectorAll('.fill').forEach(f=>{f.style.width=(+f.dataset.c/mx*100)+'%';});
+ const g=await j('/api/gaps');
+ document.getElementById('gaps').innerHTML=g.length?('<table><tr><th>Question</th><th>Count</th></tr>'+g.map(x=>'<tr><td>'+x.question+'</td><td><b>'+x.count+'</b></td></tr>').join('')+'</table>'):'<p class="empty">No gaps logged.</p>';
+ const f=await j('/api/feedback');
+ document.getElementById('fb').innerHTML=f.length?('<table><tr><th>Student</th><th>Item</th><th>Note</th></tr>'+f.map(x=>'<tr><td>'+x.student+'</td><td>'+x.item+'</td><td>'+x.note+'</td></tr>').join('')+'</table>'):'<p class="empty">No flags.</p>';
+ let ok=0;for(const c of caps){try{const v=await j('/api/verify/'+c.id);if(v.valid)ok++;}catch(e){}}
+ document.getElementById('trust').innerHTML=ok===caps.length&&caps.length?'<h3>All capsules signed & verified</h3>Ed25519 signatures valid. Tampered content is rejected automatically.':'<h3>Signature problem</h3>'+ok+'/'+caps.length+' capsules valid.';
+})();
+async function mastery(code){const d=await j('/api/performance/'+code);
+ document.getElementById('mastery').innerHTML='<h3>'+code+' mastery</h3>'+d.mastery.map(m=>
+  '<div class="hm"><span class="chip mu">'+m.concept+'</span><div class="bar"><div class="fill" style="width:'+m.pct+'%"></div></div><b>'+m.pct+'%</b></div>').join('');}
+async function sendAs(){const fd=new FormData();
+ fd.append('grade',document.getElementById('as-grade').value);fd.append('capsule_id',document.getElementById('as-cap').value);
+ fd.append('title',document.getElementById('as-title').value);fd.append('msg',document.getElementById('as-msg').value);
+ fd.append('p',prompt('Teacher PIN:','1234'));
+ const r=await fetch('/api/assign',{method:'POST',body:fd});
+ document.getElementById('as-status').textContent=r.ok?'Sent to Class '+document.getElementById('as-grade').value:'Failed';}
+</script></body></html>

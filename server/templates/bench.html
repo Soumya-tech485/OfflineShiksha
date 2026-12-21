@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Device Lab</title><style>
+body{font-family:system-ui;max-width:700px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px}
+h1{color:#2563eb;font-size:22px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}
+.pass{color:#166534;font-weight:700}.warn{color:#b45309;font-weight:700}input{padding:9px;border:1px solid #cbd5e1;border-radius:8px;width:100%;box-sizing:border-box;margin-bottom:8px}
+button{padding:12px 16px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;width:100%}</style></head><body>
+<h1>🔬 Device Lab — Phase 0 Benchmarks</h1>
+<div class="card"><h3>Auto-measured on this phone</h3><table id="m"></table></div>
+<div class="card"><h3>Manual entry</h3>
+<input id="brand" placeholder="Brand (Xiaomi / Realme / Vivo / Samsung)"><input id="model" placeholder="Model + price (e.g. Redmi A3, ₹7000)">
+<input id="bb" placeholder="Battery % before 30-min session"><input id="ba" placeholder="Battery % after 30-min session">
+<input id="notes" placeholder="Notes (lag, heating, sync issues)"><button onclick="save()">Save to hub 📤</button></div>
+<div class="card"><h3>Device lab results</h3><table id="hist"></table></div>
+<script>
+let R={};const t0=performance.now();
+function row(k,v,ok){return '<tr><td>'+k+'</td><td>'+v+'</td><td class="'+(ok===null?'':(ok?'pass':'warn'))+'">'+(ok===null?'':(ok?'PASS':'CHECK'))+'</td></tr>';}
+async function run(){
+ const ram=navigator.deviceMemory||'n/a',cores=navigator.hardwareConcurrency||'n/a';
+ const cold=Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||t0);
+ const s=performance.now();let ok=false;try{const r=await fetch('/api/capsules/math-g7-fractions/content');await r.json();ok=true;}catch(e){}
+ const fetchMs=Math.round(performance.now()-s);
+ const sw=('serviceWorker' in navigator)&&!!(await navigator.serviceWorker?.getRegistration?.());
+ R={ram:String(ram),cores:String(cores),cold_ms:cold,fetch_ms:fetchMs,offline:sw?1:0};
+ document.getElementById('m').innerHTML=row('RAM (GB)',ram,ram==='n/a'?null:ram>=2)+row('CPU cores',cores,null)+row('Cold start (ms)',cold,cold<3000)+row('Capsule fetch (ms)',fetchMs,ok&&fetchMs<2000)+row('Offline ready (SW)',sw?'yes':'no',sw);
+ const h=await (await fetch('/api/bench/list')).json();
+ document.getElementById('hist').innerHTML='<tr><th>Brand</th><th>RAM</th><th>Cold</th><th>Fetch</th><th>Battery Δ</th></tr>'+h.map(x=>'<tr><td>'+x.brand+' '+x.model+'</td><td>'+x.ram+'</td><td>'+x.cold_ms+'</td><td>'+x.fetch_ms+'</td><td>'+(x.battery_before&&x.battery_after?(x.battery_before-x.battery_after)+'%':'—')+'</td></tr>').join('');
+}
+async function save(){const fd=new FormData();fd.append('brand',document.getElementById('brand').value);fd.append('model',document.getElementById('model').value);
+ fd.append('battery_before',document.getElementById('bb').value);fd.append('battery_after',document.getElementById('ba').value);fd.append('notes',document.getElementById('notes').value);
+ for(const k in R)fd.append(k,R[k]);await fetch('/api/bench',{method:'POST',body:fd});alert('Saved ✅');run();}
+run();
+</script></body></html>

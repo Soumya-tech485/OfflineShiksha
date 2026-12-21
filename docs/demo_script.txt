@@ -1,0 +1,16 @@
+OFFLINE SHIKSHA - 90-SECOND JUDGE DEMO
+Hub (this laptop):  http://localhost:8000
+Phone (same Wi-Fi): http://10.188.36.45:8000/student   (or https://10.188.36.45:8443/student if HTTPS is on)
+
+1.  Open Teacher Dashboard http://localhost:8000 -> show Misconception Heatmap + Who Needs Help (Diya, Vikas).
+2.  Say: "The hub is one laptop. No internet. Everything runs on this room's Wi-Fi."
+3.  Open /student as STU011. Switch to Hindi. Read the fractions lesson.
+4.  Start Quiz. Deliberately pick 2/5 (the classic add-denominators mistake).
+5.  Show the red Teacher Hint (MC-ADD-DEN) + instant re-test. Answer 2/4 -> "Misconception fixed."
+6.  Click Flag confusing item -> it appears on the dashboard Feedback card.
+7.  Ask AI: "Why do we need LCM?" -> grounded answer citing the capsule.
+8.  Ask AI: "Who is the Prime Minister?" -> "I am not sure, please ask your teacher." Point at Content Gaps: it was logged.
+9.  Refresh Dashboard: heatmap counts up live; Trust card shows Ed25519 signature VALID.
+10. Run scripts/mule_demo.py live: USB bundle installs to a 2nd village hub; flip one byte -> REJECTED (signed-only).
+11. Open /export: wrong PIN -> 403; right PIN -> anonymized aggregates only (no names). Say: DPDP-safe by design.
+12. Close: "Content spreads village-to-village on signed chunks; the AI cannot hallucinate; the teacher stays in the loop; Tier-0 phones work with zero LLM."

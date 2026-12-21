@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Review</title><style>
+body{font-family:system-ui;max-width:820px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+h1{color:#2563eb;font-size:22px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.it{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px}
+.k{font-size:11px;background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:10px}
+button{padding:9px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer;margin-right:6px}
+.a{background:#16a34a;color:#fff}.e{background:#f59e0b;color:#fff}.r{background:#dc2626;color:#fff}.p{background:#2563eb;color:#fff}
+input,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:14px}
+.st{font-size:12px;font-weight:700}.ok{color:#166534}.no{color:#b91c1c}
+</style></head><body><h1>🧑‍🏫 Teacher Review — nothing ships unreviewed</h1>
+<div class="card">PIN <input id="pin" type="password" value="1234" style="width:110px"> <button class="p" onclick="load()">Load review queue</button> <span id="met" class="st"></span></div>
+<div id="q"></div>
+<script>
+let P=()=>document.getElementById('pin').value;
+async function load(){
+ const r=await fetch('/api/review/queue?p='+P()); if(r.status===403){alert('Wrong PIN');return;}
+ const qs=await r.json(); const m=await (await fetch('/api/review/metrics')).json();
+ document.getElementById('met').textContent='items '+m.total+' · edit rate '+(m.edit_rate*100)+'% · approval '+(m.approval_rate*100)+'%';
+ let h='';
+ for(const c of qs){h+='<div class="card"><h3>'+c.capsule_id+' '+(c.ready?'<span class="st ok">ready to publish</span>':'<span class="st no">review pending</span>')+'</h3>';
+  for(const i of c.items){h+='<div class="it"><span class="k">'+i.kind+'</span> <b>'+i.id+'</b> <span class="st">'+(i.decision||'pending')+'</span><p>'+i.en+'</p><p style="color:#475569">'+i.hi+'</p>'
+   +(i.kind==='lesson'?'<textarea id="en_'+i.id.replace(/[^a-z0-9]/gi,'')+'" rows="2" style="width:100%" placeholder="Edited English text (optional)"></textarea>':'')
+   +'<div style="margin-top:8px"><button class="a" onclick="dec(\''+c.capsule_id+'\',\''+i.id+'\',\'approve\')">Approve</button>'
+   +'<button class="e" onclick="dec(\''+c.capsule_id+'\',\''+i.id+'\',\'edit\')">Save edit</button>'
+   +'<button class="r" onclick="dec(\''+c.capsule_id+'\',\''+i.id+'\',\'reject\')">Reject</button></div></div>';}
+  h+='<button class="p" onclick="pub(\''+c.capsule_id+'\')">Publish + sign capsule 📦</button></div>';}
+ document.getElementById('q').innerHTML=h||'Nothing in staging.';
+}
+async function dec(cid,iid,d){const fd=new FormData();fd.append('capsule_id',cid);fd.append('item_id',iid);fd.append('decision',d);fd.append('p',P());
+ fd.append('note',d==='reject'?(prompt('Why reject?')||''):'');
+ if(d==='edit'){const el=document.getElementById('en_'+iid.replace(/[^a-z0-9]/gi,''));fd.append('edit_en',el?el.value:'');}
+ await fetch('/api/review/decide',{method:'POST',body:fd});load();}
+async function pub(cid){const fd=new FormData();fd.append('capsule_id',cid);fd.append('p',P());
+ const r=await fetch('/api/review/publish',{method:'POST',body:fd});const j=await r.json();
+ alert(r.ok?('Published + signed: '+j.capsule_id):('Blocked: '+(j.detail||'error')));load();}
+</script></body></html>

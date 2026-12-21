@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Progress</title><style>
+body{font-family:system-ui;max-width:640px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+h1{color:#2563eb;font-size:22px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.big{font-size:30px;font-weight:800;color:#2563eb}.bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden}.fill{height:100%;background:#16a34a}
+input{padding:10px;border:1px solid #cbd5e1;border-radius:8px}button{padding:10px 14px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px;border-bottom:1px solid #e2e8f0}
+</style></head><body><h1>📈 My Mastery Map</h1>
+<div class="card"><input id="c" value="STU002"> <button onclick="go()">Show my progress</button></div>
+<div id="o"></div><p style="font-size:13px;color:#64748b">No leaderboards. This is only your own growth.</p>
+<script>
+async function go(){const d=await (await fetch('/api/progress/'+document.getElementById('c').value)).json();
+ let h='<div class="card"><span class="big">'+d.streak_days+'</span> day streak · <b>'+d.mastered+'</b> concepts mastered · '+d.active_days+' active days</div>';
+ h+='<div class="card"><table>'+d.mastery.map(m=>'<tr><td>'+m.concept+'</td><td style="width:45%"><div class="bar"><div class="fill" style="width:'+m.pct+'%"></div></div></td><td>'+m.pct+'%</td><td>'+m.attempts+' tries</td></tr>').join('')+'</table></div>';
+ document.getElementById('o').innerHTML=h;}
+go();
+</script></body></html>

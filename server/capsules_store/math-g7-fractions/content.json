@@ -1,0 +1,717 @@
+{
+  "concepts": [
+    {
+      "id": "frac-intro",
+      "title_en": "What is a Fraction?",
+      "title_hi": "भिन्न क्या है?",
+      "prereq": []
+    },
+    {
+      "id": "frac-add",
+      "title_en": "Adding Fractions",
+      "title_hi": "भिन्नों का जोड़",
+      "prereq": [
+        "frac-intro"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "frac-intro",
+      "text_en": "A fraction shows a part of a whole. If you divide a roti into 4 equal parts and eat 1, you ate 1/4. Top number (numerator) = parts you have. Bottom number (denominator) = total equal parts.",
+      "text_hi": "भिन्न किसी पूरी चीज़ का हिस्सा दिखाती है। रोटी को 4 बराबर हिस्सों में बाँटकर 1 खाया तो आपने 1/4 खाया। ऊपर की संख्या (अंश) = आपके हिस्से। नीचे की संख्या (हर) = कुल बराबर हिस्से।",
+      "examples": [
+        "1 roti ÷ 4 parts → 1/4",
+        "In 3/5, numerator=3, denominator=5"
+      ],
+      "summary_en": "Fraction = part of a whole",
+      "summary_hi": "भिन्न = पूरी का हिस्सा"
+    },
+    {
+      "concept_id": "frac-add",
+      "text_en": "To add fractions, denominators must be the same. Find the LCM. 1/2 + 1/3: LCM of 2 and 3 is 6. So 1/2 = 3/6 and 1/3 = 2/6. Now add: 3/6 + 2/6 = 5/6.",
+      "text_hi": "भिन्न जोड़ने के लिए हर समान होना चाहिए। लघुत्तम (LCM) निकालें। 1/2 + 1/3: 2 और 3 का लघुत्तम 6 है। तो 1/2 = 3/6 और 1/3 = 2/6। अब जोड़ें: 3/6 + 2/6 = 5/6।",
+      "examples": [
+        "1/2 + 1/3 = 3/6 + 2/6 = 5/6",
+        "1/4 + 1/4 = 2/4 = 1/2"
+      ],
+      "summary_en": "Make denominators same using LCM, then add numerators",
+      "summary_hi": "लघुत्तम से हर समान करें, फिर अंश जोड़ें"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 4 equal parts. You eat 1 part. What fraction did you eat?",
+      "question_hi": "एक रोटी 4 बराबर हिस्सों में काटी गई। आपने 1 हिस्सा खाया। आपने कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "1/4",
+          "misconception_id": ""
+        },
+        {
+          "text": "4/1",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "1/3",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "3/4",
+          "misconception_id": "MC-REMAINING"
+        }
+      ],
+      "correct": 0
+    },
+    {
+      "id": "q2",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/2 + 1/3?",
+      "question_hi": "1/2 + 1/3 क्या है?",
+      "options": [
+        {
+          "text": "2/5",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "5/6",
+          "misconception_id": ""
+        },
+        {
+          "text": "2/6",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1/5",
+          "misconception_id": "MC-ADD-DEN"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fa0",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/2 + 1/3?",
+      "question_hi": "1/2 + 1/3 क्या है?",
+      "options": [
+        {
+          "text": "1/3",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "5/6",
+          "misconception_id": ""
+        },
+        {
+          "text": "2/5",
+          "misconception_id": "MC-ADD-DEN"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fa1",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/3 + 1/6?",
+      "question_hi": "1/3 + 1/6 क्या है?",
+      "options": [
+        {
+          "text": "1/9",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1/2",
+          "misconception_id": ""
+        },
+        {
+          "text": "2/9",
+          "misconception_id": "MC-ADD-DEN"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fa2",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/4 + 1/4?",
+      "question_hi": "1/4 + 1/4 क्या है?",
+      "options": [
+        {
+          "text": "1/4",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "1/8",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1/2",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fa3",
+      "concept_id": "frac-add",
+      "question_en": "What is 2/3 + 1/3?",
+      "question_hi": "2/3 + 1/3 क्या है?",
+      "options": [
+        {
+          "text": "1/3",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1",
+          "misconception_id": ""
+        },
+        {
+          "text": "1/2",
+          "misconception_id": "MC-ADD-DEN"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fa4",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/2 + 1/6?",
+      "question_hi": "1/2 + 1/6 क्या है?",
+      "options": [
+        {
+          "text": "1/4",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "2/3",
+          "misconception_id": ""
+        },
+        {
+          "text": "1/6",
+          "misconception_id": "MC-NO-LCM"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fa5",
+      "concept_id": "frac-add",
+      "question_en": "What is 3/4 + 1/4?",
+      "question_hi": "3/4 + 1/4 क्या है?",
+      "options": [
+        {
+          "text": "1/2",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "1/4",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fa6",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/5 + 2/5?",
+      "question_hi": "1/5 + 2/5 क्या है?",
+      "options": [
+        {
+          "text": "3/5",
+          "misconception_id": ""
+        },
+        {
+          "text": "3/25",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "3/10",
+          "misconception_id": "MC-ADD-DEN"
+        }
+      ],
+      "correct": 0
+    },
+    {
+      "id": "fa7",
+      "concept_id": "frac-add",
+      "question_en": "What is 2/5 + 3/5?",
+      "question_hi": "2/5 + 3/5 क्या है?",
+      "options": [
+        {
+          "text": "1/2",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "1/5",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "1",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fa8",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/6 + 1/3?",
+      "question_hi": "1/6 + 1/3 क्या है?",
+      "options": [
+        {
+          "text": "1/9",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "2/9",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "1/2",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fa9",
+      "concept_id": "frac-add",
+      "question_en": "What is 1/8 + 1/4?",
+      "question_hi": "1/8 + 1/4 क्या है?",
+      "options": [
+        {
+          "text": "1/6",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "1/16",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "3/8",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fa10",
+      "concept_id": "frac-add",
+      "question_en": "What is 2/7 + 3/7?",
+      "question_hi": "2/7 + 3/7 क्या है?",
+      "options": [
+        {
+          "text": "5/14",
+          "misconception_id": "MC-ADD-DEN"
+        },
+        {
+          "text": "5/49",
+          "misconception_id": "MC-NO-LCM"
+        },
+        {
+          "text": "5/7",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fi11",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 4 equal parts. You eat 1. What fraction did you eat?",
+      "question_hi": "एक रोटी 4 बराबर हिस्सों में कटी। आपने 1 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "4/1",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "1/3",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "1/4",
+          "misconception_id": ""
+        },
+        {
+          "text": "3/4",
+          "misconception_id": "MC-REMAINING"
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fi12",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 5 equal parts. You eat 2. What fraction did you eat?",
+      "question_hi": "एक रोटी 5 बराबर हिस्सों में कटी। आपने 2 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "5/2",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "3/5",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "2/4",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "2/5",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 3
+    },
+    {
+      "id": "fi13",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 8 equal parts. You eat 3. What fraction did you eat?",
+      "question_hi": "एक रोटी 8 बराबर हिस्सों में कटी। आपने 3 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "5/8",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "3/8",
+          "misconception_id": ""
+        },
+        {
+          "text": "8/3",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "3/7",
+          "misconception_id": "MC-COUNT-WRONG"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fi14",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 6 equal parts. You eat 1. What fraction did you eat?",
+      "question_hi": "एक रोटी 6 बराबर हिस्सों में कटी। आपने 1 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "5/6",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "6/1",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "1/5",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "1/6",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 3
+    },
+    {
+      "id": "fi15",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 3 equal parts. You eat 2. What fraction did you eat?",
+      "question_hi": "एक रोटी 3 बराबर हिस्सों में कटी। आपने 2 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "1/3",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "2/2",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "2/3",
+          "misconception_id": ""
+        },
+        {
+          "text": "3/2",
+          "misconception_id": "MC-INVERT"
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fi16",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 4 equal parts. You eat 3. What fraction did you eat?",
+      "question_hi": "एक रोटी 4 बराबर हिस्सों में कटी। आपने 3 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "4/3",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "1/4",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "3/4",
+          "misconception_id": ""
+        },
+        {
+          "text": "3/3",
+          "misconception_id": "MC-COUNT-WRONG"
+        }
+      ],
+      "correct": 2
+    },
+    {
+      "id": "fi17",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 5 equal parts. You eat 1. What fraction did you eat?",
+      "question_hi": "एक रोटी 5 बराबर हिस्सों में कटी। आपने 1 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "5/1",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "4/5",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "1/4",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "1/5",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 3
+    },
+    {
+      "id": "fi18",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 7 equal parts. You eat 2. What fraction did you eat?",
+      "question_hi": "एक रोटी 7 बराबर हिस्सों में कटी। आपने 2 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "2/7",
+          "misconception_id": ""
+        },
+        {
+          "text": "7/2",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "2/6",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "5/7",
+          "misconception_id": "MC-REMAINING"
+        }
+      ],
+      "correct": 0
+    },
+    {
+      "id": "fi19",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 5 equal parts. You eat 4. What fraction did you eat?",
+      "question_hi": "एक रोटी 5 बराबर हिस्सों में कटी। आपने 4 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "4/5",
+          "misconception_id": ""
+        },
+        {
+          "text": "1/5",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "5/4",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "4/4",
+          "misconception_id": "MC-COUNT-WRONG"
+        }
+      ],
+      "correct": 0
+    },
+    {
+      "id": "fi20",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 3 equal parts. You eat 1. What fraction did you eat?",
+      "question_hi": "एक रोटी 3 बराबर हिस्सों में कटी। आपने 1 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "2/3",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "1/3",
+          "misconception_id": ""
+        },
+        {
+          "text": "3/1",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "1/2",
+          "misconception_id": "MC-COUNT-WRONG"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fi21",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 6 equal parts. You eat 5. What fraction did you eat?",
+      "question_hi": "एक रोटी 6 बराबर हिस्सों में कटी। आपने 5 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "1/6",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "5/6",
+          "misconception_id": ""
+        },
+        {
+          "text": "5/5",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "6/5",
+          "misconception_id": "MC-INVERT"
+        }
+      ],
+      "correct": 1
+    },
+    {
+      "id": "fi22",
+      "concept_id": "frac-intro",
+      "question_en": "A roti is cut into 9 equal parts. You eat 2. What fraction did you eat?",
+      "question_hi": "एक रोटी 9 बराबर हिस्सों में कटी। आपने 2 खाए। कितनी भिन्न खाई?",
+      "options": [
+        {
+          "text": "7/9",
+          "misconception_id": "MC-REMAINING"
+        },
+        {
+          "text": "9/2",
+          "misconception_id": "MC-INVERT"
+        },
+        {
+          "text": "2/8",
+          "misconception_id": "MC-COUNT-WRONG"
+        },
+        {
+          "text": "2/9",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 3
+    }
+  ],
+  "misconceptions": {
+    "MC-ADD-DEN": {
+      "desc_en": "Student adds numerators and denominators separately",
+      "desc_hi": "छात्र अंश और हर को अलग-अलग जोड़ता है",
+      "mini_lesson_en": "You cannot add fractions directly. First make denominators same using LCM. 1/2 = 3/6, 1/3 = 2/6, so 3/6 + 2/6 = 5/6.",
+      "mini_lesson_hi": "भिन्नों को सीधे नहीं जोड़ सकते। पहले लघुत्तम से हर समान करें। 1/2 = 3/6, 1/3 = 2/6, तो 3/6 + 2/6 = 5/6।",
+      "retest": {
+        "question_en": "1/4 + 1/4 = ?",
+        "question_hi": "1/4 + 1/4 = ?",
+        "options": [
+          "2/8",
+          "2/4",
+          "1/8"
+        ],
+        "correct": 1
+      },
+      "activity_en": "5-min: pairs add 1/3+1/6 using paper strips folded into sixths.",
+      "activity_hi": "5 मिनट: जोड़ियों में कागज़ की पट्टियों से 1/3+1/6 जोड़ें।"
+    },
+    "MC-INVERT": {
+      "desc_en": "Student reverses numerator and denominator",
+      "desc_hi": "छात्र अंश और हर को उलट देता है",
+      "mini_lesson_en": "The top number is the part you have. The bottom number is the total parts. 1 eaten out of 4 = 1/4, not 4/1.",
+      "mini_lesson_hi": "ऊपर की संख्या आपका हिस्सा है। नीचे की कुल हिस्से हैं। 4 में से 1 खाया = 1/4, न कि 4/1।",
+      "retest": {
+        "question_en": "2 eaten of 5 parts = ?",
+        "question_hi": "5 में से 2 खाए = ?",
+        "options": [
+          "5/2",
+          "2/5",
+          "2/3"
+        ],
+        "correct": 1
+      },
+      "activity_en": "5-min: shade 2 of 5 circles; write top=shaded, bottom=total.",
+      "activity_hi": "5 मिनट: 5 में से 2 गोले रंगें; ऊपर=रंगे, नीचे=कुल लिखें।"
+    },
+    "MC-COUNT-WRONG": {
+      "desc_en": "Student miscounts total parts",
+      "desc_hi": "छात्र कुल हिस्से गलत गिनता है",
+      "mini_lesson_en": "Count ALL equal parts the whole is divided into. That number goes at the bottom.",
+      "mini_lesson_hi": "पूरी चीज़ जितने बराबर हिस्सों में बँटी है, सब गिनें। वह संख्या नीचे लिखें।",
+      "retest": {
+        "question_en": "Roti in 4 equal parts: denominator = ?",
+        "question_hi": "रोटी 4 बराबर हिस्सों में: हर = ?",
+        "options": [
+          "1",
+          "4",
+          "3"
+        ],
+        "correct": 1
+      },
+      "activity_en": "5-min: count total equal parts in 3 drawn shapes aloud.",
+      "activity_hi": "5 मिनट: 3 आकृतियों के कुल बराबर हिस्से ज़ोर से गिनें।"
+    },
+    "MC-REMAINING": {
+      "desc_en": "Student gives the remaining fraction instead of eaten",
+      "desc_hi": "छात्र खाए हुए की जगह बची हुई भिन्न बताता है",
+      "mini_lesson_en": "Read carefully: it asks what you ATE. You ate 1 part out of 4 = 1/4. The remaining 3/4 is what is left.",
+      "mini_lesson_hi": "ध्यान से पढ़ें: पूछा गया आपने क्या खाया। आपने 4 में से 1 खाया = 1/4। बचा हुआ 3/4 है।",
+      "retest": {
+        "question_en": "Eat 2 of 5. Eaten = ?",
+        "question_hi": "5 में से 2 खाए। खाया = ?",
+        "options": [
+          "3/5",
+          "2/5",
+          "5/2"
+        ],
+        "correct": 1
+      },
+      "activity_en": "5-min: 'ate vs left' sorting cards with fraction labels.",
+      "activity_hi": "5 मिनट: 'खाया बनाम बचा' कार्ड छाँटें।"
+    },
+    "MC-NO-LCM": {
+      "desc_en": "Student adds without finding LCM",
+      "desc_hi": "छात्र लघुत्तम निकाले बिना जोड़ता है",
+      "mini_lesson_en": "Denominators must match before adding. 1/2 + 1/3: LCM is 6. Convert: 3/6 + 2/6 = 5/6.",
+      "mini_lesson_hi": "जोड़ने से पहले हर समान करें। 1/2 + 1/3: लघुत्तम 6 है। बदलें: 3/6 + 2/6 = 5/6।",
+      "retest": {
+        "question_en": "1/3 + 1/6 = ?",
+        "question_hi": "1/3 + 1/6 = ?",
+        "options": [
+          "2/9",
+          "3/6",
+          "1/9"
+        ],
+        "correct": 1
+      },
+      "activity_en": "5-min: LCM hop game on a number line (2s and 3s meet at 6).",
+      "activity_hi": "5 मिनट: संख्या रेखा पर LCM कूद खेल (2 और 3, 6 पर मिलें)।"
+    }
+  }
+}

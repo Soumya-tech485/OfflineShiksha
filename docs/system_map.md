@@ -1,0 +1,27 @@
+# OfflineShiksha - Sutra coverage map
+
+- **§1 Offline knowledge layer; swap the capsule** -> Multi-capsule engine; maths + science + health + agriculture on one engine  _see: /learn_
+- **§4 Component 1 Capsule Factory** -> Authoring tool + automatic checks + staging + review gate + sign-on-publish  _see: /author, /review_
+- **§4 Component 2 Student App** -> Bilingual web app, installable PWA, and native APK project with bundled capsules  _see: /student, android_app/_
+- **§4 Component 3 Hub Mode** -> FastAPI teacher hub: content server, sync point, PIN-protected  _see: run.sh, /_
+- **§4 Component 4 Sync Layer** -> Content-addressed chunks, resumable pull, dedup, signed-only, USB/SD seeding  _see: /api/sync/*, scripts/mule_*.py_
+- **§4 Component 5 Teacher Dashboard** -> Mastery map, misconception heatmap + 5-min activity, who-needs-help, feedback  _see: /_
+- **§5 Device tiers** -> Tier 0 = full app with zero LLM; Tier 2 = hub-only Qwen2.5-1.5B; APK bundles Tier 0  _see: /student, /api/ask_
+- **§6 Capsule format** -> manifest + concepts + lessons + quizzes(tagged) + misconceptions(retest) + Ed25519 signature  _see: server/capsules_store/_
+- **§6 Delta patches** -> One-lesson fix ships as kilobytes; measured savings shown  _see: /delta_
+- **§7 Factory checks + review** -> Answer verification, reading level, tag integrity; unreviewed never ships  _see: step15.py, /review_
+- **§7 Factory metrics** -> Teacher edit rate + approval rate  _see: /api/review/metrics_
+- **§8.1.15 Misconception routing + re-test** -> Wrong option -> exact mini-lesson -> re-test  _see: /student_
+- **§8.1.16 Streaks + mastery map, no leaderboards** -> Per-student progress, private  _see: /me_
+- **§8.1.17 Search** -> SQLite FTS5 keyword search across all capsules  _see: /learn search box_
+- **§8.2 Grounded Q&A + 'not sure'** -> Retrieval-first; refusal logged as a content gap back to the factory  _see: /api/ask, Content Gaps card_
+- **§8.4 Resource rules measured** -> Device lab: cold start, fetch, RAM, battery delta per handset  _see: /bench_
+- **§9 Misconception engine (BKT)** -> Bayesian knowledge tracing mastery, on-hub, private  _see: server/database.py_
+- **§10 Hub PIN + dashboard v1** -> All four dashboard features, fully offline  _see: /_
+- **§11.43 User-triggered sync** -> Explicit Sync button + offline queue; never always-on background  _see: student app Sync_
+- **§11.46-48 Chunks, signed-only, append-only logs** -> Tampered chunk rejected; queue merges without conflicts  _see: scripts/mule_demo.py_
+- **§11 Fallbacks USB/SD + mule day** -> usb_sim seeding demo; resumable  _see: scripts/mule_demo.py_
+- **§12 Privacy + DPDP** -> On-hub storage; anonymized concept-level export behind teacher PIN  _see: /export_
+- **§12 Signed updates + revocation** -> Ed25519 verify; one-click key revocation invalidates every capsule  _see: /delta_
+- **§15-16 Gates + pilot metrics** -> Benchmarks + auto-filled pilot proposal with real numbers  _see: /proposal, /bench_
+- **NOT BUILT (deliberate)** -> Voice/ASR + capsule audio (deferred by decision), camera OCR (infeasible on Tier 0), Nearby star (used documented hotspot fallback), LoRA adapters + embeddings (Phase 2-3), Keystore encryption + parental consent (pre-launch legal)  _see: docs/runbook.html_

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delta & Trust</title><style>
+body{font-family:system-ui;max-width:800px;margin:auto;padding:18px;background:#f8fafc;color:#0f172a}
+h1{color:#2563eb;font-size:22px}.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}
+input,select{padding:9px;border:1px solid #cbd5e1;border-radius:8px}button{padding:9px 14px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;margin-right:6px}
+.warn{background:#dc2626}.big{font-size:26px;font-weight:800;color:#16a34a}
+</style></head><body><h1>🧬 Delta patches & key trust</h1>
+<div class="card">PIN <input id="pin" type="password" value="1234" style="width:100px">
+<select id="cid"></select>
+<button onclick="mk(true)">Set baseline</button><button onclick="mk(false)">Create patch</button>
+<p style="font-size:13px;color:#64748b">Baseline = what the village already has. Edit a lesson, then Create patch: only changed chunks ship.</p></div>
+<div class="card"><h3>Patches</h3><table id="t"></table></div>
+<div class="card"><h3>🔑 Signing key</h3><div id="k"></div>
+<button class="warn" onclick="rv()">Revoke key (demo)</button><button onclick="rs()">Restore key</button></div>
+<script>
+const P=()=>document.getElementById('pin').value;
+async function load(){
+ const cs=await (await fetch('/api/capsules')).json();
+ document.getElementById('cid').innerHTML=cs.map(c=>'<option>'+c.id+'</option>').join('');
+ const ps=await (await fetch('/api/delta/list')).json();
+ document.getElementById('t').innerHTML='<tr><th>Capsule</th><th>Created</th><th>Full</th><th>Patch</th><th>Saved</th></tr>'+
+  (ps.map(p=>'<tr><td>'+p.capsule_id+'</td><td>'+p.created+'</td><td>'+p.full_bytes+' B</td><td>'+p.patch_bytes+' B</td><td class="big">'+p.savings_pct+'%</td></tr>').join('')||'<tr><td colspan=5>No patches yet</td></tr>');
+ const k=await (await fetch('/api/trust/key')).json();
+ document.getElementById('k').innerHTML='fingerprint <b>'+k.fingerprint+'</b> — '+(k.revoked?'<span style="color:#dc2626;font-weight:700">REVOKED: all capsules rejected</span>':'<span style="color:#166534;font-weight:700">active</span>');
+}
+async function mk(b){const fd=new FormData();fd.append('capsule_id',document.getElementById('cid').value);fd.append('p',P());
+ const r=await fetch(b?'/api/delta/baseline':'/api/delta/make',{method:'POST',body:fd});const j=await r.json();
+ alert(r.ok?JSON.stringify(j):('Error: '+(j.detail||'')));load();}
+async function rv(){if(!confirm('Revoke the signing key? Every capsule will fail verification until restored.'))return;
+ const fd=new FormData();fd.append('p',P());await fetch('/api/trust/revoke',{method:'POST',body:fd});load();}
+async function rs(){const fd=new FormData();fd.append('p',P());await fetch('/api/trust/restore',{method:'POST',body:fd});load();}
+load();
+</script></body></html>

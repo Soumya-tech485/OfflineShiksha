@@ -1,0 +1,84 @@
+{
+  "concepts": [
+    {
+      "id": "linear-eq",
+      "title_en": "Balancing Equations",
+      "title_hi": "समीकरण को संतुलित करना",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "linear-eq",
+      "text_en": "An equation is like a balance scale. The left side equals the right side. To find x, you must do the SAME thing to both sides. If you add 5 to the left, you must add 5 to the right. If you divide the left by 2, you must divide the right by 2.",
+      "text_hi": "समीकरण एक तराजू की तरह है। बायाँ पक्ष दाएँ पक्ष के बराबर होता है। x खोजने के लिए, आपको दोनों पक्षों के साथ एक ही काम करना होगा। यदि आप बाएँ में 5 जोड़ते हैं, तो दाएँ में भी 5 जोड़ना होगा।",
+      "examples": [
+        "x + 3 = 10  ->  subtract 3 from both sides  ->  x = 7",
+        "2x = 8  ->  divide both by 2  ->  x = 4"
+      ],
+      "summary_en": "Do the same to both sides to keep it balanced.",
+      "summary_hi": "संतुलन रखने के लिए दोनों पक्षों पर एक ही काम करें।"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "a1",
+      "concept_id": "linear-eq",
+      "question_en": "Solve: x + 5 = 12",
+      "question_hi": "हल करें: x + 5 = 12",
+      "options": [
+        {
+          "text": "x = 17 (added 5)",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "x = 7 (subtracted 5)",
+          "misconception_id": ""
+        },
+        {
+          "text": "x = 5",
+          "misconception_id": "MC-IGNORE-X"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-ADD-INST": {
+      "desc_en": "Adds instead of subtracting to isolate",
+      "desc_hi": "अलग करने के लिए घटाने के बजाय जोड़ता है",
+      "mini_lesson_en": "To get x alone, do the OPPOSITE. Since it is +5, you must subtract 5. 12 - 5 = 7.",
+      "mini_lesson_hi": "x को अकेला करने के लिए, उल्टा काम करें। चूंकि यह +5 है, आपको 5 घटाना होगा। 12 - 5 = 7।",
+      "activity_en": "5-min: 'opposite game' - I say stand up, you sit down. I say add, you subtract.",
+      "activity_hi": "5 मिनट: 'उल्टा खेल' - मैं कहूँ खड़े हो, आप बैठ जाएँ। मैं कहूँ जोड़ो, आप घटाओ।",
+      "retest": {
+        "question_en": "Solve: x + 2 = 10",
+        "question_hi": "हल करें: x + 2 = 10",
+        "options": [
+          "12",
+          "8",
+          "2"
+        ],
+        "correct": 1
+      }
+    },
+    "MC-IGNORE-X": {
+      "desc_en": "Just copies the number",
+      "desc_hi": "सिर्फ नंबर कॉपी करता है",
+      "mini_lesson_en": "x is the mystery number. You must calculate it, not just copy the 5.",
+      "mini_lesson_hi": "x रहस्यमय संख्या है। आपको उसकी गणना करनी होगी, न कि सिर्फ 5 को कॉपी करना।",
+      "activity_en": "5-min: 'mystery box' - box + 5 apples = 12 apples. How many in box?",
+      "activity_hi": "5 मिनट: 'रहस्य बॉक्स' - बॉक्स + 5 सेब = 12 सेब। बॉक्स में कितने?",
+      "retest": {
+        "question_en": "Solve: x + 1 = 5",
+        "question_hi": "हल करें: x + 1 = 5",
+        "options": [
+          "1",
+          "5",
+          "4"
+        ],
+        "correct": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:14px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+h1{color:#2563eb;font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:11px;font-size:16px;font-weight:600;margin-top:8px;background:#2563eb;color:#fff}
+.sec{background:#e2e8f0;color:#334155}.opt{border:2px solid #e2e8f0;padding:13px;border-radius:10px;margin-bottom:8px;font-size:16px}
+.sel{border-color:#2563eb;background:#dbeafe;font-weight:600}.hide{display:none}
+.mc{background:#fef2f2;border-left:4px solid #dc2626;padding:13px;border-radius:8px;margin-top:12px}
+.ok{background:#f0fdf4;border-left:4px solid #16a34a;padding:13px;border-radius:8px;margin-top:12px}
+.row{display:flex;gap:8px}.row>button{flex:1;padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:600}
+.row>button.on{background:#2563eb;color:#fff}input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:15px;font-family:inherit}
+.pill{font-size:12px;background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px}
+</style></head><body>
+<div class="card"><h1>📖 OfflineShiksha</h1><span class="pill" id="st">offline-ready</span>
+<div class="row" style="margin-top:10px"><button id="ben" class="on" onclick="lang='en';paint()">English</button><button id="bhi" onclick="lang='hi';paint()">हिंदी</button></div></div>
+<div class="card" id="pick"></div>
+<div class="card hide" id="lesson"><h2 id="lt"></h2><p id="lx" style="line-height:1.6"></p><button class="btn" onclick="startQuiz()">Start Quiz 📝</button></div>
+<div class="card hide" id="quiz"><h2 id="qq"></h2><div id="qo"></div><button class="btn sec hide" id="sub" onclick="check()">Submit</button></div>
+<div class="card hide" id="fb"><div id="fbc"></div><button class="btn hide" id="nx" onclick="next()">Next ➡️</button></div>
+<div class="card"><h2>🤖 Ask the AI Tutor</h2><textarea id="aq" rows="2" placeholder="Why do we need LCM?"></textarea><button class="btn" onclick="ask()">Ask ✨</button><div id="ar" class="hide" style="margin-top:10px"></div></div>
+<div class="card"><h2>🔄 Teacher hub</h2><input id="hub" placeholder="http://192.168.1.10:8000"><input id="code" placeholder="Student code" style="margin-top:8px">
+<button class="btn" onclick="save()">Save settings</button><button class="btn sec" onclick="sync()">Sync with teacher</button><div id="sy" style="margin-top:8px;font-size:14px"></div></div>
+<script>
+var CAPS=JSON.parse(Android.capsules()),lang='en',cap=null,ci=0,cq=null,sel=-1,mode='main',rt=null;
+document.getElementById('hub').value=Android.hub();document.getElementById('code').value=Android.student();
+function pend(){document.getElementById('st').textContent=Android.pending()+' pending · offline-ready';}
+function save(){Android.setHub(document.getElementById('hub').value);Android.setStudent(document.getElementById('code').value);document.getElementById('sy').textContent='Saved ✅';}
+function sync(){document.getElementById('sy').textContent=Android.sync();pend();}
+function paint(){document.getElementById('ben').className=lang==='en'?'on':'';document.getElementById('bhi').className=lang==='hi'?'on':'';
+ var h='<h2>📚 Capsules</h2>';for(var i=0;i<CAPS.length;i++){var c=CAPS[i];h+='<div class="opt" onclick="open_('+i+')">'+c.manifest['title_'+lang]+' <small>· '+c.manifest.subject+'</small></div>';}
+ document.getElementById('pick').innerHTML=h;if(cap)lesson();}
+function open_(i){cap=CAPS[i];ci=0;document.getElementById('pick').classList.add('hide');lesson();}
+function show(id){document.getElementById(id).classList.remove('hide')}function hide(id){document.getElementById(id).classList.add('hide')}
+function lesson(){if(ci>=cap.concepts.length){document.getElementById('lt').textContent='🎉 Capsule complete';document.getElementById('lx').textContent='';show('lesson');hide('quiz');hide('fb');return;}
+ var c=cap.concepts[ci],l=null;for(var i=0;i<cap.lessons.length;i++)if(cap.lessons[i].concept_id===c.id)l=cap.lessons[i];
+ document.getElementById('lt').textContent=c['title_'+lang];document.getElementById('lx').textContent=l['text_'+lang];
+ show('lesson');hide('quiz');hide('fb');}
+function startQuiz(){var c=cap.concepts[ci];cq=null;for(var i=0;i<cap.quizzes.length;i++)if(cap.quizzes[i].concept_id===c.id)cq=cap.quizzes[i];
+ mode='main';sel=-1;render();hide('lesson');show('quiz');}
+function render(){var q=mode==='main'?cq:rt;document.getElementById('qq').textContent=q['question_'+lang];
+ var b=document.getElementById('qo');b.innerHTML='';sel=-1;hide('sub');
+ for(var i=0;i<q.options.length;i++){(function(i){var o=q.options[i],t=typeof o==='string'?o:o.text;var d=document.createElement('div');
+  d.className='opt';d.textContent=t;d.onclick=function(){sel=i;var all=document.querySelectorAll('#qo .opt');
+  for(var k=0;k<all.length;k++)all[k].className='opt';d.className='opt sel';show('sub');};b.appendChild(d);})(i);}}
+function send(qid,con,ch,ok,mc){Android.queue(JSON.stringify({path:'/api/submit_result',data:{student_code:Android.student(),
+ capsule_id:cap.manifest.id,question_id:qid,concept_id:con,chosen:ch,correct:ok?1:0,misconception_id:mc}}));pend();}
+function check(){if(sel<0)return;
+ if(mode==='main'){var ok=sel===cq.correct,mc=cq.options[sel].misconception_id||'';send(cq.id,cq.concept_id,sel,ok,mc);
+  hide('quiz');show('fb');hide('nx');
+  if(ok){document.getElementById('fbc').innerHTML='<div class="ok"><b>✅ Correct!</b></div>';show('nx');}
+  else{var m=cap.misconceptions[mc];document.getElementById('fbc').innerHTML='<b>❌ Not quite</b><div class="mc"><b>Hint ('+mc+')</b><p>'+m['mini_lesson_'+lang]+'</p></div>';
+   if(m.retest){rt=m.retest;mode='retest';render();show('quiz');hide('fb');}}}
+ else{var ok2=sel===rt.correct;send(cq.id+'-retest',cq.concept_id,sel,ok2,'');hide('quiz');show('fb');
+  document.getElementById('fbc').innerHTML=ok2?'<div class="ok"><b>✅ Re-test passed! Misconception fixed.</b></div>':'<div class="mc"><b>Review again tomorrow.</b></div>';show('nx');mode='main';}}
+function next(){ci++;lesson();}
+function ask(){var q=document.getElementById('aq').value;if(!q||!cap)return;
+ var a=Android.ask(q,cap.manifest.id,cap.manifest.subject);document.getElementById('ar').innerHTML='<b>🤖</b> '+a;show('ar');}
+paint();pend();
+</script></body></html>

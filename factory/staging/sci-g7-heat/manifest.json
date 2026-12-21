@@ -1,0 +1,15 @@
+{
+  "id": "sci-g7-heat",
+  "version": "1.0.0",
+  "subject": "science",
+  "grade": 7,
+  "board": "CBSE",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "title_en": "Heat & Temperature",
+  "title_hi": "ऊष्मा और तापमान",
+  "created": "2026-12-21",
+  "review_status": "unreviewed"
+}

@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/static/ui.css"><!--ui-v2-->
+<script src="/static/ui.js" defer></script>
+<meta name="theme-color" content="#4f46e5">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>OfflineShiksha · Library</title></head><body>
+<main class="wrap">
+ <h1>Library</h1><p class="sub">Verified, signed capsules. Search in English or Hindi.</p>
+ <div class="card plain" style="margin-top:18px">
+  <label>Search a topic</label>
+  <input id="q" placeholder="fraction, heat, decimal, भिन्न, पौधे" oninput="search()">
+  <div id="r" style="margin-top:12px"></div>
+ </div>
+ <div class="card plain"><div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+   <h2 style="margin:0">Capsules</h2>
+   <select id="gf" onchange="render()" style="margin-left:auto;max-width:140px">
+    <option value="all">All classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option></select></div>
+  <div id="l" class="stack"><p class="empty">Loading…</p></div>
+ </div>
+ <p class="sub"><a href="/me">My progress</a> · <a href="/review">Teacher review</a> · <a href="/">Dashboard</a></p>
+</main>
+<script>
+var ALL=[];let t=null;
+async function load(){ALL=await (await fetch('/api/capsules')).json();render();}
+function render(){const g=document.getElementById('gf').value;
+ const list=g==='all'?ALL:ALL.filter(c=>String(c.grade)===g);
+ document.getElementById('l').innerHTML=list.map(c=>
+  '<button class="row" onclick="location.href=\'/student?capsule='+c.id+'\'"><div><b>'+c.title_en+'</b> · '+c.title_hi+
+  '<div class="sub">'+c.subject+' · Class '+c.grade+'</div></div><span class="chip ok" style="margin-left:auto">signed</span></button>').join('')
+  ||'<p class="empty">No capsules for this class.</p>';}
+function search(){clearTimeout(t);t=setTimeout(async()=>{const q=document.getElementById('q').value.trim();
+ if(!q){document.getElementById('r').innerHTML='';return;}
+ const d=await (await fetch('/api/search?q='+encodeURIComponent(q))).json();
+ document.getElementById('r').innerHTML=d.length?d.map(x=>'<div class="row" style="cursor:pointer" onclick="location.href=\'/student?capsule='+x.capsule_id+'\'"><div><b>'+x.title+'</b><div class="sub">'+x.snippet+'…</div></div><span class="chip br" style="margin-left:auto">'+x.capsule_id+'</span></div>').join(''):'<p class="empty">No match. Ask your teacher.</p>';},250);}
+load();
+</script></body></html>

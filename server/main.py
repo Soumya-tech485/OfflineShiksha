@@ -132,3 +132,11 @@ _as.setup(app)
 # OFFLINE_STEP22_V1
 import syllabus_extra as _sx
 _sx.setup(app)
+
+# OFFLINE_STEP25_V1
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+app.mount("/teacher-app", StaticFiles(directory="../teacher-app/public", html=True), name="teacher-app")
+@app.get("/teacher-app/")
+async def teacher_app_root():
+    return FileResponse("../teacher-app/public/index.html")

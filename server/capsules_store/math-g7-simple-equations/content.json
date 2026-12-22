@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "math-g7-simple-equations-c1",
+      "title_en": "Balancing both sides to find x",
+      "title_hi": "x के लिए दोनों पक्ष संतुलित करना",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "math-g7-simple-equations-c1",
+      "text_en": "An equation is a balance. To isolate x, do the opposite operation on BOTH sides. x + 4 = 10 means x = 10 - 4 = 6. Never touch only one side.",
+      "text_hi": "समीकरण एक तराजू है। x अकेला करने के लिए दोनों पक्षों पर उल्टा काम करें। x + 4 = 10 का मतलब x = 10 - 4 = 6। कभी एक ही पक्ष न छेड़ें।",
+      "examples": [],
+      "summary_en": "Balancing both sides to find x",
+      "summary_hi": "x के लिए दोनों पक्ष संतुलित करना"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "math-g7-simple-equations-q1",
+      "concept_id": "math-g7-simple-equations-c1",
+      "question_en": "Solve x + 4 = 10",
+      "question_hi": "x + 4 = 10 हल करें",
+      "options": [
+        {
+          "text": "14",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "6",
+          "misconception_id": ""
+        },
+        {
+          "text": "4",
+          "misconception_id": "MC-ONE-SIDE"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-ONE-SIDE": {
+      "desc_en": "Changes only one side of the equation",
+      "desc_hi": "समीकरण का सिर्फ एक पक्ष बदलता है",
+      "mini_lesson_en": "Whatever you do to one side, do to the other. 10 - 4 = 6.",
+      "mini_lesson_hi": "एक पक्ष पर जो करें, वही दूसरे पर। 10 - 4 = 6।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Solve x - 2 = 5",
+        "question_hi": "x - 2 = 5 हल करें",
+        "options": [
+          "3",
+          "7",
+          "2"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

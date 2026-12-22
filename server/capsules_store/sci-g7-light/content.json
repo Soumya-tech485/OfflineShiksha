@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "sci-g7-light-c1",
+      "title_en": "Light travels straight and reflects at equal angles",
+      "title_hi": "प्रकाश सीधा चलता है और बराबर कोण पर परावर्तित होता है",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "sci-g7-light-c1",
+      "text_en": "Light travels in straight lines, which is why shadows form. When light hits a mirror, the angle it arrives at equals the angle it leaves at. A smooth mirror gives a clear image; a rough surface scatters light.",
+      "text_hi": "प्रकाश सीधी रेखाओं में चलता है, इसलिए छाया बनती है। दर्पण पर टकराते समय आगमन कोण और परावर्तन कोण बराबर होते हैं। चिकना दर्पण साफ प्रतिबिंब देता है; खुरदरी सतह बिखेर देती है।",
+      "examples": [],
+      "summary_en": "Light travels straight and reflects at equal angles",
+      "summary_hi": "प्रकाश सीधा चलता है और बराबर कोण पर परावर्तित होता है"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "sci-g7-light-q1",
+      "concept_id": "sci-g7-light-c1",
+      "question_en": "Angle of incidence equals?",
+      "question_hi": "आपतन कोण बराबर होता है?",
+      "options": [
+        {
+          "text": "Angle of reflection",
+          "misconception_id": ""
+        },
+        {
+          "text": "90 degrees always",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "Zero always",
+          "misconception_id": "MC-ANGLE-90"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-ANGLE-90": {
+      "desc_en": "Believes reflection is always at 90 degrees",
+      "desc_hi": "सोचता है परावर्तन हमेशा 90 डिग्री पर",
+      "mini_lesson_en": "The two angles are equal to EACH OTHER, not fixed at 90.",
+      "mini_lesson_hi": "दोनों कोण आपस में बराबर होते हैं, 90 पर नियत नहीं।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Shadows form because light?",
+        "question_hi": "छाया क्यों बनती है?",
+        "options": [
+          "Travels straight",
+          "Bends around objects",
+          "Stops in air"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

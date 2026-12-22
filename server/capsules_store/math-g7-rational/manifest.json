@@ -1,0 +1,15 @@
+{
+  "id": "math-g7-rational",
+  "version": "1.0.0",
+  "subject": "mathematics",
+  "grade": 7,
+  "board": "CBSE",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "title_en": "Rational Numbers",
+  "title_hi": "परिमेय संख्याएँ",
+  "created": "2026-12-22",
+  "review_status": "teacher-verified"
+}

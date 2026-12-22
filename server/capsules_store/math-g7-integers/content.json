@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "math-g7-integers-c1",
+      "title_en": "Adding and subtracting negative numbers",
+      "title_hi": "ऋणात्मक संख्याओं का जोड़ और घटाव",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "math-g7-integers-c1",
+      "text_en": "Integers include negatives, zero and positives. Adding a negative is the same as subtracting. Subtracting a negative is the same as adding: 5 - (-3) = 5 + 3 = 8.",
+      "text_hi": "पूर्णांक में ऋणात्मक, शून्य और धनात्मक आते हैं। ऋणात्मक जोड़ना घटाने जैसा है। ऋणात्मक घटाना जोड़ने जैसा: 5 - (-3) = 5 + 3 = 8।",
+      "examples": [],
+      "summary_en": "Adding and subtracting negative numbers",
+      "summary_hi": "ऋणात्मक संख्याओं का जोड़ और घटाव"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "math-g7-integers-q1",
+      "concept_id": "math-g7-integers-c1",
+      "question_en": "5 - (-3) = ?",
+      "question_hi": "5 - (-3) = ?",
+      "options": [
+        {
+          "text": "2",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "8",
+          "misconception_id": ""
+        },
+        {
+          "text": "-8",
+          "misconception_id": "MC-NEG-DROP"
+        }
+      ],
+      "correct": 1
+    }
+  ],
+  "misconceptions": {
+    "MC-NEG-DROP": {
+      "desc_en": "Drops the double negative and subtracts",
+      "desc_hi": "दोहरा ऋण छोड़कर घटाता है",
+      "mini_lesson_en": "Minus of minus becomes plus. 5 - (-3) = 5 + 3 = 8.",
+      "mini_lesson_hi": "माइनस और माइनस मिलकर प्लस। 5 - (-3) = 5 + 3 = 8।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "-2 + 7 = ?",
+        "question_hi": "-2 + 7 = ?",
+        "options": [
+          "5",
+          "-5",
+          "9"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

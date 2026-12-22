@@ -20,7 +20,7 @@
 </main>
 <script>
 var ALL=[];let t=null;
-async function load(){ALL=await (await fetch('/api/capsules')).json();render();}
+async function load(){var sg=localStorage.getItem('os_grade');if(sg)document.getElementById('gf').value=sg;ALL=await (await fetch('/api/capsules')).json();render();}
 function render(){const g=document.getElementById('gf').value;
  const list=g==='all'?ALL:ALL.filter(c=>String(c.grade)===g);
  document.getElementById('l').innerHTML=list.map(c=>

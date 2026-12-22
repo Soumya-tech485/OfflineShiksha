@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "sci-g7-motion-c1",
+      "title_en": "Speed is distance divided by time",
+      "title_hi": "चाल = दूरी बटा समय",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "sci-g7-motion-c1",
+      "text_en": "Speed tells how much distance is covered in one unit of time: speed = distance / time. Its common unit is metre per second or kilometre per hour. A distance-time graph that is a straight slanted line means constant speed.",
+      "text_hi": "चाल बताती है एक इकाई समय में कितनी दूरी तय हुई: चाल = दूरी / समय। इसकी इकाई मीटर/सेकंड या किमी/घंटा। सीधी तिरछी दूरी-समय रेखा स्थिर चाल दिखाती है।",
+      "examples": [],
+      "summary_en": "Speed is distance divided by time",
+      "summary_hi": "चाल = दूरी बटा समय"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "sci-g7-motion-q1",
+      "concept_id": "sci-g7-motion-c1",
+      "question_en": "A bus covers 60 km in 2 h. Speed?",
+      "question_hi": "बस 2 घंटे में 60 किमी। चाल?",
+      "options": [
+        {
+          "text": "30 km/h",
+          "misconception_id": ""
+        },
+        {
+          "text": "120 km/h",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "62 km/h",
+          "misconception_id": "MC-SPEED-MULT"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-SPEED-MULT": {
+      "desc_en": "Multiplies distance and time instead of dividing",
+      "desc_hi": "दूरी और समय को बाँटने के बजाय गुणा करता है",
+      "mini_lesson_en": "Speed = distance DIVIDED by time: 60 / 2 = 30 km/h.",
+      "mini_lesson_hi": "चाल = दूरी भाग समय: 60 / 2 = 30 किमी/घंटा।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "100 m in 20 s gives speed?",
+        "question_hi": "20 सेकंड में 100 मी तो चाल?",
+        "options": [
+          "5 m/s",
+          "2000 m/s",
+          "80 m/s"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

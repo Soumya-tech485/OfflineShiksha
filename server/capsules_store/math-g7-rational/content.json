@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "math-g7-rational-c1",
+      "title_en": "A rational number is p/q with q not zero",
+      "title_hi": "परिमेय संख्या p/q है जहाँ q शून्य नहीं",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "math-g7-rational-c1",
+      "text_en": "A rational number is any number written as p/q where q is not zero. Integers are rational because 5 = 5/1. The sign can sit in front; -3/4 and 3/-4 are the same value.",
+      "text_hi": "परिमेय संख्या वह है जिसे p/q रूप में लिखा जा सके और q शून्य न हो। पूर्णांक भी परिमेय हैं क्योंकि 5 = 5/1। चिन्ह आगे रख सकते हैं; -3/4 और 3/-4 समान हैं।",
+      "examples": [],
+      "summary_en": "A rational number is p/q with q not zero",
+      "summary_hi": "परिमेय संख्या p/q है जहाँ q शून्य नहीं"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "math-g7-rational-q1",
+      "concept_id": "math-g7-rational-c1",
+      "question_en": "Which is NOT rational?",
+      "question_hi": "कौन परिमेय नहीं है?",
+      "options": [
+        {
+          "text": "5",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "0",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "3/0",
+          "misconception_id": ""
+        }
+      ],
+      "correct": 2
+    }
+  ],
+  "misconceptions": {
+    "MC-ZERO-DEN": {
+      "desc_en": "Allows zero denominator",
+      "desc_hi": "शून्य हर स्वीकार करता है",
+      "mini_lesson_en": "q must not be zero; 3/0 is undefined, so it is not rational.",
+      "mini_lesson_hi": "q शून्य नहीं हो सकता; 3/0 अपरिभाषित है, इसलिए परिमेय नहीं।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "5 as a fraction is?",
+        "question_hi": "5 को भिन्न रूप में?",
+        "options": [
+          "5/1",
+          "1/5",
+          "0/5"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

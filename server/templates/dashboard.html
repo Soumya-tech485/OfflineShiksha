@@ -39,7 +39,8 @@
    {% else %}<p class="empty">Everyone is on track.</p>{% endif %}</div>
   <div class="card plain"><h2>Content gaps (AI refusals)</h2><div id="gaps"><p class="empty">Loading…</p></div></div>
   <div class="card plain"><h2>Feedback flags</h2><div id="fb"><p class="empty">Loading…</p></div></div>
-  <div class="card plain"><h2>Content trust</h2><div id="trust" class="okbox" style="margin:0">Checking signatures…</div>
+  <div class="card plain"><h2>Content requests from students</h2><div id="reqs"><p class="empty">Loading…</p></div></div>
+<div class="card plain"><h2>Content trust</h2><div id="trust" class="okbox" style="margin:0">Checking signatures…</div>
    <p class="sub" style="margin-top:12px"><a href="/delta">Delta patches & key revocation</a> · <a href="/export">Anonymized export</a> · <a href="/review">Review queue</a></p></div>
  </div>
 </main>
@@ -70,4 +71,7 @@ async function sendAs(){const fd=new FormData();
  fd.append('p',prompt('Teacher PIN:','1234'));
  const r=await fetch('/api/assign',{method:'POST',body:fd});
  document.getElementById('as-status').textContent=r.ok?'Sent to Class '+document.getElementById('as-grade').value:'Failed';}
+</script><script>
+(async()=>{try{const r=await (await fetch('/api/requests')).json();
+document.getElementById('reqs').innerHTML=r.length?('<table><tr><th>Chapter</th><th>Class</th><th>Asks</th></tr>'+r.map(x=>'<tr><td>'+x.title+'</td><td>'+x.grade+'</td><td><b>'+x.count+'</b></td></tr>').join('')+'</table>'):'<p class="empty">No requests yet.</p>';}catch(e){}})();
 </script></body></html>

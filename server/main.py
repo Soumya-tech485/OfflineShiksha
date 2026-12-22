@@ -128,3 +128,7 @@ _au.setup(app)
 # OFFLINE_STEP19_V1
 import assignment_extra as _as
 _as.setup(app)
+
+# OFFLINE_STEP22_V1
+import syllabus_extra as _sx
+_sx.setup(app)

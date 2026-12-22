@@ -19,11 +19,11 @@ Python FastAPI hub, SQLite with FTS5 search, Bayesian Knowledge Tracing for mast
 - Village distribution with delta patches and key revocation, designed for weeks without signal.
 - Tier-0 design: fully useful with zero LLM on the weakest phone; AI is an upgrade, never a dependency.
 ## Measured evidence from this build
-- Capsules built and signed: 2 (math-g7-fractions, sci-g7-heat)
-- Library size on disk: 16.8 KB
-- Students enrolled: 8 | Answer events recorded: 26
+- Capsules built and signed: 14 (math-g6-whole, math-g7-fractions, math-g7-integers, math-g7-rational, math-g7-simple-equations, math-g8-algebra, math-g8-exponents, sci-g6-plants, sci-g7-acids, sci-g7-heat, sci-g7-light, sci-g7-motion, sci-g8-cell, sci-g8-force)
+- Library size on disk: 72.7 KB
+- Students enrolled: 8 | Answer events recorded: 28
 - Distinct misconceptions detected: 5 | top: MC-ADD-DEN (6), MC-REMAINING (3), MC-INVERT (3)
-- Content gaps auto-logged from 'not sure': 0
+- Content gaps auto-logged from 'not sure': 2
 - Delta patch saving measured: 0.0% fewer bytes than shipping the full capsule
 - Device-lab benchmark runs: 0
 ## Feasibility

@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "math-g6-whole-c1",
+      "title_en": "Predecessor, successor and the number line",
+      "title_hi": "पूर्ववर्ती, उत्तरवर्ती और संख्या रेखा",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "math-g6-whole-c1",
+      "text_en": "Whole numbers are 0,1,2,3 and so on. The number just before a number is its predecessor and just after is its successor. On a number line, moving right means bigger and moving left means smaller.",
+      "text_hi": "पूर्ण संख्याएँ 0,1,2,3 आदि हैं। किसी संख्या के ठीक पहले वाली पूर्ववर्ती और ठीक बाद वाली उत्तरवर्ती कहलाती है। संख्या रेखा पर दाएँ जाने का मतलब बड़ा और बाएँ का मतलब छोटा।",
+      "examples": [],
+      "summary_en": "Predecessor, successor and the number line",
+      "summary_hi": "पूर्ववर्ती, उत्तरवर्ती और संख्या रेखा"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "math-g6-whole-q1",
+      "concept_id": "math-g6-whole-c1",
+      "question_en": "The predecessor of 100 is?",
+      "question_hi": "100 का पूर्ववर्ती कौन है?",
+      "options": [
+        {
+          "text": "99",
+          "misconception_id": ""
+        },
+        {
+          "text": "101",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "0",
+          "misconception_id": "MC-PRED-PLUS"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-PRED-PLUS": {
+      "desc_en": "Adds one instead of subtracting for predecessor",
+      "desc_hi": "पूर्ववर्ती के लिए जोड़ता है",
+      "mini_lesson_en": "Predecessor means the number BEFORE, so subtract 1. 100 - 1 = 99.",
+      "mini_lesson_hi": "पूर्ववर्ती का मतलब पहले वाली, इसलिए 1 घटाएँ। 100 - 1 = 99।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Successor of 99?",
+        "question_hi": "99 का उत्तरवर्ती?",
+        "options": [
+          "98",
+          "100",
+          "99"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

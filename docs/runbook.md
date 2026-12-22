@@ -1,26 +1,20 @@
-# OfflineShiksha - Demo-Day Runbook
-## 10 minutes before
-- Laptop charged, plugged in. Run ./run.sh and wait for 'Uvicorn running'.
-- Run python3 verify_all.py. Fix anything FAIL before anyone walks in.
-- Open these tabs: / (dashboard), /learn, /student, /review, /delta, /export.
-- Phone on the same Wi-Fi. Open http://<HUB_IP>:8000/student once so it caches.
-- Optional: start Ollama so the AI tutor answers live (else say AI is an upgrade, Tier 0 works without it).
-## The 90 seconds
-- Dashboard first: heatmap + who-needs-help. One laptop, zero internet.
-- Phone: open a capsule, switch to Hindi, answer a tagged wrong option.
-- Show the red misconception hint, then the re-test, then 'misconception fixed'.
-- Flag the item; refresh dashboard to show it arrive.
-- Ask the AI something off-syllabus; show 'I am not sure' and the Content Gaps card.
-- /review: publish blocked until approved; approve; publish + sign.
-- /delta: a one-sentence fix ships as kilobytes.
-- /export: wrong PIN 403; right PIN anonymized aggregates only.
-## Fallbacks if something breaks
-- Server down: ./run.sh (it self-heals and restarts).
-- Phone cannot reach hub: demo with two browser tabs on the laptop as 'two phones'.
-- No APK installed: use the PWA URL; it is the same product.
-- AI silent: pivot to 'Tier 0 needs no AI' and show lessons + quizzes offline.
-- Terminal paste corruption: create files in the editor, never via heredoc.
-## What you must NOT claim
-- No village pilot results yet. Say pilot is designed and gated, not completed.
-- No native APK unless you built it. Show the PWA or the APK you actually have.
-- No voice/OCR. Say deferred to Phase 3 by design, Tier 0 first.
+# Demo-Day Runbook (updated)
+## Before
+- ./run.sh then python3 verify_all.py; all CORE PASS.
+- Print submission.html, system_map.html, judge_qa.html, runbook.html.
+- Phone same Wi-Fi; open /student once; tap Save lessons for offline.
+## Demo beats
+- Dashboard: heatmap + who-needs-help + content-requests card.
+- Student: pick class -> full-year chapter list; open a READY chapter; switch Hindi.
+- Wrong tagged answer -> red misconception box -> re-test -> green fixed.
+- Request an in-preparation chapter -> appears in teacher content-requests.
+- AI in-syllabus doubt (any chapter of the class) -> grounded answer; off-syllabus -> not sure + logged.
+- Broadcast assignment -> student sees pinned banner -> Start assignment.
+- /review publish blocked until approved; approve; publish+sign.
+- /delta kilobytes fix; /export wrong PIN 403 then anonymized.
+## Fallbacks
+- Server down: ./run.sh. Phone can't reach: two laptop tabs as two phones.
+- Teacher pages ask PIN 1234 (change in server/hub_pin.txt).
+- AI offline: lessons/quizzes still work; say AI is an upgrade, Tier 0 never depends on it.
+## Do NOT claim
+- No village pilot yet. No voice/OCR (Phase 2-3). APK is debug-signed CI build.

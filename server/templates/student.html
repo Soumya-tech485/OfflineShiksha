@@ -76,12 +76,17 @@ async function start(){
  localStorage.setItem('os_grade',document.getElementById('grade-select').value);
  hide('login');await fetchAll();fetchAs();renderPicker();show('picker');
 }
-function renderPicker(){
- var list=ALL.filter(function(c){return String(c.grade)===grade();});
- var h=list.map(function(c){return '<button class="row" onclick="pick(\''+c.id+'\')"><div><b>'+c.title_en+'</b> · '+c.title_hi+
-  '<div class="sub">'+c.subject+' · Class '+c.grade+'</div></div><span class="chip br" style="margin-left:auto">Open</span></button>';}).join('');
- document.getElementById('pick-list').innerHTML=h||'<p class="empty">No lessons for this class yet.</p>';
+async function renderPicker(){
+ var g=grade();var syl=[];try{syl=await (await fetch('/api/syllabus?grade='+g)).json();}catch(e){syl=[];}
+ var h='',cur='';
+ syl.forEach(function(ch){
+  if(ch.subject!==cur){cur=ch.subject;h+='<div class="sub" style="margin:12px 0 6px;text-transform:uppercase;letter-spacing:.07em;font-weight:800">'+cur+'</div>';}
+  if(ch.ready){h+='<button class="row" onclick="pick(\''+ch.capsule_id+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'<div class="sub">'+ch.concepts+' concept(s) · ready to study</div></div><span class="chip ok" style="margin-left:auto">Open</span></button>';}
+  else{h+='<button class="row" onclick="req(\''+ch.id+'\',\''+ch.title_en.replace(/'/g,"")+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'<div class="sub">in preparation</div></div><span class="chip wn" style="margin-left:auto">Request</span></button>';}
+ });
+ document.getElementById('pick-list').innerHTML=h||'<p class="empty">No syllabus for this class yet.</p>';
 }
+function req(cid,title){queue('/api/request',{student_code:code,grade:grade(),chapter:cid,title:title});flush();uiToast('Request sent to teacher: '+title);}
 async function fetchAs(){try{var a=await (await fetch('/api/assignments?grade='+grade())).json();
  if(a.length){asCap=a[0].capsule_id;document.getElementById('as-title').textContent=a[0].title;
   document.getElementById('as-msg').textContent=a[0].msg;show('as-banner');}}catch(e){}}
@@ -123,8 +128,8 @@ function next(){ci++;load();}
 function flag(){var n=prompt('What is confusing?')||'';queue('/api/flag',{student_code:code,capsule_id:cap.manifest.id,item_id:cq?cq.id:'lesson',note:n});flush();uiToast('Flag sent to teacher');}
 async function askAI(){var q=document.getElementById('aq').value.trim();if(!q||!cap)return;
  var b=document.getElementById('abtn');b.textContent='Thinking…';b.disabled=true;
- var fd=new FormData();fd.append('question',q);fd.append('capsule_id',cap.manifest.id);fd.append('subject',cap.manifest.subject);
- try{var d=await (await fetch('/api/ask',{method:'POST',body:fd})).json();var r=document.getElementById('ar');r.textContent=d.answer;show('ar');}
+ var fd=new FormData();fd.append('question',q);fd.append('capsule_id',cap.manifest.id);fd.append('subject',cap.manifest.subject);fd.append('grade',grade());
+ try{var d=await (await fetch('/api/ask_global',{method:'POST',body:fd})).json();var r=document.getElementById('ar');r.textContent=d.answer;show('ar');}
  catch(e){var r2=document.getElementById('ar');r2.textContent='AI needs the teacher hub. Lessons and quizzes still work offline.';show('ar');}
  b.textContent='Ask';b.disabled=false;}
 </script></body></html>

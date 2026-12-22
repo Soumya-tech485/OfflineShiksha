@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "math-g8-exponents-c1",
+      "title_en": "Multiplying powers adds the exponents",
+      "title_hi": "घातों को गुणा करने पर घातांक जुड़ते हैं",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "math-g8-exponents-c1",
+      "text_en": "When you multiply powers with the same base, ADD the exponents: a^m x a^n = a^(m+n). When you divide, subtract them. The base never changes.",
+      "text_hi": "एक ही आधार की घातों को गुणा करने पर घातांक जुड़ते हैं: a^m x a^n = a^(m+n)। भाग देने पर घटते हैं। आधार नहीं बदलता।",
+      "examples": [],
+      "summary_en": "Multiplying powers adds the exponents",
+      "summary_hi": "घातों को गुणा करने पर घातांक जुड़ते हैं"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "math-g8-exponents-q1",
+      "concept_id": "math-g8-exponents-c1",
+      "question_en": "2^3 x 2^2 = ?",
+      "question_hi": "2^3 x 2^2 = ?",
+      "options": [
+        {
+          "text": "2^5",
+          "misconception_id": ""
+        },
+        {
+          "text": "2^6",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "4^5",
+          "misconception_id": "MC-MULT-EXP"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-MULT-EXP": {
+      "desc_en": "Multiplies the exponents instead of adding",
+      "desc_hi": "घातांक जोड़ने के बजाय गुणा करता है",
+      "mini_lesson_en": "Same base multiply -> add exponents: 3+2=5, so 2^5.",
+      "mini_lesson_hi": "एक ही आधार गुणा -> घातांक जोड़ें: 3+2=5, इसलिए 2^5।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "3^2 x 3^3 = ?",
+        "question_hi": "3^2 x 3^3 = ?",
+        "options": [
+          "3^5",
+          "3^6",
+          "9^5"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

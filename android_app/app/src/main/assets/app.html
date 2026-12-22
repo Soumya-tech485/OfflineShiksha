@@ -1,60 +1,79 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:14px;max-width:640px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-h1{color:#2563eb;font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px}
-.btn{display:block;width:100%;padding:13px;border:none;border-radius:11px;font-size:16px;font-weight:600;margin-top:8px;background:#2563eb;color:#fff}
-.sec{background:#e2e8f0;color:#334155}.opt{border:2px solid #e2e8f0;padding:13px;border-radius:10px;margin-bottom:8px;font-size:16px}
-.sel{border-color:#2563eb;background:#dbeafe;font-weight:600}.hide{display:none}
-.mc{background:#fef2f2;border-left:4px solid #dc2626;padding:13px;border-radius:8px;margin-top:12px}
-.ok{background:#f0fdf4;border-left:4px solid #16a34a;padding:13px;border-radius:8px;margin-top:12px}
-.row{display:flex;gap:8px}.row>button{flex:1;padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:600}
-.row>button.on{background:#2563eb;color:#fff}input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:15px;font-family:inherit}
-.pill{font-size:12px;background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px}
+:root{--bg:#f5f6fb;--sf:#fff;--sf2:#f8f9fd;--tx:#0d1220;--mu:#667085;--ln:#e6e8f0;--br:#4f46e5;--brs:#eef0ff;--ok:#0a8754;--oks:#e8f7ef;--wn:#b45309;--wns:#fdf4e3;--bd:#dc2653;--bds:#fdecef;--gd:linear-gradient(135deg,#4f46e5,#7c3aed 52%,#c026d3)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;line-height:1.55;padding:14px;max-width:640px;margin:auto}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -16px rgba(16,24,40,.18)}
+.hero{background:var(--gd);border:none;color:#fff}.hero h1,.hero p{color:#fff}h1{font-size:26px;margin:0 0 4px;letter-spacing:-.03em}h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--mu);font-size:13.5px}.hero .sub{color:rgba(255,255,255,.85)}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;background:var(--gd);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.ghost{background:var(--sf2);color:var(--tx);border:1px solid var(--ln)}.btn.warn{background:var(--wns);color:var(--wn);border:1px solid var(--wn)}
+.seg{display:flex;background:var(--sf2);border:1px solid var(--ln);border-radius:999px;padding:4px;gap:4px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px;color:var(--mu);font-weight:700;cursor:pointer}
+.seg button.on{background:var(--gd);color:#fff}
+input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px;font:inherit;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);cursor:pointer;font:inherit;color:var(--tx);margin-bottom:8px}
+.row b{font-size:15px}.chip{margin-left:auto;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.ok{background:var(--oks);color:var(--ok)}.chip.wn{background:var(--wns);color:var(--wn)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--ln);background:var(--sf);border-radius:14px;padding:14px 16px;margin-bottom:9px;font-size:16px;font-weight:600;cursor:pointer}
+.opt.sel{border-color:var(--br);background:var(--brs)}
+.mcbox{background:var(--bds);border-left:4px solid var(--bd);border-radius:12px;padding:14px;margin-top:12px}
+.okbox{background:var(--oks);border-left:4px solid var(--ok);border-radius:12px;padding:14px;margin-top:12px}
+.pillrow{display:flex;gap:8px;align-items:center;margin-bottom:12px}.pill{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.bd{background:var(--bds);color:var(--bd)}
+.hide{display:none!important}.aitxt{margin-top:12px;padding:14px;background:var(--sf2);border-radius:12px;border-left:4px solid var(--br);white-space:pre-wrap;font-size:15px}
 </style></head><body>
-<div class="card"><h1>📖 OfflineShiksha</h1><span class="pill" id="st">offline-ready</span>
-<div class="row" style="margin-top:10px"><button id="ben" class="on" onclick="lang='en';paint()">English</button><button id="bhi" onclick="lang='hi';paint()">हिंदी</button></div></div>
-<div class="card" id="pick"></div>
-<div class="card hide" id="lesson"><h2 id="lt"></h2><p id="lx" style="line-height:1.6"></p><button class="btn" onclick="startQuiz()">Start Quiz 📝</button></div>
-<div class="card hide" id="quiz"><h2 id="qq"></h2><div id="qo"></div><button class="btn sec hide" id="sub" onclick="check()">Submit</button></div>
-<div class="card hide" id="fb"><div id="fbc"></div><button class="btn hide" id="nx" onclick="next()">Next ➡️</button></div>
-<div class="card"><h2>🤖 Ask the AI Tutor</h2><textarea id="aq" rows="2" placeholder="Why do we need LCM?"></textarea><button class="btn" onclick="ask()">Ask ✨</button><div id="ar" class="hide" style="margin-top:10px"></div></div>
-<div class="card"><h2>🔄 Teacher hub</h2><input id="hub" placeholder="http://192.168.1.10:8000"><input id="code" placeholder="Student code" style="margin-top:8px">
-<button class="btn" onclick="save()">Save settings</button><button class="btn sec" onclick="sync()">Sync with teacher</button><div id="sy" style="margin-top:8px;font-size:14px"></div></div>
+<div class="card hero"><h1>OfflineShiksha</h1><p class="sub">Your whole year, in your pocket, with zero internet.</p>
+<div class="seg"><button id="ben" class="on" onclick="setLang('en')">English</button><button id="bhi" onclick="setLang('hi')">हिंदी</button></div></div>
+<div class="card" id="login"><h2>Enter classroom</h2>
+<input id="stu" value="STU011" placeholder="Student code">
+<select id="gs"><option value="6">Class 6</option><option value="7" selected>Class 7</option><option value="8">Class 8</option></select>
+<button class="btn" onclick="start()">Enter</button></div>
+<div class="card hide" id="picker"><div class="pillrow"><span class="pill ok" id="net">offline-ready</span><span class="pill bd" id="pend">0 pending</span>
+<button class="btn ghost" style="width:auto;margin:0 0 0 auto;padding:9px 14px" onclick="sync()">Sync</button></div>
+<div id="pl" class="stack"></div></div>
+<div class="card hide" id="lesson"><h2 id="lt"></h2><p id="lx" style="font-size:16px"></p><button class="btn" onclick="showQuiz()">Start quiz</button></div>
+<div class="card hide" id="quiz"><h2 id="qq"></h2><div id="qo"></div><button class="btn hide" id="sub" onclick="check()">Submit</button></div>
+<div class="card hide" id="fb"><div id="fbc"></div><button class="btn hide" id="next" onclick="next()">Next concept</button>
+<button class="btn warn" onclick="flag()">Flag confusing item</button></div>
+<div class="card hide" id="aicard"><h2>Ask the AI tutor</h2><textarea id="aq" rows="3" placeholder="Your doubt..."></textarea>
+<button class="btn" onclick="ask()">Ask</button><div id="ar" class="aitxt hide"></div></div>
+<div class="card hide" id="set"><h2>Teacher hub</h2><input id="hub" placeholder="http://192.168.1.5:8000">
+<button class="btn ghost" onclick="save()">Save settings</button></div>
 <script>
-var CAPS=JSON.parse(Android.capsules()),lang='en',cap=null,ci=0,cq=null,sel=-1,mode='main',rt=null;
-document.getElementById('hub').value=Android.hub();document.getElementById('code').value=Android.student();
-function pend(){document.getElementById('st').textContent=Android.pending()+' pending · offline-ready';}
-function save(){Android.setHub(document.getElementById('hub').value);Android.setStudent(document.getElementById('code').value);document.getElementById('sy').textContent='Saved ✅';}
-function sync(){document.getElementById('sy').textContent=Android.sync();pend();}
-function paint(){document.getElementById('ben').className=lang==='en'?'on':'';document.getElementById('bhi').className=lang==='hi'?'on':'';
- var h='<h2>📚 Capsules</h2>';for(var i=0;i<CAPS.length;i++){var c=CAPS[i];h+='<div class="opt" onclick="open_('+i+')">'+c.manifest['title_'+lang]+' <small>· '+c.manifest.subject+'</small></div>';}
- document.getElementById('pick').innerHTML=h;if(cap)lesson();}
-function open_(i){cap=CAPS[i];ci=0;document.getElementById('pick').classList.add('hide');lesson();}
-function show(id){document.getElementById(id).classList.remove('hide')}function hide(id){document.getElementById(id).classList.add('hide')}
-function lesson(){if(ci>=cap.concepts.length){document.getElementById('lt').textContent='🎉 Capsule complete';document.getElementById('lx').textContent='';show('lesson');hide('quiz');hide('fb');return;}
+var SYL={"6": {"mathematics": [{"num": 1, "id": "kn-num", "title_en": "Knowing Numbers", "title_hi": "संख्याओं को जानना", "capsule_id": "", "ready": false}, {"num": 2, "id": "whole", "title_en": "Whole Numbers", "title_hi": "पूर्ण संख्याएँ", "capsule_id": "math-g6-whole", "ready": true}, {"num": 3, "id": "play-num", "title_en": "Playing with Numbers", "title_hi": "संख्याओं से खेल", "capsule_id": "", "ready": false}, {"num": 4, "id": "geo-ideas", "title_en": "Basic Geometrical Ideas", "title_hi": "मूल ज्यामितीय अवधारणाएँ", "capsule_id": "", "ready": false}, {"num": 5, "id": "shapes", "title_en": "Understanding Elementary Shapes", "title_hi": "आकृतियों की समझ", "capsule_id": "", "ready": false}, {"num": 6, "id": "integers", "title_en": "Integers", "title_hi": "पूर्णांक", "capsule_id": "", "ready": false}, {"num": 7, "id": "fractions", "title_en": "Fractions", "title_hi": "भिन्न", "capsule_id": "", "ready": false}, {"num": 8, "id": "decimals", "title_en": "Decimals", "title_hi": "दशमलव", "capsule_id": "", "ready": false}, {"num": 9, "id": "algebra", "title_en": "Algebra", "title_hi": "बीजगणित", "capsule_id": "", "ready": false}, {"num": 10, "id": "ratio", "title_en": "Ratio and Proportion", "title_hi": "अनुपात और समानुपात", "capsule_id": "", "ready": false}, {"num": 11, "id": "symmetry", "title_en": "Symmetry", "title_hi": "सममिति", "capsule_id": "", "ready": false}, {"num": 12, "id": "pract-geo", "title_en": "Practical Geometry", "title_hi": "प्रायोगिक ज्यामिति", "capsule_id": "", "ready": false}], "science": [{"num": 1, "id": "food", "title_en": "Food: Where Does It Come From?", "title_hi": "भोजन: यह कहाँ से आता है?", "capsule_id": "", "ready": false}, {"num": 2, "id": "components", "title_en": "Components of Food", "title_hi": "भोजन के घटक", "capsule_id": "", "ready": false}, {"num": 3, "id": "fibre", "title_en": "Fibre to Fabric", "title_hi": "रेशे से कपड़ा", "capsule_id": "", "ready": false}, {"num": 4, "id": "sorting", "title_en": "Sorting Materials", "title_hi": "पदार्थों का वर्गीकरण", "capsule_id": "", "ready": false}, {"num": 5, "id": "separation", "title_en": "Separation of Substances", "title_hi": "पदार्थों का पृथक्करण", "capsule_id": "", "ready": false}, {"num": 6, "id": "changes", "title_en": "Changes Around Us", "title_hi": "हमारे चारों ओर परिवर्तन", "capsule_id": "", "ready": false}, {"num": 7, "id": "plants", "title_en": "Getting to Know Plants", "title_hi": "पौधों को जानना", "capsule_id": "sci-g6-plants", "ready": true}, {"num": 8, "id": "movement", "title_en": "Body Movements", "title_hi": "शरीर की गतिविधियाँ", "capsule_id": "", "ready": false}, {"num": 9, "id": "light", "title_en": "Light, Shadows, Reflections", "title_hi": "प्रकाश, छाया, परावर्तन", "capsule_id": "", "ready": false}, {"num": 10, "id": "water", "title_en": "Water", "title_hi": "जल", "capsule_id": "", "ready": false}]}, "7": {"mathematics": [{"num": 1, "id": "integers", "title_en": "Integers", "title_hi": "पूर्णांक", "capsule_id": "math-g7-integers", "ready": true}, {"num": 2, "id": "frac-dec", "title_en": "Fractions and Decimals", "title_hi": "भिन्न और दशमलव", "capsule_id": "math-g7-fractions", "ready": true}, {"num": 3, "id": "data", "title_en": "Data Handling", "title_hi": "आँकड़ों का प्रबंधन", "capsule_id": "", "ready": false}, {"num": 4, "id": "equations", "title_en": "Simple Equations", "title_hi": "सरल समीकरण", "capsule_id": "math-g7-simple-equations", "ready": true}, {"num": 5, "id": "lines", "title_en": "Lines and Angles", "title_hi": "रेखाएँ और कोण", "capsule_id": "", "ready": false}, {"num": 6, "id": "triangles", "title_en": "Triangles and Properties", "title_hi": "त्रिभुज और उनके गुण", "capsule_id": "", "ready": false}, {"num": 7, "id": "congruence", "title_en": "Congruence of Triangles", "title_hi": "त्रिभुजों की सर्वांगसमता", "capsule_id": "", "ready": false}, {"num": 8, "id": "compare", "title_en": "Comparing Quantities", "title_hi": "राशियों की तुलना", "capsule_id": "", "ready": false}, {"num": 9, "id": "rational", "title_en": "Rational Numbers", "title_hi": "परिमेय संख्याएँ", "capsule_id": "math-g7-rational", "ready": true}, {"num": 10, "id": "perimeter", "title_en": "Perimeter and Area", "title_hi": "परिमिति और क्षेत्रफल", "capsule_id": "", "ready": false}, {"num": 11, "id": "exp", "title_en": "Exponents and Powers", "title_hi": "घात और घातांक", "capsule_id": "", "ready": false}, {"num": 12, "id": "symmetry", "title_en": "Symmetry", "title_hi": "सममिति", "capsule_id": "", "ready": false}], "science": [{"num": 1, "id": "nutr-plants", "title_en": "Nutrition in Plants", "title_hi": "पौधों में पोषण", "capsule_id": "", "ready": false}, {"num": 2, "id": "nutr-animals", "title_en": "Nutrition in Animals", "title_hi": "जंतुओं में पोषण", "capsule_id": "", "ready": false}, {"num": 3, "id": "heat", "title_en": "Heat", "title_hi": "ऊष्मा", "capsule_id": "sci-g7-heat", "ready": true}, {"num": 4, "id": "acids", "title_en": "Acids, Bases and Salts", "title_hi": "अम्ल, क्षार और लवण", "capsule_id": "sci-g7-acids", "ready": true}, {"num": 5, "id": "phys-chem", "title_en": "Physical and Chemical Changes", "title_hi": "भौतिक व रासायनिक परिवर्तन", "capsule_id": "", "ready": false}, {"num": 6, "id": "weather", "title_en": "Weather and Climate", "title_hi": "मौसम और जलवायु", "capsule_id": "", "ready": false}, {"num": 7, "id": "soil", "title_en": "Soil", "title_hi": "मृदा", "capsule_id": "", "ready": false}, {"num": 8, "id": "respiration", "title_en": "Respiration in Organisms", "title_hi": "जीवों में श्वसन", "capsule_id": "", "ready": false}, {"num": 9, "id": "transport", "title_en": "Transportation in Living Beings", "title_hi": "जीवों में वहन", "capsule_id": "", "ready": false}, {"num": 10, "id": "motion", "title_en": "Motion and Time", "title_hi": "गति और समय", "capsule_id": "sci-g7-motion", "ready": true}, {"num": 11, "id": "current", "title_en": "Electric Current and Effects", "title_hi": "विद्युत धारा और प्रभाव", "capsule_id": "", "ready": false}, {"num": 12, "id": "light", "title_en": "Light", "title_hi": "प्रकाश", "capsule_id": "sci-g7-light", "ready": true}]}, "8": {"mathematics": [{"num": 1, "id": "rational", "title_en": "Rational Numbers", "title_hi": "परिमेय संख्याएँ", "capsule_id": "", "ready": false}, {"num": 2, "id": "linear-eq", "title_en": "Linear Equations", "title_hi": "रैखिक समीकरण", "capsule_id": "math-g8-algebra", "ready": true}, {"num": 3, "id": "quad", "title_en": "Understanding Quadrilaterals", "title_hi": "चतुर्भुजों की समझ", "capsule_id": "", "ready": false}, {"num": 4, "id": "data", "title_en": "Data Handling", "title_hi": "आँकड़ों का प्रबंधन", "capsule_id": "", "ready": false}, {"num": 5, "id": "squares", "title_en": "Squares and Square Roots", "title_hi": "वर्ग और वर्गमूल", "capsule_id": "", "ready": false}, {"num": 6, "id": "cubes", "title_en": "Cubes and Cube Roots", "title_hi": "घन और घनमूल", "capsule_id": "", "ready": false}, {"num": 7, "id": "compare", "title_en": "Comparing Quantities", "title_hi": "राशियों की तुलना", "capsule_id": "", "ready": false}, {"num": 8, "id": "mensuration", "title_en": "Mensuration", "title_hi": "क्षेत्रमिति", "capsule_id": "", "ready": false}, {"num": 9, "id": "exp", "title_en": "Exponents and Powers", "title_hi": "घात और घातांक", "capsule_id": "math-g8-exponents", "ready": true}, {"num": 10, "id": "prop", "title_en": "Direct and Inverse Proportion", "title_hi": "सीधा और प्रतिलोम अनुपात", "capsule_id": "", "ready": false}, {"num": 11, "id": "factor", "title_en": "Factorisation", "title_hi": "गुणनखंडन", "capsule_id": "", "ready": false}, {"num": 12, "id": "graphs", "title_en": "Introduction to Graphs", "title_hi": "आलेखों का परिचय", "capsule_id": "", "ready": false}], "science": [{"num": 1, "id": "crop", "title_en": "Crop Production and Management", "title_hi": "फसल उत्पादन और प्रबंधन", "capsule_id": "", "ready": false}, {"num": 2, "id": "microbes", "title_en": "Microorganisms: Friend and Foe", "title_hi": "सूक्ष्मजीव: मित्र और शत्रु", "capsule_id": "", "ready": false}, {"num": 3, "id": "combustion", "title_en": "Combustion and Flame", "title_hi": "दहन और ज्वाला", "capsule_id": "", "ready": false}, {"num": 4, "id": "force", "title_en": "Force and Pressure", "title_hi": "बल और दाब", "capsule_id": "sci-g8-force", "ready": true}, {"num": 5, "id": "friction", "title_en": "Friction", "title_hi": "घर्षण", "capsule_id": "", "ready": false}, {"num": 6, "id": "sound", "title_en": "Sound", "title_hi": "ध्वनि", "capsule_id": "", "ready": false}, {"num": 7, "id": "light", "title_en": "Light", "title_hi": "प्रकाश", "capsule_id": "", "ready": false}, {"num": 8, "id": "cell", "title_en": "Cell: Structure and Functions", "title_hi": "कोशिका: संरचना और कार्य", "capsule_id": "sci-g8-cell", "ready": true}, {"num": 9, "id": "repro-animals", "title_en": "Reproduction in Animals", "title_hi": "जंतुओं में जनन", "capsule_id": "", "ready": false}, {"num": 10, "id": "adolescence", "title_en": "Reaching the Age of Adolescence", "title_hi": "किशोरावस्था की ओर", "capsule_id": "", "ready": false}, {"num": 11, "id": "pollution", "title_en": "Pollution of Air and Water", "title_hi": "वायु और जल का प्रदूषण", "capsule_id": "", "ready": false}, {"num": 12, "id": "stars", "title_en": "Stars and the Solar System", "title_hi": "तारे और सौर मंडल", "capsule_id": "", "ready": false}]}};var CAPS=JSON.parse(Android.capsules());
+var lang='en',code='STU011',cap=null,ci=0,cq=null,cqR=null,sel=-1,mode='main';
+function show(i){document.getElementById(i).classList.remove('hide')}function hide(i){document.getElementById(i).classList.add('hide')}
+function grade(){return localStorage.getItem('os_grade')||'7'}
+function pend(){document.getElementById('pend').textContent=Android.pending()+' pending'}
+function save(){Android.setHub(document.getElementById('hub').value);Android.setStudent(code)}
+function sync(){document.getElementById('pend').textContent=Android.sync();pend()}
+function start(){code=document.getElementById('stu').value||'STU011';localStorage.setItem('os_grade',document.getElementById('gs').value);
+ document.getElementById('hub').value=Android.hub();hide('login');show('picker');show('aicard');show('set');renderPicker();pend()}
+function setLang(l){lang=l;document.getElementById('ben').className=l==='en'?'on':'';document.getElementById('bhi').className=l==='hi'?'on':'';if(cap)lesson();if(cq)render()}
+function renderPicker(){var g=grade(),s=SYL[g]||{},h='',cur='';
+ for(var subj in s){h+='<div class="sub" style="margin:10px 0 6px;text-transform:uppercase;letter-spacing:.07em;font-weight:800">'+subj+'</div>';
+  s[subj].forEach(function(ch){ if(ch.ready){h+='<button class="row" onclick="pick(\''+ch.capsule_id+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'</div><span class="chip ok">Open</span></button>';}
+   else{h+='<button class="row" onclick="req(\''+ch.id+'\',\''+ch.title_en.replace(/'/g,'')+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'<div class="sub">in preparation</div></div><span class="chip wn">Request</span></button>';} });}
+ document.getElementById('pl').innerHTML=h}
+function req(cid,t){Android.queue(JSON.stringify({path:'/api/request',data:{student_code:code,grade:grade(),chapter:cid,title:t}}));pend()}
+function pick(id){for(var i=0;i<CAPS.length;i++)if(CAPS[i].manifest.id===id){cap=CAPS[i];ci=0;hide('picker');lesson();return}}
+function lesson(){if(ci>=cap.concepts.length){document.getElementById('lt').textContent='Chapter complete';document.getElementById('lx').textContent='';show('lesson');hide('quiz');hide('fb');return}
  var c=cap.concepts[ci],l=null;for(var i=0;i<cap.lessons.length;i++)if(cap.lessons[i].concept_id===c.id)l=cap.lessons[i];
- document.getElementById('lt').textContent=c['title_'+lang];document.getElementById('lx').textContent=l['text_'+lang];
- show('lesson');hide('quiz');hide('fb');}
-function startQuiz(){var c=cap.concepts[ci];cq=null;for(var i=0;i<cap.quizzes.length;i++)if(cap.quizzes[i].concept_id===c.id)cq=cap.quizzes[i];
- mode='main';sel=-1;render();hide('lesson');show('quiz');}
-function render(){var q=mode==='main'?cq:rt;document.getElementById('qq').textContent=q['question_'+lang];
- var b=document.getElementById('qo');b.innerHTML='';sel=-1;hide('sub');
- for(var i=0;i<q.options.length;i++){(function(i){var o=q.options[i],t=typeof o==='string'?o:o.text;var d=document.createElement('div');
-  d.className='opt';d.textContent=t;d.onclick=function(){sel=i;var all=document.querySelectorAll('#qo .opt');
-  for(var k=0;k<all.length;k++)all[k].className='opt';d.className='opt sel';show('sub');};b.appendChild(d);})(i);}}
-function send(qid,con,ch,ok,mc){Android.queue(JSON.stringify({path:'/api/submit_result',data:{student_code:Android.student(),
- capsule_id:cap.manifest.id,question_id:qid,concept_id:con,chosen:ch,correct:ok?1:0,misconception_id:mc}}));pend();}
+ document.getElementById('lt').textContent=c['title_'+lang];document.getElementById('lx').textContent=l['text_'+lang];show('lesson');hide('quiz');hide('fb')}
+function showQuiz(){var c=cap.concepts[ci];cq=null;for(var i=0;i<cap.quizzes.length;i++)if(cap.quizzes[i].concept_id===c.id)cq=cap.quizzes[i];mode='main';sel=-1;render();hide('lesson');show('quiz')}
+function render(){var q=mode==='main'?cq:cqR;document.getElementById('qq').textContent=q['question_'+lang];var b=document.getElementById('qo');b.innerHTML='';sel=-1;hide('sub');
+ q.options.forEach(function(o,i){var t=typeof o==='string'?o:o.text;var d=document.createElement('button');d.className='opt';d.textContent=t;
+  d.onclick=function(){sel=i;var a=b.querySelectorAll('.opt');for(var k=0;k<a.length;k++)a[k].className='opt';d.className='opt sel';show('sub')};b.appendChild(d)})}
+function send(qid,con,ch,ok,mc){Android.queue(JSON.stringify({path:'/api/submit_result',data:{student_code:code,capsule_id:cap.manifest.id,question_id:qid,concept_id:con,chosen:ch,correct:ok?1:0,misconception_id:mc}}));pend()}
 function check(){if(sel<0)return;
- if(mode==='main'){var ok=sel===cq.correct,mc=cq.options[sel].misconception_id||'';send(cq.id,cq.concept_id,sel,ok,mc);
-  hide('quiz');show('fb');hide('nx');
-  if(ok){document.getElementById('fbc').innerHTML='<div class="ok"><b>✅ Correct!</b></div>';show('nx');}
-  else{var m=cap.misconceptions[mc];document.getElementById('fbc').innerHTML='<b>❌ Not quite</b><div class="mc"><b>Hint ('+mc+')</b><p>'+m['mini_lesson_'+lang]+'</p></div>';
-   if(m.retest){rt=m.retest;mode='retest';render();show('quiz');hide('fb');}}}
- else{var ok2=sel===rt.correct;send(cq.id+'-retest',cq.concept_id,sel,ok2,'');hide('quiz');show('fb');
-  document.getElementById('fbc').innerHTML=ok2?'<div class="ok"><b>✅ Re-test passed! Misconception fixed.</b></div>':'<div class="mc"><b>Review again tomorrow.</b></div>';show('nx');mode='main';}}
-function next(){ci++;lesson();}
-function ask(){var q=document.getElementById('aq').value;if(!q||!cap)return;
- var a=Android.ask(q,cap.manifest.id,cap.manifest.subject);document.getElementById('ar').innerHTML='<b>🤖</b> '+a;show('ar');}
-paint();pend();
+ if(mode==='main'){var ok=sel===cq.correct,mc=cq.options[sel].misconception_id||'';send(cq.id,cq.concept_id,sel,ok,mc);hide('quiz');show('fb');hide('next');
+  if(ok){document.getElementById('fbc').innerHTML='<div class="okbox"><b>Correct.</b> This concept is sticking.</div>';show('next')}
+  else{var m=cap.misconceptions[mc]||{};document.getElementById('fbc').innerHTML='<div class="mcbox"><b>Not quite.</b> '+((m['mini_lesson_'+lang])||'Review and retry.')+'</div>';
+   if(m.retest){cqR=m.retest;mode='retest';render();show('quiz');hide('fb')}}}
+ else{var ok2=sel===cqR.correct;send(cq.id+'-retest',cq.concept_id,sel,ok2,'');hide('quiz');show('fb');
+  document.getElementById('fbc').innerHTML=ok2?'<div class="okbox"><b>Re-test passed.</b> Misconception fixed.</div>':'<div class="mcbox">Review again tomorrow.</div>';show('next');mode='main'}}
+function next(){ci++;lesson()}
+function flag(){var n=prompt('What is confusing?')||'';Android.queue(JSON.stringify({path:'/api/flag',data:{student_code:code,capsule_id:cap.manifest.id,item_id:cq?cq.id:'lesson',note:n}}));pend()}
+function ask(){var q=document.getElementById('aq').value.trim();if(!q||!cap)return;var a=Android.ask(q,cap.manifest.id,cap.manifest.subject);
+ var r=document.getElementById('ar');r.textContent=a;show('ar')}
 </script></body></html>

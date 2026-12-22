@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "sci-g7-acids-c1",
+      "title_en": "Litmus tells acid from base",
+      "title_hi": "लिटमस अम्ल और क्षार बताता है",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "sci-g7-acids-c1",
+      "text_en": "Acids turn blue litmus red; bases turn red litmus blue. Lemon and vinegar are acids; soap and baking soda are bases. Turmeric stays yellow in acid and turns red in base.",
+      "text_hi": "अम्ल नीले लिटमस को लाल करते हैं; क्षार लाल लिटमस को नीला। नींबू और सिरका अम्ल हैं; साबुन और खाने वाला सोडा क्षार। हल्दी अम्ल में पीली रहती है, क्षार में लाल।",
+      "examples": [],
+      "summary_en": "Litmus tells acid from base",
+      "summary_hi": "लिटमस अम्ल और क्षार बताता है"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "sci-g7-acids-q1",
+      "concept_id": "sci-g7-acids-c1",
+      "question_en": "Blue litmus turns red in?",
+      "question_hi": "नीला लिटमस लाल किसमें होता है?",
+      "options": [
+        {
+          "text": "Acid",
+          "misconception_id": ""
+        },
+        {
+          "text": "Base",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Salt water",
+          "misconception_id": "MC-LITMUS-FLIP"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-LITMUS-FLIP": {
+      "desc_en": "Swaps which litmus changes in acid",
+      "desc_hi": "अम्ल में कौन सा लिटमस बदलता है, उलटा समझता है",
+      "mini_lesson_en": "Acid attacks BLUE litmus and turns it red. Remember A-B: Acid-Blue.",
+      "mini_lesson_hi": "अम्ल नीले लिटमस को लाल करता है। याद रखें: अम्ल-नीला।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Soap is a?",
+        "question_hi": "साबुन क्या है?",
+        "options": [
+          "Acid",
+          "Base",
+          "Neutral"
+        ],
+        "correct": 1
+      }
+    }
+  }
+}

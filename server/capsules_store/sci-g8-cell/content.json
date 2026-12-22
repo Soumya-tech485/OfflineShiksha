@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "sci-g8-cell-c1",
+      "title_en": "The cell is the basic unit of life",
+      "title_hi": "कोशिका जीवन की मूल इकाई है",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "sci-g8-cell-c1",
+      "text_en": "Every living body is made of cells, the smallest unit of life. The nucleus controls the cell, the cytoplasm holds the parts, and the cell membrane controls what enters and leaves. Plant cells add a cell wall and chloroplasts; animal cells do not.",
+      "text_hi": "हर जीवित शरीर कोशिकाओं से बना है, जो जीवन की सबसे छोटी इकाई हैं। केन्द्रक कोशिका को नियंत्रित करता है, कोशिकाद्रव्य अंगों को थामे रहता है, और झिल्ली आना-जाना नियंत्रित करती है। पादप कोशिका में भित्ति और हरितलवक होते हैं; जंतु कोशिका में नहीं।",
+      "examples": [],
+      "summary_en": "The cell is the basic unit of life",
+      "summary_hi": "कोशिका जीवन की मूल इकाई है"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "sci-g8-cell-q1",
+      "concept_id": "sci-g8-cell-c1",
+      "question_en": "Which is found only in plant cells?",
+      "question_hi": "सिर्फ पादप कोशिका में क्या है?",
+      "options": [
+        {
+          "text": "Cell wall",
+          "misconception_id": ""
+        },
+        {
+          "text": "Nucleus",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Membrane",
+          "misconception_id": "MC-CELL-ALL"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-CELL-ALL": {
+      "desc_en": "Thinks all cell parts are in both plant and animal cells",
+      "desc_hi": "सोचता है सभी भाग दोनों कोशिकाओं में समान",
+      "mini_lesson_en": "Cell wall and chloroplasts are plant-only; nucleus and membrane are in both.",
+      "mini_lesson_hi": "भित्ति और हरितलवक सिर्फ पादप में; केन्द्रक व झिल्ली दोनों में।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Control centre of the cell?",
+        "question_hi": "कोशिका का नियंत्रण केंद्र?",
+        "options": [
+          "Nucleus",
+          "Wall",
+          "Cytoplasm"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

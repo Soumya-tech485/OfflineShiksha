@@ -1,0 +1,63 @@
+{
+  "concepts": [
+    {
+      "id": "sci-g8-force-c1",
+      "title_en": "Pressure is force per unit area",
+      "title_hi": "दाब = प्रति इकाई क्षेत्रफल बल",
+      "prereq": []
+    }
+  ],
+  "lessons": [
+    {
+      "concept_id": "sci-g8-force-c1",
+      "text_en": "A push or pull is a force. Pressure is that force spread over an area: pressure = force / area. The same force on a smaller area gives more pressure, which is why a nail has a sharp tip.",
+      "text_hi": "धक्का या खिंचाव बल है। दाब वह बल है जो क्षेत्रफल पर बँटा हो: दाब = बल / क्षेत्रफल। कम क्षेत्रफल पर वही बल अधिक दाब देता है, इसलिए कील नुकीली होती है।",
+      "examples": [],
+      "summary_en": "Pressure is force per unit area",
+      "summary_hi": "दाब = प्रति इकाई क्षेत्रफल बल"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "sci-g8-force-q1",
+      "concept_id": "sci-g8-force-c1",
+      "question_en": "Same force on smaller area gives?",
+      "question_hi": "कम क्षेत्रफल पर वही बल देता है?",
+      "options": [
+        {
+          "text": "More pressure",
+          "misconception_id": ""
+        },
+        {
+          "text": "Less pressure",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "Same pressure",
+          "misconception_id": "MC-PRESS-INV"
+        }
+      ],
+      "correct": 0
+    }
+  ],
+  "misconceptions": {
+    "MC-PRESS-INV": {
+      "desc_en": "Thinks smaller area means less pressure",
+      "desc_hi": "सोचता है कम क्षेत्रफल पर दाब कम",
+      "mini_lesson_en": "Pressure = force / area, so shrinking area RAISES pressure.",
+      "mini_lesson_hi": "दाब = बल / क्षेत्रफल, इसलिए क्षेत्रफल घटने पर दाब बढ़ता है।",
+      "activity_en": "5-min: work two examples on the board.",
+      "activity_hi": "5 मिनट: बोर्ड पर दो उदाहरण हल करें।",
+      "retest": {
+        "question_en": "Nail tip is sharp to?",
+        "question_hi": "कील नुकीली क्यों?",
+        "options": [
+          "Raise pressure",
+          "Lower pressure",
+          "Look thin"
+        ],
+        "correct": 0
+      }
+    }
+  }
+}

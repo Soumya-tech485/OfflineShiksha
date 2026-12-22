@@ -1,0 +1,30 @@
+[
+  {
+    "chapter": "math-g7-fractions",
+    "grade": 7,
+    "subject": "mathematics",
+    "notes_en": "Fractions: numerator counts parts taken, denominator counts equal parts of the whole. To add or subtract, make denominators equal using the LCM, then combine numerators only. Never add denominators. Compare by making denominators equal or converting to decimals.",
+    "notes_hi": "भिन्न: अंश लिए गए भाग गिनता है, हर पूरे के बराबर भाग। जोड़/घटाव के लिए लघुत्तम समापवर्त्य से हर बराबर करें, फिर केवल अंश जोड़ें। हर कभी न जोड़ें। तुलना हर बराबर करके या दशमलव बनाकर।"
+  },
+  {
+    "chapter": "math-g7-integers",
+    "grade": 7,
+    "subject": "mathematics",
+    "notes_en": "Integers: negatives, zero, positives on a number line. Adding same signs keeps the sign and adds magnitudes; different signs subtract magnitudes and keep the bigger sign. Subtracting a number = adding its opposite. Product of two negatives is positive.",
+    "notes_hi": "पूर्णांक: संख्या रेखा पर ऋण, शून्य, धन। समान चिन्ह जोड़ने पर चिन्ह वही, मान जुड़ें; भिन्न चिन्हों पर मान घटें और बड़े वाला चिन्ह। घटाना = विपरीत जोड़ना। दो ऋण का गुणन धन।"
+  },
+  {
+    "chapter": "sci-g7-heat",
+    "grade": 7,
+    "subject": "science",
+    "notes_en": "Heat is energy that flows from hot to cold; temperature measures hotness with a thermometer in degree Celsius. Conduction needs contact (metals good, wood poor), convection needs fluid movement, radiation needs no medium (sun). Heat and temperature are different: more mass at same temperature holds more heat.",
+    "notes_hi": "ऊष्मा गर्म से ठंडी की ओर बहती ऊर्जा है; तापमान थर्मामीटर से डिग्री सेल्सियस में। चालन के लिए स्पर्श (धातु अच्छे, लकड़ी नहीं), संवहन में तरल गति, विकिरण को माध्यम नहीं चाहिए (सूर्य)। ऊष्मा और तापमान अलग: समान ताप पर अधिक द्रव्यमान में अधिक ऊष्मा।"
+  },
+  {
+    "chapter": "sci-g7-acids",
+    "grade": 7,
+    "subject": "science",
+    "notes_en": "Acids taste sour and turn blue litmus red (lemon, vinegar). Bases taste bitter, feel soapy, turn red litmus blue (soap, lime). Neutral substances change neither. Acid + base gives salt + water (neutralisation), often with heat. Turmeric is a natural indicator: red in base.",
+    "notes_hi": "अम्ल खट्टे, नीला लिटमस लाल (नींबू, सिरका)। क्षार कड़वे, फिसलन भरे, लाल लिटमस नीला (साबुन, चूना)। उदासीन दोनों नहीं बदलते। अम्ल + क्षार = लवण + जल (उदासीनीकरण), प्रायः गर्मी सहित। हल्दी क्षार में लाल।"
+  }
+]

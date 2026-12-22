@@ -29,10 +29,11 @@ input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.
 <input id="pin" type="password" placeholder="Teacher PIN" value="1234">
 <button class="btn" style="background:#fff;color:#4f46e5;box-shadow:none" onclick="login()">Connect</button></div>
 <div id="app" class="hide">
-<div class="seg"><button id="tb" class="on" onclick="showTab('dash')">Dashboard</button>
-<button id="ta" onclick="showTab('assign')">Broadcast</button>
-<button id="tr" onclick="showTab('reqs')">Requests</button>
-<button id="te" onclick="showTab('export')">Export</button></div>
+<div class="seg"><button id="b-dash" class="on" onclick="showTab('dash')">Dashboard</button>
+<button id="b-assign" onclick="showTab('assign')">Broadcast</button>
+<button id="b-students" onclick="showTab('students')">Students</button>
+<button id="b-reqs" onclick="showTab('reqs')">Requests</button>
+<button id="b-export" onclick="showTab('export')">Export</button></div>
 <div id="dash" class="tab show">
 <div class="card"><h2>Class overview</h2><div id="kpi"></div></div>
 <div class="card"><h2>Misconception heatmap</h2><div id="hm"></div></div>
@@ -45,6 +46,7 @@ input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.
 <label>Message</label><textarea id="as-msg" rows="2">Complete the quiz by Friday</textarea>
 <button class="btn" onclick="sendAs()">Send to class</button>
 <span id="as-status" style="margin-top:10px;font-weight:700;color:var(--ok)"></span></div></div>
+<div id="students" class="tab"><div class="card"><h2>Student roster</h2><div id="stu-list"></div><label>New student name</label><input id="st-name" placeholder="e.g. Diya Sharma"><label>Class</label><select id="st-grade"><option>6</option><option selected>7</option><option>8</option></select><button class="btn" onclick="addSt()">Add student & get code</button><p id="st-out" style="margin-top:10px;font-weight:800;color:var(--ok)"></p></div></div>
 <div id="reqs" class="tab"><div class="card"><h2>Content requests from students</h2><div id="reqs-list"></div></div></div>
 <div id="export" class="tab">
 <div class="card"><h2>Anonymized export</h2><p class="sub">Export class-level aggregates (no names, no codes). PIN-protected.</p>
@@ -61,7 +63,7 @@ function login(){HUB=document.getElementById('hub-url').value.replace(/\/$/,'');
 function showTab(t){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('show'));
  document.getElementById(t).classList.add('show');
  document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('on'));
- document.getElementById('t'+t[0]).classList.add('on');}
+ document.getElementById('b-'+t).classList.add('on');}
 async function load(){
  var caps=await (await fetch(HUB+'/api/capsules')).json();
  document.getElementById('as-cap').innerHTML=caps.map(c=>'<option value="'+c.id+'">'+c.title_en+'</option>').join('');
@@ -73,7 +75,7 @@ async function load(){
  document.getElementById('hm').innerHTML=Object.entries(hm).map(([k,v])=>'<div class="hm"><span class="chip bd">'+k+'</span><div class="bar"><div class="fill" style="width:'+(v/mx*100)+'%"></div></div><b>'+v+'</b></div>').join('')||'<p class="sub">No misconceptions yet.</p>';
  document.getElementById('help').innerHTML=help.length?help.map(h=>'<div class="row"><b>'+h.student+'</b><div class="sub">'+h.concept+' · '+Math.round(h.pct*100)+'%</div><span class="chip wn">Needs help</span></div>').join(''):'<p class="sub">Everyone is on track.</p>';
  var reqs=await (await fetch(HUB+'/api/requests')).json();
- document.getElementById('reqs-list').innerHTML=reqs.length?reqs.map(r=>'<div class="row"><b>'+r.title+'</b><div class="sub">Class '+r.grade+' · '+r.count+' asks</div></div>').join(''):'<p class="sub">No requests yet.</p>';}
+ var st=await (await fetch(HUB+'/api/students')).json();document.getElementById('stu-list').innerHTML=st.map(x=>'<div class="row"><b>'+x.code+'</b><div class="sub">'+x.name+' · Class '+x.grade+'</div></div>').join('')||'<p class="sub">No students yet.</p>';document.getElementById('reqs-list').innerHTML=reqs.length?reqs.map(r=>'<div class="row"><b>'+r.title+'</b><div class="sub">Class '+r.grade+' · '+r.count+' asks</div></div>').join(''):'<p class="sub">No requests yet.</p>';}
 async function sendAs(){var fd=new FormData();
  fd.append('grade',document.getElementById('as-grade').value);fd.append('capsule_id',document.getElementById('as-cap').value);
  fd.append('title',document.getElementById('as-title').value);fd.append('msg',document.getElementById('as-msg').value);
@@ -82,4 +84,8 @@ async function sendAs(){var fd=new FormData();
  document.getElementById('as-status').textContent=r.ok?'Sent to Class '+document.getElementById('as-grade').value+'!':'Failed';}
 async function exportData(){var r=await fetch(HUB+'/api/export',{method:'POST',body:new URLSearchParams({p:document.getElementById('pin').value})});
  var d=await r.json();document.getElementById('export-out').textContent=JSON.stringify(d,null,2);}
+async function addSt(){var fd=new FormData();fd.append('name',document.getElementById('st-name').value);
+ fd.append('grade',document.getElementById('st-grade').value);fd.append('p',document.getElementById('pin').value);
+ var r=await fetch(HUB+'/api/students',{method:'POST',body:fd});var d=await r.json();
+ document.getElementById('st-out').textContent=r.ok?('Added! Share code: '+d.code):'Failed (check PIN)';load();}
 </script></body></html>

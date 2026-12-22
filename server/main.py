@@ -140,3 +140,7 @@ app.mount("/teacher-app", StaticFiles(directory="../teacher-app/public", html=Tr
 @app.get("/teacher-app/")
 async def teacher_app_root():
     return FileResponse("../teacher-app/public/index.html")
+
+# OFFLINE_STEP27_V1
+import roster_extra as _rx
+_rx.setup(app)

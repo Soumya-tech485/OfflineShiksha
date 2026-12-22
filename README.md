@@ -1,49 +1,39 @@
-# OfflineShiksha
+# OfflineShiksha — offline learning network for rural India
 
-One teacher laptop becomes a village hub. Students learn bilingual
+One teacher device becomes a village hub. Students learn bilingual
 (English + Hindi), misconception-aware capsules on any budget phone over
-local Wi-Fi. No internet, no cloud, no data cost. Content spreads
-village-to-village on signed, content-addressed chunks.
+local Wi-Fi. No internet, no cloud, no data cost.
 
-## Run the hub (laptop)
+## Components
 
-    ./run.sh
-    hostname -I | awk '{print $1}'
+| Folder | What it is | Who installs it |
+|---|---|---|
+| `server/` | Hub: FastAPI backend, capsule library, SQLite, grounded AI, dashboard | Teacher / NGO (laptop, Pi, or cloud) |
+| `teacher-app/` | Mobile teacher app (installable PWA): dashboard, broadcast, review, export | Teacher (phone) |
+| `student-app/` | Native Android student app (Tier 0 offline + Tier 1 on-device AI path) | Student (phone) |
+| `server/templates/student.html` | Student web app / PWA (Tier 0, zero install) | Student (any browser) |
+| `deploy/` | Dockerfile, systemd unit, one-click server installer | Ops / NGO |
+| `docs/` | Install guides, system map, runbook, judge Q&A | Everyone |
 
-Open http://localhost:8000 (teacher dashboard) and
-http://HUB_IP:8000/student (phone, same Wi-Fi).
+## Quick start (3 commands)
 
-## Install the student app on a phone
+    ./deploy/install_server.sh     # once: creates venv + installs deps
+    ./product.sh server            # starts the hub
+    ./product.sh urls              # prints every app URL for this machine
 
-Web app, no build: open http://HUB_IP:8000/student, then Chrome menu,
-Add to Home screen, then tap Save lessons for offline. Works in
-airplane mode.
+## Install paths
 
-Native APK: download OfflineShiksha.apk from the latest GitHub Release,
-tap to install.
+- **Server**: `docs/INSTALL_SERVER.md` (laptop, Docker, or systemd service)
+- **Teacher app**: `docs/INSTALL_TEACHER.md` (one-tap PWA install on phone)
+- **Student app**: `docs/INSTALL_STUDENT.md` (PWA or APK, offline-first)
 
-## Download the APK
+## Trust and privacy
 
-Built automatically by GitHub Actions on every push and published on
-every v* tag. Stable link (replace OWNER/REPO):
+Every capsule is Ed25519-signed; tampered content is rejected. Unreviewed
+content cannot publish. Student data never leaves the hub; exports are
+PIN-protected anonymized aggregates only (DPDP-safe by architecture).
 
-    https://github.com/OWNER/REPO/releases/latest/download/OfflineShiksha.apk
+## How the APK is built
 
-## What is inside
-
-- Teacher hub + dashboard: misconception heatmap with 5-min activities,
-  who-needs-help, BKT mastery, content gaps, feedback, Ed25519 trust.
-- Capsule factory: authoring, automatic checks, staging, teacher review
-  gate, publish + sign.
-- Student app: bilingual lessons, tagged quizzes, misconception routing
-  + re-test, offline queue, grounded AI tutor.
-- Distribution: signed chunks, USB/SD seeding, tamper rejection,
-  resumable sync, delta patches, key revocation.
-- Privacy: on-hub data, PIN-protected anonymized-aggregates-only export.
-
-## How the APK gets built
-
-.github/workflows/build-apk.yml installs JDK 17 + Android SDK + Gradle
-8.7 on a GitHub runner, runs gradle assembleDebug, and attaches
-OfflineShiksha.apk to the Release. Private signing keys are gitignored
-and never leave the hub.
+`.github/workflows/build-apk.yml` builds `student-app/` on GitHub runners
+and publishes `OfflineShiksha.apk` to Releases on every `v*` tag.

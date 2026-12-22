@@ -31,8 +31,8 @@ if [ ! -x "$TOOLS/gradle/gradle-8.7/bin/gradle" ]; then
   python3 "$ROOT/scripts/fetch.py" https://services.gradle.org/distributions/gradle-8.7-bin.zip "$TOOLS/gradle"
 fi
 GRADLE="$TOOLS/gradle/gradle-8.7/bin/gradle"
-echo "sdk.dir=$AND" > "$ROOT/android_app/local.properties"
-cd "$ROOT/android_app"
+echo "sdk.dir=$AND" > "$ROOT/student-app/local.properties"
+cd "$ROOT/student-app"
 "$GRADLE" assembleDebug --no-daemon
 mkdir -p "$ROOT/dist"
 cp app/build/outputs/apk/debug/app-debug.apk "$ROOT/dist/OfflineShiksha.apk"

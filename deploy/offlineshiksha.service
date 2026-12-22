@@ -1,0 +1,10 @@
+[Unit]
+Description=OfflineShiksha Hub
+After=network.target
+[Service]
+WorkingDirectory=/opt/offlineshiksha/server
+ExecStart=/opt/offlineshiksha/venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000
+Restart=always
+User=offlineshiksha
+[Install]
+WantedBy=multi-user.target

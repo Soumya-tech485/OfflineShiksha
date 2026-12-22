@@ -26,11 +26,11 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Point AGP at the SDK
-        run: echo "sdk.dir=$ANDROID_HOME" > android_app/local.properties
+        run: echo "sdk.dir=$ANDROID_HOME" > student-app/local.properties
       - name: Assemble debug APK
-        run: cd android_app && gradle assembleDebug --no-daemon --stacktrace
+        run: cd student-app && gradle assembleDebug --no-daemon --stacktrace
       - name: Stage renamed APK
-        run: cp android_app/app/build/outputs/apk/debug/app-debug.apk OfflineShiksha.apk && ls -lh OfflineShiksha.apk
+        run: cp student-app/app/build/outputs/apk/debug/app-debug.apk OfflineShiksha.apk && ls -lh OfflineShiksha.apk
       - uses: actions/upload-artifact@v4
         with:
           name: OfflineShiksha-apk

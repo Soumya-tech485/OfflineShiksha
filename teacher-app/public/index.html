@@ -50,7 +50,7 @@ input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.
 <div id="reqs" class="tab"><div class="card"><h2>Content requests from students</h2><div id="reqs-list"></div></div></div>
 <div id="export" class="tab">
 <div class="card"><h2>Anonymized export</h2><p class="sub">Export class-level aggregates (no names, no codes). PIN-protected.</p>
-<button class="btn" onclick="exportData()">Generate export</button>
+<button class="btn" onclick="exportData()">Generate export</button><button class="btn ghost" onclick="doBackup()">Download hub backup</button><label style="margin-top:10px">Restore from backup file</label><input type="file" id="rst-file"><button class="btn warn" onclick="doRestore()">Restore hub</button><p id="bk-out" style="margin-top:10px;font-weight:800;color:var(--ok)"></p>
 <pre id="export-out" style="margin-top:12px;background:var(--sf2);padding:12px;border-radius:12px;font-size:13px;white-space:pre-wrap"></pre></div></div>
 </div>
 <script>
@@ -88,4 +88,9 @@ async function addSt(){var fd=new FormData();fd.append('name',document.getElemen
  fd.append('grade',document.getElementById('st-grade').value);fd.append('p',document.getElementById('pin').value);
  var r=await fetch(HUB+'/api/students',{method:'POST',body:fd});var d=await r.json();
  document.getElementById('st-out').textContent=r.ok?('Added! Share code: '+d.code):'Failed (check PIN)';load();}
+function doBackup(){location.href=HUB+'/api/backup?p='+encodeURIComponent(document.getElementById('pin').value);}
+async function doRestore(){var f=document.getElementById('rst-file').files[0];if(!f){alert('Choose a backup file first');return;}
+ var fd=new FormData();fd.append('p',document.getElementById('pin').value);fd.append('file',f);
+ var r=await fetch(HUB+'/api/restore',{method:'POST',body:fd});
+ document.getElementById('bk-out').textContent=r.ok?'Restored. Reload the app to see data.':'Restore failed (wrong PIN or bad file)';load();}
 </script></body></html>

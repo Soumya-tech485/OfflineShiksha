@@ -144,3 +144,7 @@ async def teacher_app_root():
 # OFFLINE_STEP27_V1
 import roster_extra as _rx
 _rx.setup(app)
+
+# OFFLINE_STEP28_V1
+import backup_extra as _bk
+_bk.setup(app)

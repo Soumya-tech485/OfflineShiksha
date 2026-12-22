@@ -25,12 +25,29 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Decode release keystore (only if secrets exist)
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > release.keystore
+          printf 'storeFile=../release.keystore\nstorePassword=${{ secrets.KEY_PASSWORD }}\nkeyAlias=offlineshiksha\nkeyPassword=${{ secrets.KEY_PASSWORD }}\n' > student-app/keystore.properties
       - name: Point AGP at the SDK
         run: echo "sdk.dir=$ANDROID_HOME" > student-app/local.properties
-      - name: Assemble debug APK
+      - name: Assemble signed release APK
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        run: cd student-app && gradle assembleRelease --no-daemon --stacktrace
+      - name: Assemble debug APK (fallback when no secrets)
+        if: ${{ secrets.KEYSTORE_BASE64 == '' }}
         run: cd student-app && gradle assembleDebug --no-daemon --stacktrace
-      - name: Stage renamed APK
-        run: cp student-app/app/build/outputs/apk/debug/app-debug.apk OfflineShiksha.apk && ls -lh OfflineShiksha.apk
+      - name: Stage APK
+        run: |
+          if [ -f student-app/app/build/outputs/apk/release/app-release.apk ]; then
+            cp student-app/app/build/outputs/apk/release/app-release.apk OfflineShiksha.apk
+            echo "SIGNED RELEASE BUILD"
+          else
+            cp student-app/app/build/outputs/apk/debug/app-debug.apk OfflineShiksha.apk
+            echo "DEBUG FALLBACK BUILD"
+          fi
+          ls -lh OfflineShiksha.apk
       - uses: actions/upload-artifact@v4
         with:
           name: OfflineShiksha-apk
@@ -42,4 +59,4 @@ jobs:
         with:
           files: OfflineShiksha.apk
           name: OfflineShiksha APK
-          body: Auto-built Android APK (debug-signed).
+          body: Android APK. Release-signed when repo secrets are configured.

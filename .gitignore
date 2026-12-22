@@ -32,3 +32,8 @@ usb_sim/
 village2_store/
 village3_store/
 delta_demo/
+
+release.keystore
+release_credentials.txt
+release_keystore.b64.txt
+keystore.properties

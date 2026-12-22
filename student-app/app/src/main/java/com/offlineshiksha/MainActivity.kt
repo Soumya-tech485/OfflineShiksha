@@ -122,4 +122,11 @@ class MainActivity : Activity() {
             return c.inputStream.bufferedReader().use { it.readText() }
         }
     }
+
+    @JavascriptInterface
+    fun openUrl(url: String) {
+        val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+        i.flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+        applicationContext.startActivity(i)
+    }
 }

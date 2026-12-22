@@ -30,7 +30,7 @@ input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.
 <button class="btn" onclick="start()">Enter</button></div>
 <div class="card hide" id="picker"><div class="pillrow"><span class="pill ok" id="net">offline-ready</span><span class="pill bd" id="pend">0 pending</span>
 <button class="btn ghost" style="width:auto;margin:0 0 0 auto;padding:9px 14px" onclick="sync()">Sync</button></div>
-<div id="pl" class="stack"></div></div>
+<div id="asb" class="hide" style="border:1.5px solid var(--wn);background:var(--wns);border-radius:14px;padding:13px 15px;margin-bottom:8px"><b id="ast"></b><p id="asm" class="sub" style="margin:4px 0"></p><button class="btn" style="margin:0" onclick="openAs()">Start assignment</button></div><div id="upd" class="row hide"><div><b>App update available</b><div class="sub">Tap to download the new APK</div></div><span class="chip wn" onclick="doUpdate()">Update</span></div><div id="pl" class="stack"></div></div>
 <div class="card hide" id="lesson"><h2 id="lt"></h2><p id="lx" style="font-size:16px"></p><button class="btn" onclick="showQuiz()">Start quiz</button></div>
 <div class="card hide" id="quiz"><h2 id="qq"></h2><div id="qo"></div><button class="btn hide" id="sub" onclick="check()">Submit</button></div>
 <div class="card hide" id="fb"><div id="fbc"></div><button class="btn hide" id="next" onclick="next()">Next concept</button>
@@ -48,15 +48,17 @@ function pend(){document.getElementById('pend').textContent=Android.pending()+' 
 function save(){Android.setHub(document.getElementById('hub').value);Android.setStudent(code)}
 function sync(){document.getElementById('pend').textContent=Android.sync();pend()}
 function start(){code=document.getElementById('stu').value||'STU011';localStorage.setItem('os_grade',document.getElementById('gs').value);
- document.getElementById('hub').value=Android.hub();hide('login');show('picker');show('aicard');show('set');renderPicker();pend()}
+ document.getElementById('hub').value=Android.hub();hide('login');show('picker');show('aicard');show('set');renderPicker();pend();live();}
 function setLang(l){lang=l;document.getElementById('ben').className=l==='en'?'on':'';document.getElementById('bhi').className=l==='hi'?'on':'';if(cap)lesson();if(cq)render()}
-function renderPicker(){var g=grade(),s=SYL[g]||{},h='',cur='';
+function renderPicker(){var g=grade(),s=JSON.parse(localStorage.getItem('os_syl_'+g)||'null')||SYL[g]||{},h='',cur='';
  for(var subj in s){h+='<div class="sub" style="margin:10px 0 6px;text-transform:uppercase;letter-spacing:.07em;font-weight:800">'+subj+'</div>';
   s[subj].forEach(function(ch){ if(ch.ready){h+='<button class="row" onclick="pick(\''+ch.capsule_id+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'</div><span class="chip ok">Open</span></button>';}
    else{h+='<button class="row" onclick="req(\''+ch.id+'\',\''+ch.title_en.replace(/'/g,'')+'\')"><div><b>'+ch.num+'. '+ch.title_en+'</b> · '+ch.title_hi+'<div class="sub">in preparation</div></div><span class="chip wn">Request</span></button>';} });}
  document.getElementById('pl').innerHTML=h}
 function req(cid,t){Android.queue(JSON.stringify({path:'/api/request',data:{student_code:code,grade:grade(),chapter:cid,title:t}}));pend()}
-function pick(id){for(var i=0;i<CAPS.length;i++)if(CAPS[i].manifest.id===id){cap=CAPS[i];ci=0;hide('picker');lesson();return}}
+function pick(id){for(var i=0;i<CAPS.length;i++)if(CAPS[i].manifest.id===id){cap=CAPS[i];ci=0;hide('picker');lesson();return}
+ var c=JSON.parse(localStorage.getItem('os_cap_'+id)||'null');if(c){cap=c;ci=0;hide('picker');lesson();return}
+ fetch(HUBU()+'/api/capsules/'+id+'/content').then(r=>r.json()).then(d=>{localStorage.setItem('os_cap_'+id,JSON.stringify(d));cap=d;ci=0;hide('picker');lesson();}).catch(e=>alert('Lesson not on this phone yet. Connect to the hub once.'));}
 function lesson(){if(ci>=cap.concepts.length){document.getElementById('lt').textContent='Chapter complete';document.getElementById('lx').textContent='';show('lesson');hide('quiz');hide('fb');return}
  var c=cap.concepts[ci],l=null;for(var i=0;i<cap.lessons.length;i++)if(cap.lessons[i].concept_id===c.id)l=cap.lessons[i];
  document.getElementById('lt').textContent=c['title_'+lang];document.getElementById('lx').textContent=l['text_'+lang];show('lesson');hide('quiz');hide('fb')}
@@ -76,4 +78,21 @@ function next(){ci++;lesson()}
 function flag(){var n=prompt('What is confusing?')||'';Android.queue(JSON.stringify({path:'/api/flag',data:{student_code:code,capsule_id:cap.manifest.id,item_id:cq?cq.id:'lesson',note:n}}));pend()}
 function ask(){var q=document.getElementById('aq').value.trim();if(!q||!cap)return;var a=Android.ask(q,cap.manifest.id,cap.manifest.subject);
  var r=document.getElementById('ar');r.textContent=a;show('ar')}
+function HUBU(){return (document.getElementById('hub').value||Android.hub()).replace(/\/$/,'')}
+function openAs(){if(curAs)pick(curAs.capsule_id)}
+function doUpdate(){var m=JSON.parse(localStorage.getItem('os_meta')||'null');if(m&&m.apk)Android.openUrl(m.apk)}
+async function live(){var u=HUBU();if(!u)return;var g=grade();
+ try{
+  var syl=await (await fetch(u+'/api/syllabus?grade='+g)).json();
+  var grp={};syl.forEach(function(ch){(grp[ch.subject]=grp[ch.subject]||[]).push(ch)});
+  localStorage.setItem('os_syl_'+g,JSON.stringify(grp));
+  for(var subj in grp){for(var i=0;i<grp[subj].length;i++){var ch=grp[subj][i];
+   if(ch.ready&&ch.capsule_id&&!localStorage.getItem('os_cap_'+ch.capsule_id)){
+    try{var d=await (await fetch(u+'/api/capsules/'+ch.capsule_id+'/content')).json();localStorage.setItem('os_cap_'+ch.capsule_id,JSON.stringify(d));}catch(e){}}}}
+  var as=await (await fetch(u+'/api/assignments?grade='+g)).json();
+  if(as.length){curAs=as[0];document.getElementById('ast').textContent=curAs.title;document.getElementById('asm').textContent=curAs.msg;document.getElementById('asb').classList.remove('hide');}
+  var meta=await (await fetch(u+'/api/app_meta')).json();localStorage.setItem('os_meta',JSON.stringify(meta));
+  if(meta.version&&meta.version!==APP_VERSION)document.getElementById('upd').classList.remove('hide');
+  renderPicker();
+ }catch(e){}}
 </script></body></html>

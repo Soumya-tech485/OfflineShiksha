@@ -148,3 +148,9 @@ _rx.setup(app)
 # OFFLINE_STEP28_V1
 import backup_extra as _bk
 _bk.setup(app)
+
+# OFFLINE_STEP30_V1
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+import update_extra as _ux
+_ux.setup(app)

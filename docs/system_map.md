@@ -1,27 +1,12 @@
-# OfflineShiksha - Sutra coverage map
+# OfflineShiksha — Production System Map
 
-- **§1 Offline knowledge layer; swap the capsule** -> Multi-capsule engine; maths + science + health + agriculture on one engine  _see: /learn_
-- **§4 Component 1 Capsule Factory** -> Authoring tool + automatic checks + staging + review gate + sign-on-publish  _see: /author, /review_
-- **§4 Component 2 Student App** -> Bilingual web app, installable PWA, and native APK project with bundled capsules  _see: /student, android_app/_
-- **§4 Component 3 Hub Mode** -> FastAPI teacher hub: content server, sync point, PIN-protected  _see: run.sh, /_
-- **§4 Component 4 Sync Layer** -> Content-addressed chunks, resumable pull, dedup, signed-only, USB/SD seeding  _see: /api/sync/*, scripts/mule_*.py_
-- **§4 Component 5 Teacher Dashboard** -> Mastery map, misconception heatmap + 5-min activity, who-needs-help, feedback  _see: /_
-- **§5 Device tiers** -> Tier 0 = full app with zero LLM; Tier 2 = hub-only Qwen2.5-1.5B; APK bundles Tier 0  _see: /student, /api/ask_
-- **§6 Capsule format** -> manifest + concepts + lessons + quizzes(tagged) + misconceptions(retest) + Ed25519 signature  _see: server/capsules_store/_
-- **§6 Delta patches** -> One-lesson fix ships as kilobytes; measured savings shown  _see: /delta_
-- **§7 Factory checks + review** -> Answer verification, reading level, tag integrity; unreviewed never ships  _see: step15.py, /review_
-- **§7 Factory metrics** -> Teacher edit rate + approval rate  _see: /api/review/metrics_
-- **§8.1.15 Misconception routing + re-test** -> Wrong option -> exact mini-lesson -> re-test  _see: /student_
-- **§8.1.16 Streaks + mastery map, no leaderboards** -> Per-student progress, private  _see: /me_
-- **§8.1.17 Search** -> SQLite FTS5 keyword search across all capsules  _see: /learn search box_
-- **§8.2 Grounded Q&A + 'not sure'** -> Retrieval-first; refusal logged as a content gap back to the factory  _see: /api/ask, Content Gaps card_
-- **§8.4 Resource rules measured** -> Device lab: cold start, fetch, RAM, battery delta per handset  _see: /bench_
-- **§9 Misconception engine (BKT)** -> Bayesian knowledge tracing mastery, on-hub, private  _see: server/database.py_
-- **§10 Hub PIN + dashboard v1** -> All four dashboard features, fully offline  _see: /_
-- **§11.43 User-triggered sync** -> Explicit Sync button + offline queue; never always-on background  _see: student app Sync_
-- **§11.46-48 Chunks, signed-only, append-only logs** -> Tampered chunk rejected; queue merges without conflicts  _see: scripts/mule_demo.py_
-- **§11 Fallbacks USB/SD + mule day** -> usb_sim seeding demo; resumable  _see: scripts/mule_demo.py_
-- **§12 Privacy + DPDP** -> On-hub storage; anonymized concept-level export behind teacher PIN  _see: /export_
-- **§12 Signed updates + revocation** -> Ed25519 verify; one-click key revocation invalidates every capsule  _see: /delta_
-- **§15-16 Gates + pilot metrics** -> Benchmarks + auto-filled pilot proposal with real numbers  _see: /proposal, /bench_
-- **NOT BUILT (deliberate)** -> Voice/ASR + capsule audio (deferred by decision), camera OCR (infeasible on Tier 0), Nearby star (used documented hotspot fallback), LoRA adapters + embeddings (Phase 2-3), Keystore encryption + parental consent (pre-launch legal)  _see: docs/runbook.html_
+- **Teacher LAN Hub** -> FastAPI + SQLite (`server/main.py`, port `8000`) serving both browser PWAs and Android APKs over local Wi-Fi with zero internet.
+- **Browser Student App (zero install)** -> `/student` (`server/templates/student_v3.html`): full-year syllabus, 365-day routine, chapter tests, instant explanations, adaptive doubt-fixer drill (2-in-a-row mastery), grounded AI doubt tutor, points & leaderboard.
+- **Android Student App** -> `student-app/`: Kotlin WebView wrapper bundling all 14 verified capsules offline + `SharedPreferences` sync queue + Tier-1 on-device `llama.cpp` fallback.
+- **Browser Teacher App (zero install)** -> `/teacher-app/` (`teacher-app/public/index.html`) + Desktop Dashboard `/` (`server/templates/dashboard.html`).
+- **Android Teacher App** -> `teacher-app-android/`: Kotlin WebView wrapper for class overview, ranks, strengths & weaknesses, misconception heatmap, AI gaps, roster, broadcast & PIN-gated backup/export.
+- **Automatic Sync** -> Idempotent `/api/sync/push` batch endpoint (`client_uid` deduplication) + `/api/sync/bundle` offline cache snapshot + 15s auto-sync & online reconnect trigger.
+- **Grounded Local AI (Anti-Hallucination)** -> `server/ai_engine.py` (auto-detects installed Ollama `qwen2.5:1.5b` / `0.5b`): 3-gate retrieval coverage check, strict system prompt, post-generation overlap guard, source citations, Tier-0 verified-excerpt fallback, and gap logging back to teachers.
+- **Trust & Security** -> OpenSSL Ed25519 manifest signature + `content_sha256` hash verification (`server/extras.py`), key revocation (`server/revocation.py`), delta patching (`server/delta.py`), USB mule chunk sync (`server/mule.py`), and PIN-protected anonymized DPDP exports.
+- **Adaptive Mastery (BKT)** -> Bayesian Knowledge Tracing (`server/database.py`) computing `p_known` per student/concept + `doubts_solved` tracking.
+- **Deployment** -> `run.sh`, `product.sh`, `deploy/Dockerfile`, `deploy/offlineshiksha.service`, `deploy/nginx.conf`, and `.github/workflows/build-apk.yml` (builds both APKs).

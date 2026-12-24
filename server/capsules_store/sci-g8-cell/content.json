@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "cq2",
+      "concept_id": "sci-g8-cell-c1",
+      "question_en": "Which structure is found in PLANT cells but NOT animal cells?",
+      "question_hi": "कौन सी संरचना केवल पादप कोशिका में होती है?",
+      "options": [
+        {
+          "text": "Cell wall",
+          "misconception_id": ""
+        },
+        {
+          "text": "Nucleus",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Cytoplasm",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Cell membrane",
+          "misconception_id": "MC-CELL-ALL"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Plant cells have a rigid outer cell wall (and chloroplasts) that animal cells do not have.",
+      "explanation_hi": "पादप कोशिकाओं में कठोर कोशिका भित्ति (और हरितलवक) होते हैं जो जंतु कोशिका में नहीं होते।"
+    },
+    {
+      "id": "cq3",
+      "concept_id": "sci-g8-cell-c1",
+      "question_en": "Which part controls all activities of the cell?",
+      "question_hi": "कोशिका की सभी गतिविधियों का नियंत्रण कौन करता है?",
+      "options": [
+        {
+          "text": "Nucleus",
+          "misconception_id": ""
+        },
+        {
+          "text": "Cell wall",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Vacuole",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Water",
+          "misconception_id": "MC-CELL-ALL"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "The nucleus acts like the brain/control center of the cell.",
+      "explanation_hi": "केंद्रक (न्यूक्लियस) कोशिका के नियंत्रण केंद्र की तरह कार्य करता है।"
+    },
+    {
+      "id": "cq4",
+      "concept_id": "sci-g8-cell-c1",
+      "question_en": "What is the basic structural unit of all living organisms?",
+      "question_hi": "सभी जीवों की मूल संरचनात्मक इकाई क्या है?",
+      "options": [
+        {
+          "text": "Cell",
+          "misconception_id": ""
+        },
+        {
+          "text": "Organ",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Bone",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Leaf",
+          "misconception_id": "MC-CELL-ALL"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Just like bricks make a wall, cells are the building blocks of all living things.",
+      "explanation_hi": "जैसे ईंटें दीवार बनाती हैं, वैसे ही कोशिकाएं सभी जीवों की निर्माण इकाई हैं।"
+    },
+    {
+      "id": "cq5",
+      "concept_id": "sci-g8-cell-c1",
+      "question_en": "Chloroplasts help plant cells to:",
+      "question_hi": "हरितलवक (क्लोरोप्लास्ट) पादप कोशिका की क्या मदद करते हैं?",
+      "options": [
+        {
+          "text": "Make food via photosynthesis",
+          "misconception_id": ""
+        },
+        {
+          "text": "Pump blood",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Digest soil",
+          "misconception_id": "MC-CELL-ALL"
+        },
+        {
+          "text": "Move legs",
+          "misconception_id": "MC-CELL-ALL"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Chloroplasts hold green chlorophyll which traps sunlight to make food.",
+      "explanation_hi": "क्लोरोप्लास्ट में क्लोरोफिल होता है जो धूप लेकर भोजन बनाता है।"
     }
   ],
   "misconceptions": {

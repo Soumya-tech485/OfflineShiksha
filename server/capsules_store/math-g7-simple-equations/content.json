@@ -38,6 +38,114 @@
         }
       ],
       "correct": 1
+    },
+    {
+      "id": "eq2",
+      "concept_id": "math-g7-simple-equations-c1",
+      "question_en": "Solve: x + 5 = 12",
+      "question_hi": "हल करें: x + 5 = 12",
+      "options": [
+        {
+          "text": "17",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "7",
+          "misconception_id": ""
+        },
+        {
+          "text": "6",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "5",
+          "misconception_id": "MC-ONE-SIDE"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Subtract 5 from both sides: x = 12 - 5 = 7.",
+      "explanation_hi": "दोनों पक्षों से 5 घटाएं: x = 12 - 5 = 7।"
+    },
+    {
+      "id": "eq3",
+      "concept_id": "math-g7-simple-equations-c1",
+      "question_en": "Solve: 3x = 18",
+      "question_hi": "हल करें: 3x = 18",
+      "options": [
+        {
+          "text": "15",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "6",
+          "misconception_id": ""
+        },
+        {
+          "text": "54",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "21",
+          "misconception_id": "MC-ONE-SIDE"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Divide both sides by 3: x = 18 ÷ 3 = 6.",
+      "explanation_hi": "दोनों पक्षों को 3 से भाग दें: x = 18 ÷ 3 = 6।"
+    },
+    {
+      "id": "eq4",
+      "concept_id": "math-g7-simple-equations-c1",
+      "question_en": "Solve: x - 4 = 9",
+      "question_hi": "हल करें: x - 4 = 9",
+      "options": [
+        {
+          "text": "5",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "13",
+          "misconception_id": ""
+        },
+        {
+          "text": "36",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "4",
+          "misconception_id": "MC-ONE-SIDE"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Add 4 to both sides: x = 9 + 4 = 13.",
+      "explanation_hi": "दोनों पक्षों में 4 जोड़ें: x = 9 + 4 = 13।"
+    },
+    {
+      "id": "eq5",
+      "concept_id": "math-g7-simple-equations-c1",
+      "question_en": "Solve: 2x + 1 = 9",
+      "question_hi": "हल करें: 2x + 1 = 9",
+      "options": [
+        {
+          "text": "5",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "4",
+          "misconception_id": ""
+        },
+        {
+          "text": "8",
+          "misconception_id": "MC-ONE-SIDE"
+        },
+        {
+          "text": "3",
+          "misconception_id": "MC-ONE-SIDE"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "First subtract 1 (2x = 8), then divide by 2 → x = 4.",
+      "explanation_hi": "पहले 1 घटाएं (2x = 8), फिर 2 से भाग दें → x = 4।"
     }
   ],
   "misconceptions": {

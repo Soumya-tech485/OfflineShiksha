@@ -41,6 +41,114 @@
         }
       ],
       "correct": 1
+    },
+    {
+      "id": "aq2",
+      "concept_id": "linear-eq",
+      "question_en": "Solve: 5x = 35",
+      "question_hi": "हल करें: 5x = 35",
+      "options": [
+        {
+          "text": "30",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "7",
+          "misconception_id": ""
+        },
+        {
+          "text": "40",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "5",
+          "misconception_id": "MC-ADD-INST"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Divide both sides by 5: x = 35 ÷ 5 = 7.",
+      "explanation_hi": "दोनों पक्षों को 5 से भाग दें: x = 35 ÷ 5 = 7।"
+    },
+    {
+      "id": "aq3",
+      "concept_id": "linear-eq",
+      "question_en": "Solve: 2x - 6 = 10",
+      "question_hi": "हल करें: 2x - 6 = 10",
+      "options": [
+        {
+          "text": "2",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "8",
+          "misconception_id": ""
+        },
+        {
+          "text": "4",
+          "misconception_id": "MC-IGNORE-X"
+        },
+        {
+          "text": "16",
+          "misconception_id": "MC-ADD-INST"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Add 6 to both sides (2x = 16), then divide by 2 → x = 8.",
+      "explanation_hi": "दोनों पक्षों में 6 जोड़ें (2x = 16), फिर 2 से भाग दें → x = 8।"
+    },
+    {
+      "id": "aq4",
+      "concept_id": "linear-eq",
+      "question_en": "If 3x + 2 = 2x + 7, what is x?",
+      "question_hi": "यदि 3x + 2 = 2x + 7 हो, तो x क्या है?",
+      "options": [
+        {
+          "text": "5",
+          "misconception_id": ""
+        },
+        {
+          "text": "9",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "1",
+          "misconception_id": "MC-IGNORE-X"
+        },
+        {
+          "text": "3",
+          "misconception_id": "MC-ADD-INST"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Move 2x left and 2 right: 3x - 2x = 7 - 2 → x = 5.",
+      "explanation_hi": "2x बाएँ और 2 दाएँ ले जाएं: 3x - 2x = 7 - 2 → x = 5।"
+    },
+    {
+      "id": "aq5",
+      "concept_id": "linear-eq",
+      "question_en": "Check: Is x = 4 the solution to 3x - 2 = 10?",
+      "question_hi": "जांचें: क्या x = 4, 3x - 2 = 10 का हल है?",
+      "options": [
+        {
+          "text": "Yes, because 3(4)-2 = 10",
+          "misconception_id": ""
+        },
+        {
+          "text": "No, it gives 14",
+          "misconception_id": "MC-ADD-INST"
+        },
+        {
+          "text": "No, it gives 6",
+          "misconception_id": "MC-IGNORE-X"
+        },
+        {
+          "text": "Cannot tell",
+          "misconception_id": "MC-IGNORE-X"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Substitute x = 4: 3 × 4 - 2 = 12 - 2 = 10, which matches the RHS!",
+      "explanation_hi": "x = 4 रखें: 3 × 4 - 2 = 12 - 2 = 10 — दोनों पक्ष बराबर हैं!"
     }
   ],
   "misconceptions": {

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/teacher-app/manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<title>OfflineShiksha · Teacher</title>
+<style>
+:root{
+  --bg:#f4f5fb;--sf:#ffffff;--sf2:#f7f8fd;--tx:#0d1220;--mu:#647087;--ln:#e4e7f2;
+  --br:#4f46e5;--brs:#eef0ff;--ok:#0a8754;--oks:#e7f7ef;--wn:#b45309;--wns:#fef4e2;
+  --bd:#dc2653;--bds:#fdecef;--gd:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#c026d3);
+  --sh:0 1px 2px rgba(15,23,42,.05),0 10px 26px -14px rgba(15,23,42,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.5;padding:0 0 80px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.lg{width:30px;height:30px;border-radius:9px;background:var(--gd);display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero{background:var(--gd);border:none;color:#fff}
+.hero .sub{color:rgba(255,255,255,.86)}
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.025em}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mu);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border:none;border-radius:12px;background:var(--gd);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}
+.btn.g{background:var(--sf2);color:var(--tx);border:1px solid var(--ln)}
+.btn.wn{background:var(--wns);color:var(--wn);border:1px solid var(--wn)}
+.btn.w{background:#fff;color:var(--br)}
+.btn.sm{width:auto;padding:6px 11px;font-size:12px;margin:0;border-radius:9px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--sf2);border:1px solid var(--ln);border-radius:13px;padding:11px 8px;text-align:center}
+.kpi b{display:block;font-size:22px;font-weight:800}
+.kpi span{font-size:10.5px;color:var(--mu);font-weight:700;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.chip.ok{background:var(--oks);color:var(--ok)}.chip.wn{background:var(--wns);color:var(--wn)}
+.chip.bd{background:var(--bds);color:var(--bd)}.chip.br{background:var(--brs);color:var(--br)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border:1px solid var(--ln);border-radius:13px;background:var(--sf);cursor:pointer;font:inherit;color:var(--tx);margin-bottom:8px}
+.row:hover{border-color:var(--br)}
+.hm{display:grid;grid-template-columns:120px 1fr 28px;gap:8px;align-items:center;margin-bottom:6px}
+.hm .act{grid-column:1/-1;font-size:12px;color:var(--mu);margin:-2px 0 8px}
+.bar{height:8px;background:var(--ln);border-radius:999px;overflow:hidden}.fill{height:100%;background:var(--gd);border-radius:999px}
+input,select,textarea{width:100%;background:var(--sf2);color:var(--tx);border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;font:inherit;margin-bottom:8px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:4px 0}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--ln);max-width:720px;margin:auto}
+.bnav button{flex:1;border:none;background:none;color:var(--mu);font:inherit;font-size:10px;font-weight:800;padding:8px 2px 10px;cursor:pointer}
+.bnav button.on{color:var(--br)}
+.bnav svg{display:block;margin:0 auto 2px}
+.hide{display:none!important}
+.tab{display:none}.tab.show{display:block}
+.modal-bg{position:fixed;inset:0;background:rgba(13,18,32,.48);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--sf);border-radius:18px;padding:18px;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top hide" id="topbar">
+  <span class="lg">OT</span>
+  <b>OfflineShiksha Teacher</b>
+  <span style="margin-left:auto;display:flex;gap:6px;align-items:center">
+    <span class="chip ok" id="sync-chip" onclick="load()" style="cursor:pointer">● Live</span>
+    <button class="btn g sm" onclick="logout()">Exit</button>
+  </span>
+</header>
+
+<main class="wrap">
+  <section id="login">
+    <div class="card hero">
+      <h1>Teacher Control Hub</h1>
+      <p class="sub">See every student's rank, strengths, weaknesses, misconceptions & doubts — 100% offline over local Wi-Fi.</p>
+    </div>
+    <div class="card">
+      <label>School Hub LAN URL (leave blank if opened from browser)</label>
+      <input id="hub-url" placeholder="e.g. http://192.168.1.10:8000">
+      <label>Teacher PIN</label>
+      <input id="pin" type="password" placeholder="Enter PIN" value="1234">
+      <button class="btn" onclick="login()">Connect to Hub →</button>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <div id="dash" class="tab show">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="margin:0">Class Overview</h2>
+          <span class="chip br" id="ai-chip">AI: …</span>
+        </div>
+        <div class="kpis" id="kpi"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">Students Who Need Help</h2>
+          <span class="chip bd" id="help-cnt">0</span>
+        </div>
+        <div id="help"></div>
+      </div>
+      <div class="card">
+        <h2>Misconception Heatmap</h2>
+        <div id="hm"></div>
+      </div>
+    </div>
+
+    <div id="students" class="tab">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">Ranks, Strengths & Weaknesses</h2>
+          <select id="grade-filter" style="width:auto;margin:0;padding:6px 10px" onchange="load()">
+            <option value="all">All Classes</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+          </select>
+        </div>
+        <p class="sub">Tap any student to see full concept mastery & misconceptions.</p>
+        <div id="stu-overview"></div>
+      </div>
+      <div class="card">
+        <h2>Add New Student</h2>
+        <label>Student Name</label>
+        <input id="st-name" placeholder="e.g. Diya Sharma">
+        <label>Class</label>
+        <select id="st-grade"><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option></select>
+        <button class="btn" onclick="addSt()">Add Student & Get Code</button>
+        <p id="st-out" style="margin:8px 0 0;font-weight:800;color:var(--ok)"></p>
+      </div>
+    </div>
+
+    <div id="doubts" class="tab">
+      <div class="card">
+        <h2>AI Content Gaps (Refused Doubts)</h2>
+        <p class="sub">Questions students asked that weren't in verified lessons yet.</p>
+        <div id="gaps-list"></div>
+      </div>
+      <div class="card">
+        <h2>Chapter Requests</h2>
+        <div id="reqs-list"></div>
+      </div>
+      <div class="card">
+        <h2>Student Feedback Flags</h2>
+        <div id="fb-list"></div>
+      </div>
+    </div>
+
+    <div id="assign" class="tab">
+      <div class="card">
+        <h2>Broadcast Assignment to Class</h2>
+        <label>Class</label>
+        <select id="as-grade"><option value="6">Class 6</option><option value="7" selected>Class 7</option><option value="8">Class 8</option></select>
+        <label>Chapter Capsule</label>
+        <select id="as-cap"></select>
+        <label>Title</label>
+        <input id="as-title" value="Weekly Practice">
+        <label>Message</label>
+        <textarea id="as-msg" rows="2">Complete the chapter quiz and clear any doubts before Friday.</textarea>
+        <button class="btn" onclick="sendAs()">Send Assignment →</button>
+        <p id="as-status" style="margin:8px 0 0;font-weight:800;color:var(--ok)"></p>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">Assignment Performance</h2>
+          <button class="btn g sm" onclick="load()">↻ Refresh</button>
+        </div>
+        <p class="sub">See which students completed each assignment, their scores, accuracy, and mistakes.</p>
+        <div id="as-perf-list"></div>
+      </div>
+    </div>
+
+    <div id="export" class="tab">
+      <div class="card">
+        <h2>Anonymized Export (DPDP-Safe)</h2>
+        <p class="sub">Exports class-level concept aggregates only — zero names, codes, or phone numbers.</p>
+        <button class="btn" onclick="exportData()">Generate Anonymized Export</button>
+        <button class="btn g" onclick="doBackup()">Download Hub Database Backup</button>
+        <label style="margin-top:12px">Restore Hub from Backup</label>
+        <input type="file" id="rst-file">
+        <button class="btn wn" onclick="doRestore()">Restore Backup</button>
+        <p id="bk-out" style="margin:8px 0 0;font-weight:800;color:var(--ok)"></p>
+        <pre id="export-out" class="hide" style="margin-top:10px;background:var(--sf2);padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="stu-modal" class="modal-bg hide" onclick="if(event.target===this)this.classList.add('hide')">
+  <div class="modal" id="stu-modal-body"></div>
+</div>
+
+<nav class="bnav hide" id="bnav">
+  <button id="b-dash" class="on" onclick="showTab('dash')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg>Overview</button>
+  <button id="b-students" onclick="showTab('students')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>Students</button>
+  <button id="b-doubts" onclick="showTab('doubts')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Doubts</button>
+  <button id="b-assign" onclick="showTab('assign')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Assign</button>
+  <button id="b-export" onclick="showTab('export')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export</button>
+</nav>
+
+<script>
+const IS_ANDROID = !!(window.AndroidTeacher);
+let HUB = IS_ANDROID ? (window.AndroidTeacher.hub() || '') : (localStorage.getItem('os_t_hub') || '');
+let PIN = localStorage.getItem('os_t_pin') || '';
+
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function url(p){ return (HUB || '') + p; }
+async function fetchJ(p){ const r = await fetch(url(p)); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('show'));
+  document.getElementById(t).classList.add('show');
+  document.querySelectorAll('.bnav button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('b-'+t).classList.add('on');
+}
+
+async function login(){
+  HUB = document.getElementById('hub-url').value.trim().replace(/\/$/,'');
+  PIN = document.getElementById('pin').value.trim();
+  const fd = new FormData(); fd.append('p', PIN);
+  try {
+    const r = await fetch(url('/api/teacher_login'), {method:'POST', body:fd});
+    if(!r.ok){ alert('Wrong PIN'); return; }
+  } catch(e) { alert('Cannot reach hub at '+(HUB||location.origin)); return; }
+  if(IS_ANDROID) window.AndroidTeacher.setHub(HUB);
+  localStorage.setItem('os_t_hub', HUB);
+  localStorage.setItem('os_t_pin', PIN);
+  document.getElementById('login').classList.add('hide');
+  document.getElementById('app').classList.remove('hide');
+  document.getElementById('topbar').classList.remove('hide');
+  document.getElementById('bnav').classList.remove('hide');
+  load();
+}
+
+function logout(){
+  localStorage.removeItem('os_t_pin'); PIN='';
+  document.getElementById('app').classList.add('hide');
+  document.getElementById('topbar').classList.add('hide');
+  document.getElementById('bnav').classList.add('hide');
+  document.getElementById('login').classList.remove('hide');
+}
+
+async function load(){
+  const sc = document.getElementById('sync-chip');
+  try {
+    const g = document.getElementById('grade-filter').value || 'all';
+    const [caps, overview, hm, help, gaps, reqs, fb, health, asPerf] = await Promise.all([
+      fetchJ('/api/capsules'),
+      fetchJ('/api/teacher/students_overview?grade='+g),
+      fetchJ('/api/heatmap'),
+      fetchJ('/api/help'),
+      fetchJ('/api/gaps'),
+      fetchJ('/api/requests'),
+      fetchJ('/api/feedback'),
+      fetchJ('/api/health').catch(()=>({ai:{online:false,mode:'Tier 0'}})),
+      fetchJ('/api/teacher/assignment_performance?grade='+g).catch(()=>[])
+    ]);
+
+    sc.className = 'chip ok'; sc.textContent = '● Synced';
+    const aiChip = document.getElementById('ai-chip');
+    aiChip.className = health.ai && health.ai.online ? 'chip ok' : 'chip wn';
+    aiChip.textContent = health.ai && health.ai.online ? 'AI: '+health.ai.model : 'AI: Tier 0';
+
+    document.getElementById('as-cap').innerHTML = caps.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title_en)+' (Class '+c.grade+')</option>').join('');
+
+    const avgAcc = overview.length ? Math.round(overview.reduce((s,x)=>s+x.accuracy,0)/overview.length) : 0;
+    const hmArr = Array.isArray(hm) ? hm : Object.entries(hm).map(([m,c])=>({misconception:m, count:c}));
+    document.getElementById('kpi').innerHTML =
+      '<div class="kpi"><b>'+overview.length+'</b><span>Students</span></div>' +
+      '<div class="kpi"><b>'+avgAcc+'%</b><span>Avg Accuracy</span></div>' +
+      '<div class="kpi"><b>'+hmArr.length+'</b><span>Issues</span></div>' +
+      '<div class="kpi"><b>'+help.length+'</b><span>Need Help</span></div>' +
+      '<div class="kpi"><b>'+gaps.length+'</b><span>AI Gaps</span></div>' +
+      '<div class="kpi"><b>'+caps.length+'</b><span>Capsules</span></div>';
+
+    // Help alerts
+    document.getElementById('help-cnt').textContent = help.length;
+    document.getElementById('help').innerHTML = help.length
+      ? help.map(h=>'<div class="row" onclick="openStudent(\''+esc(h.student)+'\')"><div style="flex:1"><b>'+esc(h.student)+'</b><div class="sub">Weak concept: '+esc(h.concept)+' · '+h.attempts+' attempts</div></div><span class="chip bd">'+Math.round((h.p_known!=null?h.p_known*100:h.pct||0))+'%</span></div>').join('')
+      : '<p class="sub">All students are on track right now.</p>';
+
+    // Heatmap + suggested activities
+    const acts = {};
+    for(const c of caps){
+      try {
+        const cc = await fetchJ('/api/capsules/'+c.id+'/content');
+        for(const k in (cc.misconceptions||{})) acts[k] = cc.misconceptions[k].activity_en || '';
+      } catch(e){}
+    }
+    const mx = Math.max(...hmArr.map(x=>x.count), 1);
+    document.getElementById('hm').innerHTML = hmArr.length
+      ? hmArr.map(x=>'<div class="hm"><span class="chip bd">'+esc(x.misconception)+'</span><div class="bar"><div class="fill" style="width:'+(x.count/mx*100)+'%"></div></div><b>'+x.count+'</b>'+(acts[x.misconception]?'<div class="act">💡 5-min fix: '+esc(acts[x.misconception])+'</div>':'')+'</div>').join('')
+      : '<p class="sub">No misconceptions recorded yet.</p>';
+
+    // Students Overview: Credit Rank Tier, Strengths & Weaknesses
+    window._STU = overview;
+    document.getElementById('stu-overview').innerHTML = overview.length
+      ? overview.map(s=>{
+        const rt = s.rank_tier || {icon:'🌱', name:'Beginner'};
+        return '<div class="row" style="flex-direction:column;align-items:stretch" onclick="openStudent(\''+esc(s.code)+'\')">' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+        '<span style="font-size:22px;width:30px;text-align:center">'+rt.icon+'</span>' +
+        '<div style="flex:1"><b>'+esc(s.name)+'</b> <span class="sub">('+esc(s.code)+' · Class '+esc(s.grade)+')</span>' +
+        '<div class="sub">'+esc(rt.name)+' Rank</div></div>' +
+        '<b>⭐ '+s.pts+'</b></div>' +
+        '<div class="pills">' +
+        '<span class="chip br">Acc '+s.accuracy+'%</span>' +
+        '<span class="chip br">Plan '+s.plan_pct+'%</span>' +
+        '<span class="chip ok">🔥 '+s.streak+'d</span>' +
+        (s.strongest ? '<span class="chip ok">💪 '+esc(s.strongest.title)+' ('+s.strongest.pct+'%)</span>' : '') +
+        (s.weakest ? '<span class="chip bd">⚠ '+esc(s.weakest.title)+' ('+s.weakest.pct+'%)</span>' : '') +
+        '</div></div>';
+      }).join('')
+      : '<p class="sub">No students registered in this class yet.</p>';
+
+    // Assignment Performance tracker
+    document.getElementById('as-perf-list').innerHTML = (asPerf && asPerf.length)
+      ? asPerf.map(a => {
+        const compPct = a.total_students ? Math.round((a.completed / a.total_students) * 100) : 0;
+        const rows = (a.students||[]).map(s => {
+          const badge = s.status==='completed'
+            ? '<span class="chip ok">✓ Completed</span>'
+            : (s.status==='in_progress'
+                ? '<span class="chip wn">◐ In Progress</span>'
+                : '<span class="chip bd">Pending</span>');
+          const detail = s.attempts > 0
+            ? (s.correct+'/'+s.attempts+' correct ('+s.accuracy+'%)'+(s.test_score?' · Test '+s.test_score:''))
+            : (s.test_taken ? ('Test '+s.test_score+' ('+s.accuracy+'%)') : 'Not started yet');
+          const mcs = (s.misconceptions && s.misconceptions.length)
+            ? '<div class="sub" style="color:var(--bd)">Issues: '+s.misconceptions.map(esc).join(', ')+'</div>' : '';
+          return '<div class="row" style="margin-bottom:6px;padding:9px 11px" onclick="openStudent(\''+esc(s.code)+'\')">' +
+            '<div style="flex:1"><b>'+esc(s.name)+'</b> <span class="sub">('+esc(s.code)+')</span>' +
+            '<div class="sub">'+detail+(s.prior_work?' · earlier attempt':'')+'</div>'+mcs+'</div>'+badge+'</div>';
+        }).join('');
+        return '<div style="border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--sf2)">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+          '<div><b>'+esc(a.title)+'</b><div class="sub">Class '+esc(a.grade)+' · '+esc(a.capsule_title)+' · '+esc(a.created)+'</div></div>' +
+          '<span class="chip br">'+compPct+'% done · Avg '+a.avg_accuracy+'%</span></div>' +
+          '<div class="bar" style="margin:8px 0"><div class="fill" style="width:'+Math.max(2,compPct)+'%"></div></div>' +
+          '<div class="pills" style="margin-bottom:8px">' +
+          '<span class="chip ok">'+a.completed+' Completed</span>' +
+          '<span class="chip wn">'+a.in_progress+' In Progress</span>' +
+          '<span class="chip bd">'+a.pending+' Pending</span></div>' +
+          rows + '</div>';
+      }).join('')
+      : '<p class="sub">No assignments broadcast yet. Send one above to start tracking performance.</p>';
+
+    // Doubts / Gaps / Requests / Flags
+    document.getElementById('gaps-list').innerHTML = gaps.length
+      ? gaps.map(x=>'<div class="row" style="cursor:default"><div style="flex:1"><b>'+esc(x.question)+'</b></div><span class="chip wn">'+x.count+'×</span></div>').join('')
+      : '<p class="sub">No unanswered doubts yet.</p>';
+    document.getElementById('reqs-list').innerHTML = reqs.length
+      ? reqs.map(r=>'<div class="row" style="cursor:default"><div style="flex:1"><b>'+esc(r.title)+'</b><div class="sub">Class '+esc(r.grade)+'</div></div><span class="chip br">'+r.count+'</span></div>').join('')
+      : '<p class="sub">No chapter requests yet.</p>';
+    document.getElementById('fb-list').innerHTML = fb.length
+      ? fb.map(f=>'<div class="row" style="cursor:default"><div style="flex:1"><b>'+esc(f.student)+'</b> · '+esc(f.item)+'<div class="sub">'+esc(f.note)+'</div></div></div>').join('')
+      : '<p class="sub">No flags submitted.</p>';
+  } catch(e) {
+    sc.className = 'chip bd'; sc.textContent = '● Offline';
+  }
+}
+
+async function openStudent(code){
+  const stu = (window._STU||[]).find(x=>x.code===code) || {code, name:code};
+  let perf = {mastery:[]};
+  try { perf = await fetchJ('/api/performance/'+encodeURIComponent(code)); } catch(e){}
+  const rows = (perf.mastery||[]).map(m=>
+    '<div class="hm" style="grid-template-columns:130px 1fr 40px"><span class="chip '+(m.pct>=70?'ok':(m.pct<50?'bd':'wn'))+'">'+esc(m.concept)+'</span>' +
+    '<div class="bar"><div class="fill" style="width:'+m.pct+'%"></div></div><b>'+m.pct+'%</b></div>'
+  ).join('') || '<p class="sub">No concept attempts yet.</p>';
+  document.getElementById('stu-modal-body').innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+esc(stu.name)+' ('+esc(code)+')</h2>' +
+    '<button class="btn g sm" onclick="document.getElementById(\'stu-modal\').classList.add(\'hide\')">✕</button></div>' +
+    '<div class="pills" style="margin:10px 0">' +
+    (stu.rank?'<span class="chip br">Rank #'+stu.rank+'</span>':'') +
+    (stu.pts!=null?'<span class="chip br">⭐ '+stu.pts+' pts</span>':'') +
+    (stu.accuracy!=null?'<span class="chip ok">Accuracy '+stu.accuracy+'%</span>':'') +
+    (stu.doubts_solved!=null?'<span class="chip ok">Doubts solved: '+stu.doubts_solved+'</span>':'') +
+    '</div>' +
+    '<h2>Concept Mastery (BKT)</h2>' + rows;
+  document.getElementById('stu-modal').classList.remove('hide');
+}
+
+async function sendAs(){
+  const fd = new FormData();
+  fd.append('grade', document.getElementById('as-grade').value);
+  fd.append('capsule_id', document.getElementById('as-cap').value);
+  fd.append('title', document.getElementById('as-title').value);
+  fd.append('msg', document.getElementById('as-msg').value);
+  fd.append('p', PIN);
+  const r = await fetch(url('/api/assign'), {method:'POST', body:fd});
+  document.getElementById('as-status').textContent = r.ok ? '✓ Sent to Class '+document.getElementById('as-grade').value+'!' : 'Failed (check PIN)';
+  if(r.ok) load();
+}
+
+async function addSt(){
+  const name = document.getElementById('st-name').value.trim(); if(!name) return;
+  const fd = new FormData();
+  fd.append('name', name); fd.append('grade', document.getElementById('st-grade').value); fd.append('p', PIN);
+  const r = await fetch(url('/api/students'), {method:'POST', body:fd});
+  const d = await r.json();
+  document.getElementById('st-out').textContent = r.ok ? '✓ Added! Share student code: '+d.code : 'Failed (check PIN)';
+  document.getElementById('st-name').value = '';
+  load();
+}
+
+async function exportData(){
+  const r = await fetch(url('/api/export_aggregates?pin='+encodeURIComponent(PIN)));
+  const d = await r.json();
+  const out = document.getElementById('export-out');
+  out.textContent = JSON.stringify(d, null, 2); out.classList.remove('hide');
+}
+function doBackup(){ location.href = url('/api/backup?p='+encodeURIComponent(PIN)); }
+async function doRestore(){
+  const f = document.getElementById('rst-file').files[0]; if(!f){ alert('Choose a backup file first'); return; }
+  const fd = new FormData(); fd.append('p', PIN); fd.append('file', f);
+  const r = await fetch(url('/api/restore'), {method:'POST', body:fd});
+  document.getElementById('bk-out').textContent = r.ok ? '✓ Restored. Reloading…' : 'Restore failed';
+  if(r.ok) load();
+}
+
+setInterval(() => { if(PIN && !document.hidden) load(); }, 20000);
+(function(){
+  if(HUB) document.getElementById('hub-url').value = HUB;
+  if(PIN){ document.getElementById('pin').value = PIN; login(); }
+})();
+</script>
+</body>
+</html>

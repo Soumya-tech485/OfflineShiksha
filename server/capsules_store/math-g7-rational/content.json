@@ -38,6 +38,114 @@
         }
       ],
       "correct": 2
+    },
+    {
+      "id": "rq2",
+      "concept_id": "math-g7-rational-c1",
+      "question_en": "Which of these is NOT a rational number?",
+      "question_hi": "इनमें से कौन परिमेय संख्या नहीं है?",
+      "options": [
+        {
+          "text": "0/5",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "5/0",
+          "misconception_id": ""
+        },
+        {
+          "text": "-3/4",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "7/1",
+          "misconception_id": "MC-ZERO-DEN"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "A rational number p/q must have q ≠ 0. Division by zero (5/0) is undefined.",
+      "explanation_hi": "परिमेय संख्या p/q में q ≠ 0 होना ज़रूरी है। 0 से भाग अपरिभाषित है।"
+    },
+    {
+      "id": "rq3",
+      "concept_id": "math-g7-rational-c1",
+      "question_en": "What is the standard form of 6/8?",
+      "question_hi": "6/8 का मानक (सरल) रूप क्या है?",
+      "options": [
+        {
+          "text": "3/4",
+          "misconception_id": ""
+        },
+        {
+          "text": "2/4",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "6/4",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "12/16",
+          "misconception_id": "MC-ZERO-DEN"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Divide numerator and denominator by their HCF (2): 6÷2 / 8÷2 = 3/4.",
+      "explanation_hi": "अंश और हर को म.स. (2) से भाग दें: 6÷2 / 8÷2 = 3/4।"
+    },
+    {
+      "id": "rq4",
+      "concept_id": "math-g7-rational-c1",
+      "question_en": "Which fraction is equivalent to -1/2?",
+      "question_hi": "-1/2 के समतुल्य कौन है?",
+      "options": [
+        {
+          "text": "-2/4",
+          "misconception_id": ""
+        },
+        {
+          "text": "1/2",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "-1/4",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "2/2",
+          "misconception_id": "MC-ZERO-DEN"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Multiply top and bottom by 2: (-1×2)/(2×2) = -2/4.",
+      "explanation_hi": "अंश और हर दोनों को 2 से गुणा करें: (-1×2)/(2×2) = -2/4।"
+    },
+    {
+      "id": "rq5",
+      "concept_id": "math-g7-rational-c1",
+      "question_en": "What is 1/5 + 2/5?",
+      "question_hi": "1/5 + 2/5 कितना है?",
+      "options": [
+        {
+          "text": "3/10",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "3/5",
+          "misconception_id": ""
+        },
+        {
+          "text": "2/5",
+          "misconception_id": "MC-ZERO-DEN"
+        },
+        {
+          "text": "1/10",
+          "misconception_id": "MC-ZERO-DEN"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Same denominator! Add only the numerators: (1+2)/5 = 3/5.",
+      "explanation_hi": "हर समान है! केवल अंश जोड़ें: (1+2)/5 = 3/5।"
     }
   ],
   "misconceptions": {

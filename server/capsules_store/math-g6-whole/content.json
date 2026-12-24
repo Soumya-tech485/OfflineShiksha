@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "wq2",
+      "concept_id": "math-g6-whole-c1",
+      "question_en": "What is the smallest whole number?",
+      "question_hi": "सबसे छोटी पूर्ण संख्या कौन सी है?",
+      "options": [
+        {
+          "text": "0",
+          "misconception_id": ""
+        },
+        {
+          "text": "1",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "-1",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "10",
+          "misconception_id": "MC-PRED-PLUS"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Whole numbers start at 0: 0, 1, 2, 3... Natural numbers start at 1.",
+      "explanation_hi": "पूर्ण संख्याएँ 0 से शुरू होती हैं: 0, 1, 2, 3... प्राकृत संख्याएँ 1 से।"
+    },
+    {
+      "id": "wq3",
+      "concept_id": "math-g6-whole-c1",
+      "question_en": "What is the successor of 999?",
+      "question_hi": "999 का परवर्ती (अगली संख्या) क्या है?",
+      "options": [
+        {
+          "text": "998",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "1000",
+          "misconception_id": ""
+        },
+        {
+          "text": "990",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "1001",
+          "misconception_id": "MC-PRED-PLUS"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Successor = number + 1. So 999 + 1 = 1000.",
+      "explanation_hi": "परवर्ती = संख्या + 1। अतः 999 + 1 = 1000।"
+    },
+    {
+      "id": "wq4",
+      "concept_id": "math-g6-whole-c1",
+      "question_en": "What is 25 + 0?",
+      "question_hi": "25 + 0 कितना होता है?",
+      "options": [
+        {
+          "text": "0",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "25",
+          "misconception_id": ""
+        },
+        {
+          "text": "26",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "24",
+          "misconception_id": "MC-PRED-PLUS"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "0 is the additive identity: adding 0 keeps any number unchanged.",
+      "explanation_hi": "0 योज्य तत्समक है: किसी संख्या में 0 जोड़ने पर वह नहीं बदलती।"
+    },
+    {
+      "id": "wq5",
+      "concept_id": "math-g6-whole-c1",
+      "question_en": "Which property shows 4 + 7 = 7 + 4?",
+      "question_hi": "4 + 7 = 7 + 4 कौन सा गुण है?",
+      "options": [
+        {
+          "text": "Commutative property",
+          "misconception_id": ""
+        },
+        {
+          "text": "Zero property",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "Subtraction",
+          "misconception_id": "MC-PRED-PLUS"
+        },
+        {
+          "text": "Predecessor",
+          "misconception_id": "MC-PRED-PLUS"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Swapping the order of two numbers in addition or multiplication gives the same result (commutative property).",
+      "explanation_hi": "जोड़ या गुणा में क्रम बदलने पर उत्तर वही रहता है — इसे क्रम-विनिमेय गुण कहते हैं।"
     }
   ],
   "misconceptions": {

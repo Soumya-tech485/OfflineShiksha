@@ -29,7 +29,11 @@ check("api requests", lambda: (get("/api/requests")[0] == 200, "200"))
 check("api assignments", lambda: (get("/api/assignments?grade=7")[0] == 200, "200"))
 check("api gaps+feedback", lambda: (get("/api/gaps")[0] == 200 and get("/api/feedback")[0] == 200, "200"))
 check("app_meta (updates)", lambda: ("version" in json.load(urllib.request.urlopen(B + "/api/app_meta")), "version present"))
-check("CORS for APK WebView", lambda: ("access-control-allow-origin" in {k.lower(): v for k, v in get("/api/capsules")[2].items()}, "header present"))
+def cors():
+    r = urllib.request.urlopen(urllib.request.Request(B + "/api/capsules", headers={"Origin": "null"}), timeout=10)
+    h = {k.lower(): v for k, v in dict(r.headers).items()}
+    return "access-control-allow-origin" in h, h.get("access-control-allow-origin", "missing")
+check("CORS for APK WebView", cors)
 def trust():
     c = json.load(urllib.request.urlopen(B + "/api/capsules"))[0]["id"]
     return json.load(urllib.request.urlopen(B + "/api/verify/" + c)).get("valid") is True, c
@@ -39,9 +43,10 @@ check("backup download", lambda: (len(get("/api/backup?p=1234")[1]) > 1000, "db 
 def ai():
     d = urllib.parse.urlencode({"question": "what is heat", "subject": "science", "grade": "7"}).encode()
     a = json.load(urllib.request.urlopen(urllib.request.Request(B + "/api/ask_global", data=d), timeout=180)).get("answer", "")
-    return len(a) > 10, a[:40]
+    if "AI brain is offline" in a: return "SKIP", "ollama not serving (Tier 0 fine)"
+    return ("PASS" if len(a) > 10 else "FAIL"), a[:40]
 try:
-    ok, extra = ai(); rows.append(("AI grounded answer", "PASS" if ok else "FAIL", extra))
+    st, extra = ai(); rows.append(("AI grounded answer", st, extra))
 except Exception:
     rows.append(("AI grounded answer", "SKIP", "ollama not running (Tier 0 still fine)"))
 w = max(len(r[0]) for r in rows)

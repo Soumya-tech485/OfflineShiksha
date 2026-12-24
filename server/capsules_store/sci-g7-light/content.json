@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "lq2",
+      "concept_id": "sci-g7-light-c1",
+      "question_en": "If angle of incidence is 30°, what is angle of reflection?",
+      "question_hi": "यदि आपतन कोण 30° है, तो परावर्तन कोण क्या होगा?",
+      "options": [
+        {
+          "text": "30°",
+          "misconception_id": ""
+        },
+        {
+          "text": "60°",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "90°",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "15°",
+          "misconception_id": "MC-ANGLE-90"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Law of reflection: angle of incidence ALWAYS equals angle of reflection (30° = 30°).",
+      "explanation_hi": "परावर्तन का नियम: आपतन कोण = परावर्तन कोण (30° = 30°)।"
+    },
+    {
+      "id": "lq3",
+      "concept_id": "sci-g7-light-c1",
+      "question_en": "A plane mirror always forms an image that is:",
+      "question_hi": "समतल दर्पण से बना प्रतिबिंब हमेशा होता है:",
+      "options": [
+        {
+          "text": "Same size and upright (virtual)",
+          "misconception_id": ""
+        },
+        {
+          "text": "Upside down",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "Tiny dot",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "Captured on screen",
+          "misconception_id": "MC-ANGLE-90"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Plane mirrors form erect, same-size, laterally inverted virtual images.",
+      "explanation_hi": "समतल दर्पण समान आकार का सीधा, पार्श्व परिवर्तित आभासी प्रतिबिंब बनाता है।"
+    },
+    {
+      "id": "lq4",
+      "concept_id": "sci-g7-light-c1",
+      "question_en": "From where are angles of incidence and reflection measured?",
+      "question_hi": "आपतन और परावर्तन कोण कहाँ से मापे जाते हैं?",
+      "options": [
+        {
+          "text": "From the normal (90° line)",
+          "misconception_id": ""
+        },
+        {
+          "text": "From the mirror surface",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "From the floor",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "From the shadow",
+          "misconception_id": "MC-ANGLE-90"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Both angles are measured between the ray and the normal line perpendicular to the mirror.",
+      "explanation_hi": "दोनों कोण दर्पण पर लंब (अभिलंब) से मापे जाते हैं।"
+    },
+    {
+      "id": "lq5",
+      "concept_id": "sci-g7-light-c1",
+      "question_en": "How many colors make up white sunlight (spectrum)?",
+      "question_hi": "सूर्य के सफेद प्रकाश में कितने रंग होते हैं?",
+      "options": [
+        {
+          "text": "7 (VIBGYOR)",
+          "misconception_id": ""
+        },
+        {
+          "text": "3",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "5",
+          "misconception_id": "MC-ANGLE-90"
+        },
+        {
+          "text": "12",
+          "misconception_id": "MC-ANGLE-90"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "A prism splits white sunlight into 7 colors: Violet, Indigo, Blue, Green, Yellow, Orange, Red.",
+      "explanation_hi": "प्रिज्म सूर्य के प्रकाश को 7 रंगों (बैजानीहपीनाला) में विभाजित करता है।"
     }
   ],
   "misconceptions": {

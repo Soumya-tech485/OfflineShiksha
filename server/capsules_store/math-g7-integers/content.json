@@ -38,6 +38,114 @@
         }
       ],
       "correct": 1
+    },
+    {
+      "id": "iq2",
+      "concept_id": "math-g7-integers-c1",
+      "question_en": "What is (-5) + (-3)?",
+      "question_hi": "(-5) + (-3) कितना है?",
+      "options": [
+        {
+          "text": "8",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "-8",
+          "misconception_id": ""
+        },
+        {
+          "text": "-2",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "2",
+          "misconception_id": "MC-NEG-DROP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Same signs: add the numbers (5+3=8) and keep the minus sign → -8.",
+      "explanation_hi": "समान चिन्ह: मान जोड़ें (5+3=8) और वही ऋण चिन्ह रखें → -8।"
+    },
+    {
+      "id": "iq3",
+      "concept_id": "math-g7-integers-c1",
+      "question_en": "What is (-7) + 4?",
+      "question_hi": "(-7) + 4 कितना है?",
+      "options": [
+        {
+          "text": "11",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "-11",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "-3",
+          "misconception_id": ""
+        },
+        {
+          "text": "3",
+          "misconception_id": "MC-NEG-DROP"
+        }
+      ],
+      "correct": 2,
+      "explanation_en": "Different signs: subtract magnitudes (7-4=3) and keep the bigger number's sign (-) → -3.",
+      "explanation_hi": "भिन्न चिन्ह: अंतर निकालें (7-4=3) और बड़ी संख्या का चिन्ह (-) रखें → -3।"
+    },
+    {
+      "id": "iq4",
+      "concept_id": "math-g7-integers-c1",
+      "question_en": "What is (-4) × (-6)?",
+      "question_hi": "(-4) × (-6) कितना है?",
+      "options": [
+        {
+          "text": "-24",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "24",
+          "misconception_id": ""
+        },
+        {
+          "text": "-10",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "10",
+          "misconception_id": "MC-NEG-DROP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Product of two negative integers is always positive: (-4) × (-6) = +24.",
+      "explanation_hi": "दो ऋण पूर्णांकों का गुणनफल सदैव धन होता है: (-4) × (-6) = +24।"
+    },
+    {
+      "id": "iq5",
+      "concept_id": "math-g7-integers-c1",
+      "question_en": "Which integer is greater: -9 or -2?",
+      "question_hi": "कौन सा पूर्णांक बड़ा है: -9 या -2?",
+      "options": [
+        {
+          "text": "-9",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "-2",
+          "misconception_id": ""
+        },
+        {
+          "text": "Both equal",
+          "misconception_id": "MC-NEG-DROP"
+        },
+        {
+          "text": "Cannot compare",
+          "misconception_id": "MC-NEG-DROP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "On a number line, -2 lies to the right of -9, so -2 is greater than -9.",
+      "explanation_hi": "संख्या रेखा पर -2, -9 के दाएँ होता है, इसलिए -2 बड़ा है।"
     }
   ],
   "misconceptions": {

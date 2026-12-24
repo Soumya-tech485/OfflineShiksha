@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "acq2",
+      "concept_id": "sci-g7-acids-c1",
+      "question_en": "What color does lemon juice turn blue litmus paper?",
+      "question_hi": "नींबू का रस नीले लिटमस पेपर को किस रंग में बदलता है?",
+      "options": [
+        {
+          "text": "Red",
+          "misconception_id": ""
+        },
+        {
+          "text": "Blue",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Green",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "No change",
+          "misconception_id": "MC-LITMUS-FLIP"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Lemon juice is acidic. Acids turn Blue litmus Red (remember: Acid → Red).",
+      "explanation_hi": "नींबू का रस अम्लीय है। अम्ल नीले लिटमस को लाल करता है।"
+    },
+    {
+      "id": "acq3",
+      "concept_id": "sci-g7-acids-c1",
+      "question_en": "Soap water feels soapy and tastes bitter. It is a:",
+      "question_hi": "साबुन का पानी फिसलन भरा और कड़वा है। यह है:",
+      "options": [
+        {
+          "text": "Base",
+          "misconception_id": ""
+        },
+        {
+          "text": "Acid",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Neutral salt",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Gas",
+          "misconception_id": "MC-LITMUS-FLIP"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Bases taste bitter, feel soapy, and turn red litmus paper blue.",
+      "explanation_hi": "क्षार कड़वे व फिसलन भरे होते हैं और लाल लिटमस को नीला करते हैं।"
+    },
+    {
+      "id": "acq4",
+      "concept_id": "sci-g7-acids-c1",
+      "question_en": "Acid + Base always produces:",
+      "question_hi": "अम्ल + क्षार मिलकर हमेशा बनाते हैं:",
+      "options": [
+        {
+          "text": "Salt + Water",
+          "misconception_id": ""
+        },
+        {
+          "text": "Only gas",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Pure metal",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Ice",
+          "misconception_id": "MC-LITMUS-FLIP"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "This is called neutralisation: Acid + Base → Salt + Water (+ heat).",
+      "explanation_hi": "इसे उदासीनीकरण कहते हैं: अम्ल + क्षार → लवण + जल (+ ऊष्मा)।"
+    },
+    {
+      "id": "acq5",
+      "concept_id": "sci-g7-acids-c1",
+      "question_en": "What happens when turmeric stain meets soap?",
+      "question_hi": "हल्दी के दाग पर साबुन लगने से रंग कैसा होता है?",
+      "options": [
+        {
+          "text": "Turns red-brown",
+          "misconception_id": ""
+        },
+        {
+          "text": "Turns blue",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Becomes white",
+          "misconception_id": "MC-LITMUS-FLIP"
+        },
+        {
+          "text": "Vanishes instantly",
+          "misconception_id": "MC-LITMUS-FLIP"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Turmeric is a natural indicator that turns red-brown in basic (soapy) solution.",
+      "explanation_hi": "हल्दी प्राकृतिक सूचक है — क्षार (साबुन) के संपर्क में लाल-भूरी हो जाती है।"
     }
   ],
   "misconceptions": {

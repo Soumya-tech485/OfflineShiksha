@@ -79,8 +79,11 @@ def setup(app):
                 if emap[k][1]: l["text_hi"] = emap[k][1]
         man["review_status"] = "teacher-verified"; man["reviewed_at"] = datetime.now().isoformat()
         dst = os.path.join(ST, capsule_id); os.makedirs(dst, exist_ok=True)
+        cfile = os.path.join(dst, "content.json")
+        json.dump(d, open(cfile, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        import hashlib
+        man["content_sha256"] = hashlib.sha256(open(cfile, "rb").read()).hexdigest()
         json.dump(man, open(os.path.join(dst, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        json.dump(d, open(os.path.join(dst, "content.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         if os.path.isfile(KEY):
             subprocess.run(["openssl","pkeyutl","-sign","-inkey",KEY,"-rawin","-in",os.path.join(dst,"manifest.json"),"-out",os.path.join(dst,"signature.sig")], check=True)
         reindex()

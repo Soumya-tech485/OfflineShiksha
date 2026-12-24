@@ -37,3 +37,9 @@ release.keystore
 release_credentials.txt
 release_keystore.b64.txt
 keystore.properties
+student-app/keystore.properties
+student-app/local.properties
+teacher-app-android/keystore.properties
+teacher-app-android/local.properties
+server/hub_pin.txt
+*.jks

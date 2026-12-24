@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "fq2",
+      "concept_id": "sci-g8-force-c1",
+      "question_en": "Formula for pressure is:",
+      "question_hi": "दाब (Pressure) का सूत्र क्या है?",
+      "options": [
+        {
+          "text": "Force ÷ Area",
+          "misconception_id": ""
+        },
+        {
+          "text": "Force × Area",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "Area ÷ Force",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "Mass + Force",
+          "misconception_id": "MC-PRESS-INV"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Smaller area → HIGHER pressure. That is why a sharp knife cuts easily!",
+      "explanation_hi": "कम क्षेत्रफल → अधिक दाब। इसीलिए तेज़ चाकू आसानी से काटता है!"
+    },
+    {
+      "id": "fq3",
+      "concept_id": "sci-g8-force-c1",
+      "question_en": "Why do school bags have wide straps?",
+      "question_hi": "स्कूल बैग की पट्टियाँ चौड़ी क्यों होती हैं?",
+      "options": [
+        {
+          "text": "To increase area and reduce pressure",
+          "misconception_id": ""
+        },
+        {
+          "text": "To increase pressure on shoulders",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "To make bag heavier",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "For decoration only",
+          "misconception_id": "MC-PRESS-INV"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Wider straps spread the same weight over a larger area, reducing pressure on the shoulder.",
+      "explanation_hi": "चौड़ी पट्टियाँ वजन को बड़े क्षेत्रफल में फैलाती हैं, जिससे कंधे पर दाब कम पड़ता है।"
+    },
+    {
+      "id": "fq4",
+      "concept_id": "sci-g8-force-c1",
+      "question_en": "If Force = 20 N and Area = 4 m², Pressure is:",
+      "question_hi": "यदि बल = 20 N और क्षेत्रफल = 4 m², तो दाब कितना है?",
+      "options": [
+        {
+          "text": "5 Pa",
+          "misconception_id": ""
+        },
+        {
+          "text": "80 Pa",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "16 Pa",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "24 Pa",
+          "misconception_id": "MC-PRESS-INV"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Pressure = 20 ÷ 4 = 5 N/m² (5 Pascals).",
+      "explanation_hi": "दाब = 20 ÷ 4 = 5 पास्कल (N/m²)।"
+    },
+    {
+      "id": "fq5",
+      "concept_id": "sci-g8-force-c1",
+      "question_en": "A sharp nail goes into wood easier than a blunt nail because:",
+      "question_hi": "नुकीली कील लकड़ी में आसानी से क्यों घुसती है?",
+      "options": [
+        {
+          "text": "Smaller tip area creates more pressure",
+          "misconception_id": ""
+        },
+        {
+          "text": "It has less force",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "It is lighter",
+          "misconception_id": "MC-PRESS-INV"
+        },
+        {
+          "text": "Area doesn't matter",
+          "misconception_id": "MC-PRESS-INV"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "With the same hammer force, a tiny tip area multiplies the pressure dramatically.",
+      "explanation_hi": "उतने ही बल से कम क्षेत्रफल की नोक पर बहुत अधिक दाब बनता है।"
     }
   ],
   "misconceptions": {

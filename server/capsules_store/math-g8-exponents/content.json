@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "xq2",
+      "concept_id": "math-g8-exponents-c1",
+      "question_en": "What is 2³ × 2²?",
+      "question_hi": "2³ × 2² कितना है?",
+      "options": [
+        {
+          "text": "2⁶",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "2⁵",
+          "misconception_id": ""
+        },
+        {
+          "text": "4⁵",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "4⁶",
+          "misconception_id": "MC-MULT-EXP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Same base in multiplication: ADD the exponents → 2^(3+2) = 2⁵ = 32.",
+      "explanation_hi": "आधार समान होने पर गुणा में घातें जुड़ती हैं → 2^(3+2) = 2⁵ = 32।"
+    },
+    {
+      "id": "xq3",
+      "concept_id": "math-g8-exponents-c1",
+      "question_en": "What is 5⁰?",
+      "question_hi": "5⁰ का मान क्या है?",
+      "options": [
+        {
+          "text": "0",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "1",
+          "misconception_id": ""
+        },
+        {
+          "text": "5",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "10",
+          "misconception_id": "MC-MULT-EXP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Any non-zero number raised to the power 0 equals 1.",
+      "explanation_hi": "किसी भी शून्येतर संख्या की घात 0 का मान 1 होता है।"
+    },
+    {
+      "id": "xq4",
+      "concept_id": "math-g8-exponents-c1",
+      "question_en": "What is 3⁵ ÷ 3²?",
+      "question_hi": "3⁵ ÷ 3² कितना है?",
+      "options": [
+        {
+          "text": "3³",
+          "misconception_id": ""
+        },
+        {
+          "text": "3⁷",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "3¹⁰",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "1³",
+          "misconception_id": "MC-MULT-EXP"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Same base in division: SUBTRACT the exponents → 3^(5-2) = 3³ = 27.",
+      "explanation_hi": "आधार समान होने पर भाग में घातें घटती हैं → 3^(5-2) = 3³ = 27।"
+    },
+    {
+      "id": "xq5",
+      "concept_id": "math-g8-exponents-c1",
+      "question_en": "What is (2²)³?",
+      "question_hi": "(2²)³ कितना है?",
+      "options": [
+        {
+          "text": "2⁵",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "2⁶",
+          "misconception_id": ""
+        },
+        {
+          "text": "6²",
+          "misconception_id": "MC-MULT-EXP"
+        },
+        {
+          "text": "4³",
+          "misconception_id": "MC-MULT-EXP"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Power of a power: MULTIPLY the exponents → 2^(2×3) = 2⁶ = 64.",
+      "explanation_hi": "घात की घात होने पर घातों का गुणा होता है → 2^(2×3) = 2⁶ = 64।"
     }
   ],
   "misconceptions": {

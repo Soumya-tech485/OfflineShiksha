@@ -1,30 +1,100 @@
 [
   {
+    "chapter": "math-g6-whole",
+    "grade": 6,
+    "subject": "mathematics",
+    "notes_en": "Whole numbers start at 0 (0, 1, 2, 3...). Predecessor = number - 1 (before). Successor = number + 1 (after). 0 has no whole-number predecessor. Adding 0 keeps a number unchanged. Addition and multiplication are commutative (4+7 = 7+4).",
+    "notes_hi": "पूर्ण संख्याएँ 0 से शुरू होती हैं (0, 1, 2, 3...)। पूर्ववर्ती = संख्या - 1 (ठीक पहले)। परवर्ती = संख्या + 1 (ठीक बाद)। 0 का कोई पूर्ण पूर्ववर्ती नहीं है। 0 जोड़ने पर संख्या नहीं बदलती।"
+  },
+  {
+    "chapter": "sci-g6-plants",
+    "grade": 6,
+    "subject": "science",
+    "notes_en": "Roots hold the plant in soil and absorb water and minerals (taproot like carrot, fibrous roots like grass). Stem transports water up and food down. Leaves contain green chlorophyll and make food by photosynthesis using sunlight.",
+    "notes_hi": "जड़ें पौधे को मिट्टी में जमाए रखती हैं और जल व खनिज सोखती हैं। तना जल ऊपर और भोजन नीचे पहुंचाता है। पत्तियों में क्लोरोफिल होता है जो धूप से प्रकाश संश्लेषण द्वारा भोजन बनाती हैं।"
+  },
+  {
     "chapter": "math-g7-fractions",
     "grade": 7,
     "subject": "mathematics",
     "notes_en": "Fractions: numerator counts parts taken, denominator counts equal parts of the whole. To add or subtract, make denominators equal using the LCM, then combine numerators only. Never add denominators. Compare by making denominators equal or converting to decimals.",
-    "notes_hi": "भिन्न: अंश लिए गए भाग गिनता है, हर पूरे के बराबर भाग। जोड़/घटाव के लिए लघुत्तम समापवर्त्य से हर बराबर करें, फिर केवल अंश जोड़ें। हर कभी न जोड़ें। तुलना हर बराबर करके या दशमलव बनाकर।"
+    "notes_hi": "भिन्न: अंश लिए गए भाग गिनता है, हर पूरे के बराबर भाग। जोड़/घटाव के लिए लघुत्तम समापवर्त्य (LCM) से हर बराबर करें, फिर केवल अंश जोड़ें। हर कभी न जोड़ें।"
   },
   {
     "chapter": "math-g7-integers",
     "grade": 7,
     "subject": "mathematics",
-    "notes_en": "Integers: negatives, zero, positives on a number line. Adding same signs keeps the sign and adds magnitudes; different signs subtract magnitudes and keep the bigger sign. Subtracting a number = adding its opposite. Product of two negatives is positive.",
-    "notes_hi": "पूर्णांक: संख्या रेखा पर ऋण, शून्य, धन। समान चिन्ह जोड़ने पर चिन्ह वही, मान जुड़ें; भिन्न चिन्हों पर मान घटें और बड़े वाला चिन्ह। घटाना = विपरीत जोड़ना। दो ऋण का गुणन धन।"
+    "notes_en": "Integers include negatives, zero, and positives on a number line. Same signs add magnitudes and keep the sign. Different signs subtract magnitudes and keep the larger number's sign. Product of two negatives is positive. Numbers on the right of the number line are greater.",
+    "notes_hi": "पूर्णांक में ऋण, शून्य और धन संख्याएँ होती हैं। समान चिन्ह पर मान जोड़ें और वही चिन्ह रखें। भिन्न चिन्ह पर अंतर निकालें और बड़ी संख्या का चिन्ह रखें। दो ऋण का गुणनफल धन होता है।"
+  },
+  {
+    "chapter": "math-g7-rational",
+    "grade": 7,
+    "subject": "mathematics",
+    "notes_en": "Rational numbers have form p/q where p, q are integers and q ≠ 0. Division by zero is undefined. Standard form divides numerator and denominator by their HCF. Equivalent fractions multiply or divide top and bottom by the same non-zero number.",
+    "notes_hi": "परिमेय संख्या p/q रूप की होती है जहाँ q ≠ 0। शून्य से भाग अपरिभाषित है। मानक रूप के लिए अंश व हर को म.स. से भाग दें।"
+  },
+  {
+    "chapter": "math-g7-simple-equations",
+    "grade": 7,
+    "subject": "mathematics",
+    "notes_en": "A simple equation balances LHS = RHS. Always do the SAME operation on both sides to keep it balanced: add/subtract to cancel terms, divide/multiply to isolate the variable x.",
+    "notes_hi": "सरल समीकरण तराजू जैसा है: बायाँ पक्ष = दायाँ पक्ष। संतुलन बनाए रखने के लिए हमेशा दोनों पक्षों पर एक ही क्रिया करें।"
   },
   {
     "chapter": "sci-g7-heat",
     "grade": 7,
     "subject": "science",
-    "notes_en": "Heat is energy that flows from hot to cold; temperature measures hotness with a thermometer in degree Celsius. Conduction needs contact (metals good, wood poor), convection needs fluid movement, radiation needs no medium (sun). Heat and temperature are different: more mass at same temperature holds more heat.",
-    "notes_hi": "ऊष्मा गर्म से ठंडी की ओर बहती ऊर्जा है; तापमान थर्मामीटर से डिग्री सेल्सियस में। चालन के लिए स्पर्श (धातु अच्छे, लकड़ी नहीं), संवहन में तरल गति, विकिरण को माध्यम नहीं चाहिए (सूर्य)। ऊष्मा और तापमान अलग: समान ताप पर अधिक द्रव्यमान में अधिक ऊष्मा।"
+    "notes_en": "Heat is energy that flows from hot to cold; temperature measures hotness with a thermometer in °C. Conduction needs contact (metals good, wood poor), convection needs fluid movement, radiation needs no medium (sunlight). More mass at the same temperature holds more heat.",
+    "notes_hi": "ऊष्मा गर्म से ठंडी की ओर बहती ऊर्जा है; तापमान थर्मामीटर से °C में मापते हैं। चालन में स्पर्श, संवहन में द्रव/वायु गति, विकिरण में कोई माध्यम नहीं चाहिए (सूर्य)।"
   },
   {
     "chapter": "sci-g7-acids",
     "grade": 7,
     "subject": "science",
-    "notes_en": "Acids taste sour and turn blue litmus red (lemon, vinegar). Bases taste bitter, feel soapy, turn red litmus blue (soap, lime). Neutral substances change neither. Acid + base gives salt + water (neutralisation), often with heat. Turmeric is a natural indicator: red in base.",
-    "notes_hi": "अम्ल खट्टे, नीला लिटमस लाल (नींबू, सिरका)। क्षार कड़वे, फिसलन भरे, लाल लिटमस नीला (साबुन, चूना)। उदासीन दोनों नहीं बदलते। अम्ल + क्षार = लवण + जल (उदासीनीकरण), प्रायः गर्मी सहित। हल्दी क्षार में लाल।"
+    "notes_en": "Acids taste sour and turn blue litmus red (lemon, vinegar). Bases taste bitter, feel soapy, and turn red litmus blue (soap, lime). Acid + base gives salt + water (neutralisation). Turmeric turns red-brown in bases.",
+    "notes_hi": "अम्ल खट्टे होते हैं और नीले लिटमस को लाल करते हैं। क्षार कड़वे व फिसलन भरे होते हैं और लाल लिटमस को नीला करते हैं। अम्ल + क्षार → लवण + जल (उदासीनीकरण)। हल्दी क्षार में लाल-भूरी होती है।"
+  },
+  {
+    "chapter": "sci-g7-light",
+    "grade": 7,
+    "subject": "science",
+    "notes_en": "Law of reflection: angle of incidence equals angle of reflection, both measured from the normal (90° line). Plane mirrors form upright, same-size, virtual, laterally inverted images. White sunlight splits into 7 colors (VIBGYOR) in a prism.",
+    "notes_hi": "परावर्तन का नियम: आपतन कोण = परावर्तन कोण, दोनों अभिलंब (90° रेखा) से मापे जाते हैं। समतल दर्पण सीधा, समान आकार का आभासी प्रतिबिंब बनाता है। सूर्य का सफेद प्रकाश प्रिज्म में 7 रंगों में बँटता है।"
+  },
+  {
+    "chapter": "sci-g7-motion",
+    "grade": 7,
+    "subject": "science",
+    "notes_en": "Speed = Distance ÷ Time. Distance = Speed × Time. Time = Distance ÷ Speed. SI unit of speed is m/s (metres per second). Speedometer measures speed; odometer measures total distance.",
+    "notes_hi": "चाल = दूरी ÷ समय। दूरी = चाल × समय। चाल का SI मात्रक m/s है। स्पीडोमीटर चाल और ओडोमीटर कुल दूरी मापता है।"
+  },
+  {
+    "chapter": "math-g8-algebra",
+    "grade": 8,
+    "subject": "mathematics",
+    "notes_en": "Linear equations have variable power 1. Group like terms on one side and constants on the other by doing the same inverse operation on both sides. Always substitute your answer back into LHS and RHS to verify.",
+    "notes_hi": "रैखिक समीकरण में चर की घात 1 होती है। समान पदों को एक तरफ और संख्याओं को दूसरी तरफ ले जाकर दोनों पक्षों पर एक ही विपरीत क्रिया करें।"
+  },
+  {
+    "chapter": "math-g8-exponents",
+    "grade": 8,
+    "subject": "mathematics",
+    "notes_en": "Laws of exponents with same base: multiply → add powers (a^m × a^n = a^(m+n)); divide → subtract powers (a^m ÷ a^n = a^(m-n)); power of a power → multiply powers ((a^m)^n = a^(mn)); a^0 = 1 for a ≠ 0.",
+    "notes_hi": "घातांक के नियम (समान आधार): गुणा में घातें जुड़ें (a^m × a^n = a^(m+n)), भाग में घटें (a^m ÷ a^n = a^(m-n)), घात की घात में गुणा हो, और a^0 = 1।"
+  },
+  {
+    "chapter": "sci-g8-cell",
+    "grade": 8,
+    "subject": "science",
+    "notes_en": "The cell is the basic structural unit of all living organisms. Nucleus controls cell activities. Plant cells have a rigid cell wall and chloroplasts (for photosynthesis), while animal cells do not.",
+    "notes_hi": "कोशिका सभी जीवों की मूल इकाई है। केंद्रक गतिविधियों को नियंत्रित करता है। पादप कोशिका में कोशिका भित्ति और क्लोरोप्लास्ट होते हैं, जंतु कोशिका में नहीं।"
+  },
+  {
+    "chapter": "sci-g8-force",
+    "grade": 8,
+    "subject": "science",
+    "notes_en": "Force is a push or pull measured in Newtons (N). Pressure = Force ÷ Area (unit: Pascal, N/m²). Smaller contact area creates higher pressure (sharp knife, nail); larger area reduces pressure (wide school bag straps).",
+    "notes_hi": "बल धक्का या खिंचाव है (मात्रक न्यूटन)। दाब = बल ÷ क्षेत्रफल (मात्रक पास्कल)। कम क्षेत्रफल → अधिक दाब (नुकीली कील); बड़ा क्षेत्रफल → कम दाब (चौड़ी पट्टी)।"
   }
 ]

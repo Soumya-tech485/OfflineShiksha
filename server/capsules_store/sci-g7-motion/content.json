@@ -38,6 +38,114 @@
         }
       ],
       "correct": 0
+    },
+    {
+      "id": "mq2",
+      "concept_id": "sci-g7-motion-c1",
+      "question_en": "A bus travels 100 km in 2 hours. What is its speed?",
+      "question_hi": "एक बस 2 घंटे में 100 किमी चलती है। चाल क्या है?",
+      "options": [
+        {
+          "text": "50 km/h",
+          "misconception_id": ""
+        },
+        {
+          "text": "200 km/h",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "102 km/h",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "25 km/h",
+          "misconception_id": "MC-SPEED-MULT"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Speed = Distance ÷ Time = 100 ÷ 2 = 50 km/h.",
+      "explanation_hi": "चाल = दूरी ÷ समय = 100 ÷ 2 = 50 किमी/घंटा।"
+    },
+    {
+      "id": "mq3",
+      "concept_id": "sci-g7-motion-c1",
+      "question_en": "What is the SI (basic) unit of speed?",
+      "question_hi": "चाल का मानक मात्रक (SI unit) क्या है?",
+      "options": [
+        {
+          "text": "m/s",
+          "misconception_id": ""
+        },
+        {
+          "text": "km·h",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "m·s",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "kg/s",
+          "misconception_id": "MC-SPEED-MULT"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Distance is in metres (m) and time in seconds (s), so speed is metres per second (m/s).",
+      "explanation_hi": "दूरी मीटर (m) और समय सेकंड (s) में — अतः चाल का मात्रक m/s है।"
+    },
+    {
+      "id": "mq4",
+      "concept_id": "sci-g7-motion-c1",
+      "question_en": "If speed is 10 m/s for 5 seconds, distance covered is:",
+      "question_hi": "यदि चाल 10 m/s और समय 5 सेकंड है, तो दूरी कितनी होगी?",
+      "options": [
+        {
+          "text": "50 m",
+          "misconception_id": ""
+        },
+        {
+          "text": "2 m",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "15 m",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "5 m",
+          "misconception_id": "MC-SPEED-MULT"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Distance = Speed × Time = 10 × 5 = 50 m.",
+      "explanation_hi": "दूरी = चाल × समय = 10 × 5 = 50 मीटर।"
+    },
+    {
+      "id": "mq5",
+      "concept_id": "sci-g7-motion-c1",
+      "question_en": "A car's speedometer measures:",
+      "question_hi": "कार का स्पीडोमीटर क्या मापता है?",
+      "options": [
+        {
+          "text": "Speed in km/h",
+          "misconception_id": ""
+        },
+        {
+          "text": "Total distance",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "Fuel level",
+          "misconception_id": "MC-SPEED-MULT"
+        },
+        {
+          "text": "Temperature",
+          "misconception_id": "MC-SPEED-MULT"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Speedometer shows instantaneous speed; odometer measures total distance travelled.",
+      "explanation_hi": "स्पीडोमीटर चाल बताता है; ओडोमीटर कुल तय दूरी मापता है।"
     }
   ],
   "misconceptions": {

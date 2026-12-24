@@ -41,6 +41,114 @@
         }
       ],
       "correct": 1
+    },
+    {
+      "id": "pq2",
+      "concept_id": "roots",
+      "question_en": "Which part of a plant absorbs water and minerals from soil?",
+      "question_hi": "पौधे का कौन सा भाग मिट्टी से जल व खनिज सोखता है?",
+      "options": [
+        {
+          "text": "Roots",
+          "misconception_id": ""
+        },
+        {
+          "text": "Flowers",
+          "misconception_id": "MC-ROOT-FLOWER"
+        },
+        {
+          "text": "Seeds",
+          "misconception_id": "MC-ROOT-FOOD"
+        },
+        {
+          "text": "Fruit",
+          "misconception_id": "MC-ROOT-FLOWER"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "Roots anchor the plant and absorb water and dissolved minerals from the soil.",
+      "explanation_hi": "जड़ें पौधे को सहारा देती हैं और मिट्टी से जल व खनिज अवशोषित करती हैं।"
+    },
+    {
+      "id": "pq3",
+      "concept_id": "roots",
+      "question_en": "Which part of the plant makes food using sunlight?",
+      "question_hi": "पौधे का कौन सा भाग धूप से भोजन बनाता है?",
+      "options": [
+        {
+          "text": "Roots",
+          "misconception_id": "MC-ROOT-FOOD"
+        },
+        {
+          "text": "Leaves",
+          "misconception_id": ""
+        },
+        {
+          "text": "Bark",
+          "misconception_id": "MC-ROOT-FLOWER"
+        },
+        {
+          "text": "Soil",
+          "misconception_id": "MC-ROOT-FOOD"
+        }
+      ],
+      "correct": 1,
+      "explanation_en": "Leaves contain green chlorophyll and make food through photosynthesis.",
+      "explanation_hi": "पत्तियों में हरा क्लोरोफिल होता है और वे प्रकाश संश्लेषण से भोजन बनाती हैं।"
+    },
+    {
+      "id": "pq4",
+      "concept_id": "roots",
+      "question_en": "What does the stem mainly do?",
+      "question_hi": "तने का मुख्य कार्य क्या है?",
+      "options": [
+        {
+          "text": "Conducts water & food and holds leaves",
+          "misconception_id": ""
+        },
+        {
+          "text": "Absorbs soil directly",
+          "misconception_id": "MC-ROOT-FOOD"
+        },
+        {
+          "text": "Makes seeds",
+          "misconception_id": "MC-ROOT-FLOWER"
+        },
+        {
+          "text": "Stops sunlight",
+          "misconception_id": "MC-ROOT-FLOWER"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "The stem works like a pipeline carrying water up from roots and food down from leaves.",
+      "explanation_hi": "तना पाइपलाइन की तरह जड़ों से जल ऊपर और पत्तियों से भोजन नीचे पहुंचाता है।"
+    },
+    {
+      "id": "pq5",
+      "concept_id": "roots",
+      "question_en": "A carrot is an example of a:",
+      "question_hi": "गाजर किसका उदाहरण है?",
+      "options": [
+        {
+          "text": "Taproot",
+          "misconception_id": ""
+        },
+        {
+          "text": "Flower",
+          "misconception_id": "MC-ROOT-FLOWER"
+        },
+        {
+          "text": "Stem",
+          "misconception_id": "MC-ROOT-FOOD"
+        },
+        {
+          "text": "Leaf",
+          "misconception_id": "MC-ROOT-FLOWER"
+        }
+      ],
+      "correct": 0,
+      "explanation_en": "A carrot is a thick main taproot that stores food for the plant.",
+      "explanation_hi": "गाजर एक मुख्य मूसला जड़ है जो भोजन संग्रहित करती है।"
     }
   ],
   "misconceptions": {
